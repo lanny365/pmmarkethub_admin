@@ -1,0 +1,243 @@
+.inv-notif-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.inv-bell-btn {
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  padding: 0.2rem;
+}
+
+.inv-bell-btn .bi-bell-fill {
+  font-size: 2rem;
+  color: #fff;
+}
+
+.inv-bell-badge {
+  position: absolute;
+  top: -0.7rem;
+  right: -0.8rem;
+  min-width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  padding: 0 0.5rem;
+  background: #ef4444;
+  color: #fff;
+  font-size: 1.1rem;
+  line-height: 1.7rem;
+  font-weight: 700;
+  text-align: center;
+  border: 2px solid #0d6efd;
+}
+
+.inv-notif-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 1rem);
+  width: 36rem;
+  max-width: calc(100vw - 2rem);
+  background: #fff;
+  border: 1px solid #d6e4f7;
+  border-radius: 10px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.16);
+  z-index: 1000;
+  overflow: hidden;
+  text-align: left;
+}
+
+.inv-notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.4rem;
+  background: #0a56b5;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.inv-notif-loading {
+  font-size: 1.1rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.inv-notif-body {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.inv-notif-section + .inv-notif-section {
+  border-top: 1px solid #d6e4f7;
+}
+
+.inv-notif-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.4rem;
+  background: #f4f8ff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #27446b;
+}
+
+.inv-notif-count {
+  min-width: 2rem;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.inv-notif-count-due {
+  background: #d97706;
+}
+
+.inv-notif-count-low {
+  background: #ef4444;
+}
+
+.inv-notif-count-paid {
+  background: #16a34a;
+}
+
+.inv-notif-count-moved {
+  background: #0a56b5;
+}
+
+.inv-notif-mark-read {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #1b5cb8;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.inv-notif-empty {
+  margin: 0;
+  padding: 1rem 1.4rem;
+  font-size: 1.2rem;
+  color: #7a8aa3;
+  font-style: italic;
+}
+
+.inv-notif-item {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #edf3fb;
+  background: #fff;
+  padding: 1rem 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inv-notif-item:last-child {
+  border-bottom: none;
+}
+
+.inv-notif-item:hover {
+  background: #f4f8ff;
+}
+
+.inv-notif-item.is-read {
+  opacity: 0.6;
+}
+
+.inv-notif-item-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inv-notif-item-main strong {
+  font-size: 1.3rem;
+  color: #12305a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inv-notif-item-main small {
+  font-size: 1.1rem;
+  color: #5b6b82;
+}
+
+.inv-notif-tag {
+  flex-shrink: 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.inv-notif-tag.is-due {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.inv-notif-tag.is-overdue,
+.inv-notif-tag.is-low {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.inv-notif-tag.is-paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.inv-notif-tag.is-moved {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.inv-notif-mobile .inv-notif-dropdown {
+  position: fixed;
+  top: 7rem;
+  left: 1rem;
+  right: 1rem;
+  width: auto;
+  max-width: none;
+}
+
+.inv-notif-group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inv-notif-group-toggle .bi {
+  font-size: 1rem;
+}
+
+.inv-notif-group-toggle + .inv-notif-mark-read {
+  margin-left: 0;
+}

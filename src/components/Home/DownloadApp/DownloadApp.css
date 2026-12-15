@@ -1,0 +1,166 @@
+.download-app-section {
+  padding: 80px 20px;
+  background-color: #f8f9fa;
+}
+
+.download-app-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 60px;
+}
+
+.download-app-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.download-app-image-wrapper {
+  position: relative;
+}
+
+.phone-mockup {
+  width: 300px;
+  height: 600px;
+  background: linear-gradient(135deg, #0867db 0%, #0a5bc4 100%);
+  border-radius: 40px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(8, 103, 219, 0.3);
+  position: relative;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-icon-large {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-app-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.download-app-right {
+  flex: 1;
+  text-align: left;
+}
+
+.download-app-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #0867db;
+  margin-bottom: 40px;
+  font-family: "Montserrat", sans-serif;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.download-app-title:hover {
+  color: #064ba8;
+  transform: translateY(-2px);
+  text-shadow: 0 4px 8px rgba(8, 103, 219, 0.2);
+}
+
+.download-app-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #0867db;
+  font-family: "Montserrat", sans-serif;
+}
+
+.download-app-button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 16px 32px;
+  border-radius: 12px;
+  background-color: #0867db;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: "Montserrat", sans-serif;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.download-app-button:hover,
+.download-app-button:focus-visible {
+  background-color: #064ba8;
+  color: #ffffff;
+}
+
+.download-app-steps {
+  width: fit-content;
+  margin: 24px 0 0;
+  padding-left: 20px;
+  list-style: decimal;
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.download-app-note {
+  margin-top: 16px;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+@media (max-width: 992px) {
+  .download-app-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .download-app-right {
+    text-align: center;
+  }
+
+  .download-app-steps {
+    margin-inline: auto;
+  }
+  
+  .download-app-title {
+    font-size: 2.5rem;
+  }
+  
+  .phone-mockup {
+    width: 250px;
+    height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .download-app-section {
+    padding: 60px 20px;
+  }
+  
+  .download-app-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+  
+  .download-app-text {
+    font-size: 1.2rem;
+  }
+  
+  .phone-mockup {
+    width: 200px;
+    height: 400px;
+  }
+}
+

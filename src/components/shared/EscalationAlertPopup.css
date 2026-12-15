@@ -1,0 +1,134 @@
+.escalation-alert-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.escalation-alert-modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+  animation: escalation-alert-in 0.2s ease-out;
+}
+
+@keyframes escalation-alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.escalation-alert-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+  border-radius: 10px 10px 0 0;
+}
+
+.escalation-alert-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.escalation-alert-header p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.escalation-alert-priority {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #e0e7ff;
+  color: #1e3a8a;
+}
+
+.escalation-alert-priority.priority-high {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.escalation-alert-priority.priority-urgent {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.escalation-alert-body {
+  padding: 16px 18px 4px;
+  color: #0f172a;
+}
+
+.escalation-alert-body h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.escalation-alert-details {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #334155;
+}
+
+.escalation-alert-body dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.escalation-alert-body dt {
+  font-weight: 600;
+  color: #64748b;
+}
+
+.escalation-alert-body dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+.escalation-alert-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 18px 16px;
+}
+
+.escalation-alert-actions button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1d4ed8;
+  cursor: pointer;
+}
+
+.escalation-alert-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
