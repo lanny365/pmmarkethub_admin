@@ -13,7 +13,7 @@ body.subcategory_active-modal {
   right: 0;
   bottom: 0;
   position: fixed;
-  z-index: 1;
+  z-index: 1050; /* above module nav bar (z-index 30) */
 }
 
 .subcategory_modal-overlay {
@@ -25,6 +25,8 @@ body.subcategory_active-modal {
   top: 52%;
   left: 50%;
   transform: translate(-50%, -50%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   line-height: 1.4;
   background: transparent;
   border-radius: 3px;

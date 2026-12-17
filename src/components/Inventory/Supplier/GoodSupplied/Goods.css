@@ -22,7 +22,7 @@ body.product_active-modal {
   right: 0;
   bottom: 0;
   position: fixed;
-  z-index: 1;
+  z-index: 1050; /* above module nav bar (z-index 30) */
 }
 
 .goods_modal-overlay {
