@@ -9,7 +9,7 @@
 
 .stock-edit__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8rem;
 }
 .stock-edit__grid label {
@@ -189,7 +189,7 @@
 .stock-edit-field label {
   display: block;
   margin-bottom: 0.45rem;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: #1a3458;
   text-transform: uppercase;
@@ -203,7 +203,7 @@
   color: #334766;
   border-radius: 16px;
   padding: 0.95rem 1rem;
-  font-size: 1rem;
+  font-size: 1.3rem;
 }
 
 .stock-edit-textarea {
@@ -292,7 +292,7 @@
 
 @media (max-width: 900px) {
   .stock-edit-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .stock-edit-header {
@@ -304,3 +304,21 @@
     justify-content: space-between;
   }
 }
+
+/* === INV-RESPONSIVE-FIX START (scoped layout/readability overrides) === */
+/* these inherited the 10px root size */
+.stock-edit-eyebrow {
+  font-size: 1.2rem;
+}
+
+.stock-edit-subtitle {
+  font-size: 1.4rem;
+  line-height: 1.55;
+}
+
+.stock-edit-dashboard-link,
+.stock-edit-save,
+.stock-edit-delete {
+  font-size: 1.3rem;
+}
+/* === INV-RESPONSIVE-FIX END === */

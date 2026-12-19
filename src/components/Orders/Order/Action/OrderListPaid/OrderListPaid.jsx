@@ -376,7 +376,8 @@ const OrderListPaid = ({ toggleOlpModal }) => {
   // Styles
   const styles = {
     container: {
-      maxWidth: "1000px",
+      maxWidth: "100%",
+      fontSize: "1.3rem",
       margin: "0 auto",
       padding: "14px",
       fontFamily: "'Montserrat', sans-serif",
@@ -386,6 +387,8 @@ const OrderListPaid = ({ toggleOlpModal }) => {
       boxShadow: "0 20px 45px rgba(18, 57, 110, 0.12)"
     },
     header: {
+      flexWrap: "wrap",
+      rowGap: "8px",
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
@@ -414,6 +417,9 @@ const OrderListPaid = ({ toggleOlpModal }) => {
       padding: "4px"
     },
     title: {
+      flex: "1 1 12rem",
+      minWidth: 0,
+      textAlign: "center",
       fontSize: "1.7rem",
       fontWeight: "700",
       color: "#eef5ff",
@@ -422,6 +428,8 @@ const OrderListPaid = ({ toggleOlpModal }) => {
       letterSpacing: "0.05em"
     },
     headerRight: {
+      marginLeft: "auto",
+      flex: "0 0 auto",
       display: "flex",
       alignItems: "center",
       gap: "8px"
@@ -433,7 +441,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
     closeBtn: {
       background: "transparent",
       border: "none",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       cursor: "pointer",
       color: "#e8f2ff",
       width: "30px",
@@ -448,7 +456,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
       padding: "12px 20px",
       borderRadius: "8px",
       marginBottom: "20px",
-      fontSize: "0.9rem",
+      fontSize: "1.3rem",
       fontWeight: "500",
       textAlign: "center"
     },
@@ -471,7 +479,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
     },
     label: {
       display: "block",
-      fontSize: "0.95rem",
+      fontSize: "1.3rem",
       fontWeight: "700",
       color: "#5e7ca8",
       marginBottom: "8px",
@@ -483,7 +491,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
       padding: "12px 15px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1.05rem",
+      fontSize: "1.4rem",
       backgroundColor: "white",
       cursor: "pointer",
       fontFamily: "inherit",
@@ -503,7 +511,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
       borderBottom: "1px solid #e9ecef"
     },
     infoLabel: {
-      fontSize: "0.8rem",
+      fontSize: "1.2rem",
       fontWeight: "700",
       color: "#6c757d",
       textTransform: "uppercase",
@@ -512,7 +520,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
       display: "block"
     },
     infoValue: {
-      fontSize: "1.1rem",
+      fontSize: "1.4rem",
       fontWeight: "500",
       color: "#333",
       margin: "0"
@@ -536,7 +544,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
     },
     btn: {
       padding: "10px 24px",
-      fontSize: "0.9rem",
+      fontSize: "1.3rem",
       fontWeight: "700",
       border: "none",
       borderRadius: "6px",
@@ -559,7 +567,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
       backgroundColor: "#10b981",
       color: "white",
       padding: "10px 22px",
-      fontSize: "0.85rem"
+      fontSize: "1.2rem"
     },
     progressBarWrapper: {
       width: "100%",
@@ -577,7 +585,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
       justifyContent: "flex-end",
       paddingRight: "10px",
       color: "white",
-      fontSize: "0.8rem",
+      fontSize: "1.2rem",
       fontWeight: "600"
     },
     paymentTable: {
@@ -615,7 +623,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
       display: "inline-block",
       padding: "4px 10px",
       borderRadius: "20px",
-      fontSize: "0.7rem",
+      fontSize: "1.2rem",
       fontWeight: "600"
     },
     actionButtons: {
@@ -729,14 +737,14 @@ const OrderListPaid = ({ toggleOlpModal }) => {
                 );
               })}
             </select>
-            <small style={{ display: "block", marginTop: "6px", fontSize: "0.83rem", fontWeight: "700", color: "#1b5cb8" }}>
+            <small style={{ display: "block", marginTop: "6px", fontSize: "1.2rem", fontWeight: "700", color: "#1b5cb8" }}>
               Showing orders with 50% or more payment completion. Customers on list: {filteredOrders.length} of {qualifiedOrders.length}
             </small>
           </div>
 
           {/* Info Message */}
           <div style={styles.infoBox}>
-            <p style={{ margin: 0, fontSize: "1rem", fontWeight: "500", color: "#5e7ca8", textAlign: "center" }}>
+            <p style={{ margin: 0, fontSize: "1.4rem", fontWeight: "500", color: "#5e7ca8", textAlign: "center" }}>
               Orders with 50% or more payment are shown here. Select a customer to view details and move to cashier.
             </p>
           </div>
@@ -828,7 +836,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
                     {calculatePaymentPercentage()}%
                   </div>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between", marginTop: "8px", fontSize: "0.8rem", color: "#666" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", marginTop: "8px", fontSize: "1.2rem", color: "#666" }}>
                   <span>Paid: {formatCurrency(getPaidAmount())}</span>
                   <span>Total: {formatCurrency(getTotalAmount())}</span>
                 </div>
@@ -837,7 +845,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
               {/* Payment History */}
               {showPaymentDetails && paymentDetails && (
                 <div style={{ marginTop: "20px" }}>
-                  <h4 style={{ margin: "0 0 15px 0", color: "#333", fontSize: "1rem" }}>PAYMENT HISTORY</h4>
+                  <h4 style={{ margin: "0 0 15px 0", color: "#333", fontSize: "1.4rem" }}>PAYMENT HISTORY</h4>
                   {paymentDetails.payments && paymentDetails.payments.length > 0 ? (
                     <table style={styles.paymentTable}>
                       <thead>
@@ -885,7 +893,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
           {/* No Orders Message */}
           {filteredOrders.length === 0 && !loading && (
             <div style={{ ...styles.infoBox, border: "1px solid #cfe0f7", backgroundColor: "#eef5ff" }}>
-              <p style={{ textAlign: "center", margin: 0, color: "#1b5cb8", fontWeight: "500", fontSize: "1rem" }}>
+              <p style={{ textAlign: "center", margin: 0, color: "#1b5cb8", fontWeight: "500", fontSize: "1.4rem" }}>
                 {qualifiedOrders.length === 0
                   ? "No pending orders with 50%+ payment."
                   : "No pending orders with 50%+ payment for the selected customer type."}
@@ -904,7 +912,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
                     ...styles.btn,
                     backgroundColor: markingPaid ? "#9ca3af" : "#1b5cb8",
                     color: "white",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     padding: "12px 32px",
                     cursor: markingPaid ? "not-allowed" : "pointer",
                   }}
@@ -918,7 +926,7 @@ const OrderListPaid = ({ toggleOlpModal }) => {
                     ...styles.btn,
                     backgroundColor: generatingRef ? "#9ca3af" : "#10b981",
                     color: "white",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     padding: "12px 32px",
                     cursor: generatingRef ? "not-allowed" : "pointer",
                   }}

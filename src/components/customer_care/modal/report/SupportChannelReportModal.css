@@ -96,13 +96,13 @@
 .support-report-table-head,
 .support-report-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.4fr 0.75fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 0.75fr) minmax(0, 1fr);
 }
 
 .support-report-table-head {
   background: #0867db;
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 1.25rem;
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -155,4 +155,10 @@
   .support-report-row {
     min-width: 900px;
   }
+}
+
+/* Base text size for this screen: the app sets html{font-size:62.5%}, so any
+   text without its own size inherited 10px from <body>. */
+.support-report-modal {
+  font-size: 1.4rem;
 }

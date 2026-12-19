@@ -235,15 +235,15 @@ body.reg-modal-active {
 }
 
 .reg-three-col {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .reg-two-col {
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 
 .reg-full-width {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* ============================================
@@ -259,7 +259,7 @@ body.reg-modal-active {
    FORM LABELS
    ============================================ */
 .reg-form-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #5a6c7d;
   text-transform: uppercase;
@@ -488,11 +488,11 @@ body.reg-modal-active {
 
 @media (max-width: 992px) {
   .reg-three-col {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   
   .reg-two-col {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   
   .reg-form-wrapper {
@@ -562,7 +562,7 @@ body.reg-modal-active {
   }
   
   .reg-form-label {
-    font-size: 10px;
+    font-size: 12px;
   }
   
   .reg-form-input,
@@ -771,14 +771,14 @@ body.reg-modal-active {
 /* Two column layout */
 .reg-form-row.reg-two-col {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 20px;
   margin-bottom: 20px;
 }
 
 @media (max-width: 768px) {
   .reg-form-row.reg-two-col {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 15px;
   }
 }
@@ -801,7 +801,7 @@ body.reg-modal-active {
 
 .reg-form-label {
   color: #3f5c81;
-  font-size: 0.7rem;
+  font-size: 1.2rem;
 }
 
 .reg-form-input,
@@ -809,7 +809,7 @@ body.reg-modal-active {
 .reg-form-textarea {
   border-radius: 10px;
   border-color: #c3d8f3;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
 }
 
 .reg-register-btn {
@@ -858,7 +858,7 @@ body.reg-modal-active {
 .reg-brand-name {
   margin: 0;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 0.76rem;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -869,7 +869,7 @@ body.reg-modal-active {
   margin: 0;
   padding: 2px 0 0;
   color: #ffffff;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-size: clamp(1.4rem, 1.5vw, 1.7rem);
   letter-spacing: 0.04em;
 }
 
@@ -887,4 +887,10 @@ body.reg-modal-active {
 .reg-brand-header .reg-close-btn:hover {
   background: rgba(255, 255, 255, 0.24);
   transform: none;
+}
+
+/* NIN / BVN verify buttons inherited 10px text. */
+.reg-customer-container .verify-btn {
+  font-size: 1.3rem;
+  font-weight: 700;
 }

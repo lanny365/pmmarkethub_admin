@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
   });
 
   const env = loadEnv(mode, process.cwd(), "");
-  const proxyTarget = env.VITE_API_BASE_URL || "https://3.143.17.59:8443/api";
+  const proxyTarget = env.VITE_API_BASE_URL || "https://api.pmmarkethub.com/api";
 
   return {
     plugins: [react()],

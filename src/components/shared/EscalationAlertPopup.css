@@ -44,13 +44,13 @@
 
 .escalation-alert-header h2 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.5rem;
   font-weight: 700;
 }
 
 .escalation-alert-header p {
   margin: 2px 0 0;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   opacity: 0.85;
 }
 
@@ -58,7 +58,7 @@
   flex-shrink: 0;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 1.15rem;
   font-weight: 700;
   background: #e0e7ff;
   color: #1e3a8a;
@@ -81,13 +81,13 @@
 
 .escalation-alert-body h3 {
   margin: 0 0 8px;
-  font-size: 1rem;
+  font-size: 1.4rem;
   font-weight: 700;
 }
 
 .escalation-alert-details {
   margin: 0 0 12px;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   white-space: pre-wrap;
   word-break: break-word;
   color: #334155;
@@ -95,10 +95,10 @@
 
 .escalation-alert-body dl {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 4px 12px;
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
 }
 
 .escalation-alert-body dt {
@@ -121,7 +121,7 @@
   padding: 8px 18px;
   border: none;
   border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: #ffffff;
   background: #1d4ed8;

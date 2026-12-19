@@ -26,7 +26,7 @@
   min-height: 80vh;
   padding: 20px 60px;
   gap: 100px;
-  margin-top: 90px;
+  margin-top: 24px;
 }
 
 .heading-container{
@@ -44,4 +44,29 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   min-height: 7vh;
+}
+/* Scoped + responsive: these generic names (.parent/.first/.second) are also
+   matched on other screens, so size them only inside the admin shell. */
+.admin-container > .parent {
+  padding: 20px clamp(16px, 4vw, 60px);
+  gap: clamp(16px, 5vw, 100px);
+  align-items: flex-start;
+}
+
+.admin-container > .parent > .first,
+.admin-container > .parent > .second {
+  min-width: 0;
+  height: auto;
+}
+
+@media (max-width: 820px) {
+  .admin-container > .parent {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .admin-container > .parent > .first,
+  .admin-container > .parent > .second {
+    width: 100%;
+  }
 }

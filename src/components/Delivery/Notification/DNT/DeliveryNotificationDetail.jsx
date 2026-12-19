@@ -196,7 +196,7 @@ const DeliveryNotificationDetail = ({ notification, onClose }) => {
         </div>
 
         {/* Main 3-column layout */}
-        <div style={{ display: "grid", gridTemplateColumns: "1.1fr 1.1fr 0.9fr", gap: "2.5rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 0.9fr)", gap: "2.5rem" }}>
           {/* LEFT: Product / Customer */}
           <div>
             <div style={{ marginBottom: "1.8rem" }}>

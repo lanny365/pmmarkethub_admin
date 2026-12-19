@@ -210,7 +210,7 @@
 /* Updated Radio Options - Now 3 columns instead of 4 */
 .radio-options {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
   margin-bottom: 2.5rem;
 }
@@ -244,7 +244,7 @@
 
 .radio-label span {
   text-transform: uppercase;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   letter-spacing: 0.2px;
   cursor: pointer;
 }
@@ -311,14 +311,14 @@
 }
 
 /* Alert Styling */
-.alert {
+.order-report-container .alert {
   padding: 1rem 1.5rem;
   margin: 0 3rem 2rem;
   border-radius: 6px;
   font-weight: 500;
 }
 
-.alert-danger {
+.order-report-container .alert-danger {
   background-color: #f8d7da;
   color: #721c24;
   border: 1px solid #f5c6cb;
@@ -327,11 +327,11 @@
 /* Responsive Design */
 @media (max-width: 1200px) {
   .filter-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .radio-options {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -357,11 +357,11 @@
 
 @media (max-width: 768px) {
   .filter-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .radio-options {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   
   .order-report-header {
@@ -467,7 +467,7 @@
 
 .order-report-container .filter-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin-bottom: 1rem;
 }
@@ -479,7 +479,7 @@
 
 .order-report-container .filter-group label {
   color: #3f628f;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 700;
   margin-bottom: 0.4rem;
   text-transform: uppercase;
@@ -490,7 +490,7 @@
   border-radius: 10px;
   border: 1px solid #bfd4ea;
   background: #ffffff;
-  font-size: 1rem;
+  font-size: 1.4rem;
   padding-top: 0.8rem;
   padding-bottom: 0.8rem;
 }
@@ -516,10 +516,76 @@
 }
 
 .order-report-container .all-checkbox label {
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .order-report-container .display-btn {
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   padding: 1rem 1.2rem;
+}
+
+/* ---- Layout fixes (responsive pass) — order / refund-return / cancelled report filters ---- */
+.order-report-container .order-report-header {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem 6rem;
+  min-height: 56px;
+}
+.order-report-container .order-report-header .company-name {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.6rem, 2vw, 2.2rem);
+}
+/* Close button: keep it pinned top-right at every width (a phone rule from the
+   sales report stretched it across the title). */
+.order-report-container .order-report-header .header-icons,
+.order-report-container .order-report-header > .icon-btn {
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  left: auto;
+}
+.order-report-container .order-report-header > .icon-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border-radius: 10px;
+}
+.order-report-container .calendar-icon {
+  display: none;
+}
+.order-report-container .date-input {
+  padding-left: 1.2rem;
+}
+.order-report-container input::placeholder {
+  font-size: inherit;
+  font-weight: 400;
+}
+.order-report-container .filter-group label {
+  font-size: 1.2rem;
+}
+.order-report-container .display-options-title {
+  white-space: nowrap;
+  font-size: clamp(1.4rem, 1.6vw, 1.8rem);
+}
+@media (max-width: 640px) {
+  .order-report-container .order-report-header {
+    padding: 1.2rem 5.4rem 1.2rem 1.6rem;
+    justify-content: flex-start;
+  }
+  .order-report-container .order-report-header .company-name {
+    text-align: left;
+  }
+  .order-report-container .filter-section {
+    margin: 1rem;
+    padding: 1.2rem;
+  }
+  .order-report-container .filter-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .order-report-container .display-options-section {
+    padding: 1.6rem 1.2rem 1.2rem;
+  }
 }

@@ -13,7 +13,7 @@
   border-radius: 14px;
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   display: grid;
-  grid-template-columns: 360px 1fr;
+  grid-template-columns: 360px minmax(0, 1fr);
   min-height: 84vh;
   overflow: hidden;
 }
@@ -38,7 +38,7 @@
   align-items: center;
   gap: 8px;
   text-transform: uppercase;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   letter-spacing: 0.06em;
   color: #1f2937;
 }
@@ -87,7 +87,7 @@
 .chat-sidebar-meta {
   margin: 0 14px 10px;
   color: #64748b;
-  font-size: 0.86rem;
+  font-size: 1.25rem;
 }
 
 .chat-list {
@@ -103,7 +103,7 @@
   border-radius: 10px;
   padding: 10px;
   display: grid;
-  grid-template-columns: 38px 1fr auto;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
   gap: 9px;
   align-items: center;
   cursor: pointer;
@@ -138,7 +138,7 @@
 .item-main p {
   margin: 2px 0 0;
   color: #64748b;
-  font-size: 0.82rem;
+  font-size: 1.25rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -151,7 +151,7 @@
 
 .item-meta small {
   display: block;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
 }
 
 .unread {
@@ -164,7 +164,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -191,7 +191,7 @@
 .chat-main-header p {
   margin: 2px 0 0;
   color: #64748b;
-  font-size: 0.8rem;
+  font-size: 1.25rem;
 }
 
 .mobile-back {
@@ -223,7 +223,7 @@
   border: 1px solid #d9e0e8;
   border-radius: 999px;
   padding: 4px 10px;
-  font-size: 0.74rem;
+  font-size: 1.2rem;
   margin: 8px 0;
 }
 
@@ -250,7 +250,7 @@
 }
 
 .bubble small {
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   opacity: 0.82;
   text-align: right;
 }
@@ -259,7 +259,7 @@
   border-top: 1px solid #dbe2ea;
   padding: 12px;
   display: grid;
-  grid-template-columns: 1fr 44px auto;
+  grid-template-columns: minmax(0, 1fr) 44px auto;
   gap: 8px;
   align-items: center;
   background: #f5f7fa;
@@ -363,7 +363,7 @@
 
 @media (max-width: 980px) {
   .chat-shell {
-    grid-template-columns: 320px 1fr;
+    grid-template-columns: 320px minmax(0, 1fr);
   }
 }
 
@@ -373,7 +373,7 @@
   }
 
   .chat-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 90vh;
   }
 
@@ -388,4 +388,10 @@
   .bubble {
     max-width: 88%;
   }
+}
+
+/* Base text size for this screen: the app sets html{font-size:62.5%}, so any
+   text without its own size inherited 10px from <body>. */
+.chat-page {
+  font-size: 1.4rem;
 }

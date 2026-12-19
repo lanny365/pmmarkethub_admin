@@ -336,7 +336,8 @@ const Refund = ({ toggleRefundModal }) => {
   // Styles
   const styles = {
     container: {
-      maxWidth: "980px",
+      maxWidth: "100%",
+      fontSize: "1.3rem",
       margin: "0 auto",
       padding: "14px",
       fontFamily: "'Montserrat', sans-serif",
@@ -346,6 +347,8 @@ const Refund = ({ toggleRefundModal }) => {
       boxShadow: "0 20px 45px rgba(18, 57, 110, 0.12)"
     },
     header: {
+      flexWrap: "wrap",
+      rowGap: "8px",
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
@@ -374,6 +377,9 @@ const Refund = ({ toggleRefundModal }) => {
       padding: "4px"
     },
     title: {
+      flex: "1 1 12rem",
+      minWidth: 0,
+      textAlign: "center",
       fontSize: "1.7rem",
       fontWeight: "700",
       color: "#eef5ff",
@@ -382,6 +388,8 @@ const Refund = ({ toggleRefundModal }) => {
       letterSpacing: "0.05em"
     },
     headerRight: {
+      marginLeft: "auto",
+      flex: "0 0 auto",
       display: "flex",
       alignItems: "center",
       gap: "8px"
@@ -394,7 +402,7 @@ const Refund = ({ toggleRefundModal }) => {
       background: "transparent",
       color: "#e8f2ff",
       border: "none",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       cursor: "pointer",
       width: "30px",
       height: "30px",
@@ -408,7 +416,7 @@ const Refund = ({ toggleRefundModal }) => {
       padding: "12px 20px",
       borderRadius: "8px",
       marginBottom: "12px",
-      fontSize: "0.9rem",
+      fontSize: "1.3rem",
       fontWeight: "500",
       textAlign: "center"
     },
@@ -431,7 +439,7 @@ const Refund = ({ toggleRefundModal }) => {
     },
     label: {
       display: "block",
-      fontSize: "0.95rem",
+      fontSize: "1.3rem",
       fontWeight: "700",
       color: "#5e7ca8",
       marginBottom: "8px",
@@ -443,7 +451,7 @@ const Refund = ({ toggleRefundModal }) => {
       padding: "12px 15px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1.05rem",
+      fontSize: "1.4rem",
       backgroundColor: "white",
       cursor: "pointer",
       fontFamily: "inherit",
@@ -479,12 +487,12 @@ const Refund = ({ toggleRefundModal }) => {
       borderBottom: "1px solid #e9ecef"
     },
     infoLabel: {
-      fontSize: "0.9rem",
+      fontSize: "1.3rem",
       fontWeight: "600",
       color: "#6c757d"
     },
     infoValue: {
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontWeight: "500",
       color: "#333"
     },
@@ -511,7 +519,7 @@ const Refund = ({ toggleRefundModal }) => {
       padding: "12px 15px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontFamily: "inherit",
       resize: "vertical",
       minHeight: "80px",
@@ -519,7 +527,7 @@ const Refund = ({ toggleRefundModal }) => {
     },
     button: {
       padding: "14px",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontWeight: "700",
       border: "none",
       borderRadius: "8px",
@@ -553,7 +561,7 @@ const Refund = ({ toggleRefundModal }) => {
     },
     actionRow: {
       display: "grid",
-      gridTemplateColumns: "1fr 1fr",
+      gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
       gap: "10px",
       marginTop: "12px"
     },
@@ -704,7 +712,7 @@ const Refund = ({ toggleRefundModal }) => {
               </div>
               
               <div style={styles.refundAmount}>
-                <span style={{ fontSize: "0.9rem", color: "#666", display: "block", marginBottom: "5px" }}>
+                <span style={{ fontSize: "1.3rem", color: "#666", display: "block", marginBottom: "5px" }}>
                   TOTAL AMOUNT AFTER 15% DEDUCTION
                 </span>
                 <span style={styles.refundAmountValue}>

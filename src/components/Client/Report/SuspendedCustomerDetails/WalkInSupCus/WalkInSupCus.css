@@ -26,7 +26,7 @@
 
 .walkin-suspended-report-standard .heading {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
@@ -37,14 +37,14 @@
 .walkin-suspended-report-standard .heading1 {
   margin: 0;
   color: #0b458d;
-  font-size: clamp(1.25rem, 1.8vw, 1.8rem);
+  font-size: clamp(1.6rem, 1.8vw, 2.2rem);
   font-weight: 800;
 }
 
 .walkin-suspended-report-standard .p1 {
   margin: 2px 0;
   color: #4f6788;
-  font-size: 0.82rem;
+  font-size: 1.25rem;
   font-weight: 600;
 }
 
@@ -75,7 +75,7 @@
   border: 1px solid #b7d1f3;
   border-radius: 12px;
   padding: 10px 14px;
-  font-size: 0.94rem;
+  font-size: 1.3rem;
   color: #1c3f6a;
   background: #ffffff;
 }
@@ -102,7 +102,7 @@
   background: linear-gradient(90deg, #0b4da5 0%, #0867db 50%, #4c9eff 100%);
   color: #fff;
   text-align: center;
-  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  font-size: clamp(1.3rem, 1.3vw, 1.6rem);
   font-weight: 800;
   letter-spacing: 0.05em;
 }
@@ -114,7 +114,7 @@
   color: #0f4f9f;
   border-top: 1px solid #d6e7fb;
   border-bottom: 1px solid #d6e7fb;
-  font-size: 0.74rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
@@ -131,10 +131,48 @@
   }
 
   .walkin-suspended-report-standard .heading {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .walkin-suspended-report-standard .search {
     width: 100%;
+  }
+}
+
+/* ---- Small screens: the report "table" is built from percentage-width
+   flex cells, so at phone width the column headings collided
+   (S/NNAME, GENDER over ACCOUNT NO.). Give the grid a sensible minimum
+   width and let the card scroll sideways instead. ---- */
+.walkin-suspended-report-standard .heading > div:empty {
+  display: none;
+}
+
+.walkin-suspended-report-standard .heading > div {
+  min-width: 0;
+}
+
+.walkin-suspended-report-standard .table-div {
+  min-height: 0;
+  overflow: auto;
+}
+
+.walkin-suspended-report-standard .tr1 > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 820px) {
+  .walkin-suspended-report-standard .table-div > div {
+    min-width: 700px;
+  }
+
+  .walkin-suspended-report-standard .heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .walkin-suspended-report-standard .heading1,
+  .walkin-suspended-report-standard .p1 {
+    text-align: left !important;
   }
 }

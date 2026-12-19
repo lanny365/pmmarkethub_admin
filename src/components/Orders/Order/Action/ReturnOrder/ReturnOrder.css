@@ -12,7 +12,7 @@
 
 .return-order-header {
   display: grid;
-  grid-template-columns: 52px 1fr auto;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
   background: #123b72;
@@ -50,7 +50,7 @@
 .return-order-header p {
   margin: 4px 0 0;
   color: #dbeafe;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
 }
 
 .return-order-header-actions {
@@ -81,7 +81,7 @@
   padding: 11px 14px;
   margin-bottom: 12px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
 .return-alert-error {
@@ -123,14 +123,14 @@
 .return-panel-heading h2 {
   margin: 0;
   color: #123b72;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 800;
 }
 
 .return-panel-heading span {
   color: #60728a;
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   text-align: right;
 }
 
@@ -171,7 +171,7 @@
 
 .return-field > span {
   color: #526781;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -243,7 +243,7 @@
 
 .return-reference-trigger strong {
   color: #1b65b9;
-  font-size: 0.75rem;
+  font-size: 1.2rem;
 }
 
 .return-reference-menu {
@@ -278,13 +278,13 @@
 
 .return-reference-menu strong {
   color: #123b72;
-  font-size: 0.88rem;
+  font-size: 1.2rem;
 }
 
 .return-reference-menu span,
 .return-reference-menu small {
   color: #60728a;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
@@ -340,7 +340,7 @@
 .return-admin-detail span {
   display: block;
   color: #64748b;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -349,7 +349,7 @@
 .return-admin-detail strong {
   display: block;
   color: #172033;
-  font-size: 0.94rem;
+  font-size: 1.3rem;
   margin-top: 4px;
   overflow-wrap: anywhere;
 }
@@ -364,7 +364,7 @@
 .return-eligibility h3 {
   margin: 0 0 10px;
   color: #123b72;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 800;
 }
 
@@ -389,7 +389,7 @@
 }
 
 .return-check-grid span {
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -406,7 +406,7 @@
   margin: 3px 0 0;
   color: #253245;
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
 }
 
 .return-proof-preview {
@@ -450,7 +450,7 @@
 
 .return-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -530,7 +530,7 @@
 .return-status {
   border-radius: 999px;
   padding: 4px 8px;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   font-style: normal;
   font-weight: 900;
   white-space: nowrap;
@@ -576,7 +576,7 @@
   background: #eef3f9;
   color: #1d3658;
   border: 1px solid #cbd8e8;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
 }
 
 .return-notice {
@@ -616,11 +616,11 @@
 
 @media (max-width: 991px) {
   .return-order-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .return-order-header {
-    grid-template-columns: 48px 1fr;
+    grid-template-columns: 48px minmax(0, 1fr);
   }
 
   .return-order-header-actions {
@@ -636,7 +636,7 @@
   .return-check-grid,
   .return-actions,
   .return-status-buttons {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .return-panel-heading {
@@ -657,7 +657,7 @@
 
 .return-exchange h3 {
   margin: 0 0 10px;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   color: #0f172a;
 }
 
@@ -678,5 +678,23 @@
 .return-exchange-preview {
   margin-top: 6px;
   color: #475569;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
+}
+
+/* ---- Layout fixes (responsive pass) ---- */
+.return-order-modal-host input::placeholder,
+.return-order-modal-host textarea::placeholder {
+  font-size: inherit;
+  font-weight: 400;
+}
+.return-order-modal-host .return-notification-options {
+  flex-wrap: wrap;
+}
+.return-order-modal-host .return-notification-options label {
+  white-space: nowrap;
+}
+.return-order-modal-host .return-order-shell,
+.return-order-modal-host button,
+.return-order-modal-host .return-empty {
+  font-size: 1.3rem;
 }

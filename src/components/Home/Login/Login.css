@@ -53,7 +53,7 @@ body.new_active-modal {
 .login-kicker {
   margin: 0 0 1rem;
   color: rgba(255, 255, 255, 0.78);
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -86,7 +86,7 @@ body.new_active-modal {
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.9);
-  font-size: 1.16rem;
+  font-size: 1.3rem;
   font-weight: 800;
 }
 
@@ -272,7 +272,7 @@ body.new_active-modal {
 
 @media (max-width: 920px) {
   .login-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .login-brand-panel {

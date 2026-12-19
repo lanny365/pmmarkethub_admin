@@ -50,26 +50,26 @@
 /* Grid Layouts */
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3rem 4rem;
 }
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 3rem 4rem;
 }
 
 .grid-customer {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem 3rem;
 }
 
 /* Loan section special layout: 5 fields → 3 columns with proper placement */
 .grid-loan {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem 3rem;
   align-items: end;
 }
@@ -118,7 +118,7 @@
 .text-center button {
   background-color: #0867db;
   color: white;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: bold;
   padding: 1.4rem 3rem;
   border: none;

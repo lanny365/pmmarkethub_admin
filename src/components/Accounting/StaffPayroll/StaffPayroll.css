@@ -107,7 +107,7 @@
   display: block;
   text-transform: uppercase;
   letter-spacing: 0.28em;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: rgba(255, 255, 255, 0.82);
 }
@@ -154,7 +154,7 @@
   box-shadow: 0 8px 22px rgba(11, 74, 162, 0.08);
   padding: 0.5rem;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.5rem;
   overflow-x: auto;
 }
@@ -178,7 +178,7 @@
 }
 
 .payroll-naira-icon {
-  font-size: 1.05rem;
+  font-size: 1.3rem;
   font-weight: 900;
   line-height: 1;
 }
@@ -245,7 +245,7 @@
 .payroll-mapping-panel h3 {
   margin: 0 0 1rem;
   color: #1d2939;
-  font-size: 0.98rem;
+  font-size: 1.2rem;
   font-weight: 900;
   padding-bottom: 0.8rem;
   border-bottom: 1px solid #e6edf5;
@@ -273,7 +273,7 @@
 .payroll-field span {
   color: #34465f;
   font-weight: 800;
-  font-size: 0.86rem;
+  font-size: 1.2rem;
 }
 
 .payroll-field em {
@@ -375,7 +375,7 @@
   display: inline-block;
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   font-weight: 800;
   background: #e6f4ea;
   color: #1a7f37;
@@ -435,7 +435,7 @@
 .payroll-salary-group-header h4 {
   margin: 0;
   color: #1d2939;
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   font-weight: 900;
 }
 
@@ -489,7 +489,7 @@
 .payroll-salary-summary span {
   display: block;
   color: #52677f;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -498,7 +498,7 @@
   display: block;
   margin-top: 0.45rem;
   color: #172033;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 900;
   overflow-wrap: anywhere;
 }
@@ -566,7 +566,7 @@
 .payroll-payslip-summary span {
   display: block;
   text-transform: uppercase;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 900;
   color: rgba(255, 255, 255, 0.78);
 }
@@ -588,7 +588,7 @@
 .payroll-payslip-head strong {
   display: block;
   margin-top: 0.35rem;
-  font-size: 1rem;
+  font-size: 1.3rem;
 }
 
 .payroll-payslip-summary {
@@ -615,7 +615,7 @@
   display: block;
   margin-top: 0.45rem;
   color: #172033;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 900;
 }
 
@@ -629,7 +629,7 @@
 .payroll-payslip-lines h5 {
   margin: 0 0 0.75rem;
   color: #1d2939;
-  font-size: 0.88rem;
+  font-size: 1.2rem;
   font-weight: 900;
 }
 
@@ -686,7 +686,7 @@
 .payroll-table-wrap th {
   background: #0867db;
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   text-transform: uppercase;
   font-weight: 900;
 }
@@ -723,7 +723,7 @@
 .dashboard-stat-box span {
   display: block;
   color: #4f637d;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   margin-bottom: 0.6rem;
@@ -740,7 +740,7 @@
 .dashboard-stat-box small {
   display: block;
   color: #7d8fa3;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   margin-top: 0.4rem;
   font-weight: 600;
 }
@@ -791,7 +791,7 @@
 .dashboard-status-box span {
   display: block;
   color: #4f637d;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   margin-bottom: 0.6rem;
@@ -819,7 +819,7 @@
 
 .dashboard-status-box small {
   display: block;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
@@ -839,7 +839,7 @@
   display: inline-block;
   padding: 0.35rem 0.8rem;
   border-radius: 6px;
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -886,14 +886,14 @@
   text-align: center;
   color: #172033;
   font-weight: 800;
-  font-size: 0.7rem;
+  font-size: 1.2rem;
   z-index: 1;
 }
 
 @media (max-width: 1000px) {
   .payroll-hero,
   .payroll-two-column {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .payroll-stat-grid,
@@ -929,7 +929,7 @@
   }
 
   .payroll-tabs {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .payroll-stat-grid,
@@ -940,7 +940,7 @@
   .payroll-grid.two,
   .payroll-grid.three,
   .payroll-dashboard-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .payroll-payslip-toolbar,
@@ -961,11 +961,11 @@
   }
 
   .payroll-salary-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .payroll-setup-breakdown-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .payroll-salary-row .payroll-icon-btn {
@@ -982,7 +982,7 @@
   }
 
   .payroll-map-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .payroll-map-row strong {
@@ -1016,4 +1016,119 @@
   .payroll-payslip-card {
     border: 1px solid #8898aa;
   }
+}
+
+/* Readable base size: unstyled payroll copy inherited Bootstrap's 1rem (10px). */
+.payroll-page {
+  font-size: 1.4rem;
+}
+
+.payroll-page button,
+.payroll-page input,
+.payroll-page select,
+.payroll-page textarea {
+  font-size: 1.35rem;
+}
+
+/* The hero's blanket `span` styling (white, uppercase, block) also hit the
+   shared branch badge inside it, leaving an empty white pill. */
+.payroll-hero .branch-badge {
+  display: inline-flex;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #4a5468;
+}
+
+.payroll-hero .branch-badge--scoped {
+  color: #1b4f9c;
+}
+
+.payroll-hero .branch-badge .branch-badge-text {
+  display: inline;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.payroll-hero > div:first-child > div[style] {
+  justify-content: flex-start !important;
+}
+
+/* Restore heading hierarchy now that body copy is 14px. */
+.payroll-hero h1 {
+  font-size: clamp(2rem, 2.2vw, 2.6rem);
+}
+
+.payroll-stat-grid strong {
+  font-size: 1.9rem;
+}
+
+.payroll-card-header h2 {
+  font-size: 1.7rem;
+}
+
+.payroll-section h3,
+.payroll-mapping-panel h3,
+.payroll-payslip-toolbar h3 {
+  font-size: 1.5rem;
+}
+
+.payroll-salary-group-header h4,
+.payroll-payslip-head h4 {
+  font-size: 1.4rem;
+}
+
+.payroll-hero span,
+.payroll-stat-grid span {
+  letter-spacing: 0.14em;
+}
+
+.payroll-tabs button {
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .payroll-stat-grid {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+
+  .payroll-stat-grid div {
+    min-height: 0;
+  }
+
+  .payroll-tabs button {
+    font-size: 1.3rem;
+    gap: 0.5rem;
+  }
+}
+
+/* Setup breakdown: two groups side by side need ~42rem each for their
+   name / account / delete row, which a tablet cannot give. Stack the groups
+   and let the row columns shrink instead of pushing the card wider. */
+@media (max-width: 1000px) {
+  .payroll-page .payroll-salary-breakdown.payroll-setup-breakdown {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 641px) {
+  .payroll-page .payroll-setup-breakdown-row {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) 36px;
+  }
+
+  .payroll-page .payroll-salary-row {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) 36px;
+  }
+}
+
+.payroll-page .payroll-salary-row > *,
+.payroll-page .payroll-setup-breakdown-row > * {
+  min-width: 0;
 }

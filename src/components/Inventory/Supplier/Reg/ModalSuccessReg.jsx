@@ -32,7 +32,7 @@ const ModalSuccessReg = ({ isOpen, toggleModalSuccessReg, setModalSuccess }) => 
           </div>
         </div>
         <div style={{ textAlign: "center", marginTop: "2rem", padding: "0 2rem" }}>
-          <p style={{ fontSize: "1.1rem", color: "#666", marginBottom: "1.5rem" }}>
+          <p style={{ fontSize: "1.4rem", color: "#666", marginBottom: "1.5rem" }}>
             The supplier registration is waiting for admin approval:
             <br />
             <strong style={{ color: "#0867db" }}>
@@ -49,7 +49,7 @@ const ModalSuccessReg = ({ isOpen, toggleModalSuccessReg, setModalSuccess }) => 
             style={{
               textDecoration: "none",
               padding: "0.8rem 2rem",
-              fontSize: "1.1rem",
+              fontSize: "1.4rem",
               fontWeight: "600",
               textTransform: "uppercase",
             }}

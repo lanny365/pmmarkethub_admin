@@ -194,7 +194,7 @@ const ProductMovementReport = ({ toggleReportOrModal }) => {
                 display: "flex",
                 alignItems: "center",
                 gap: "8px",
-                fontSize: "0.82rem",
+                fontSize: "1.2rem",
                 color: "rgba(255,255,255,0.9)",
               }}
             >
@@ -221,7 +221,7 @@ const ProductMovementReport = ({ toggleReportOrModal }) => {
                   color: "white",
                   borderRadius: "999px",
                   padding: "2px 10px",
-                  fontSize: "0.78rem",
+                  fontSize: "1.2rem",
                   cursor: refreshing || loading ? "default" : "pointer",
                 }}
               >
@@ -246,7 +246,7 @@ const ProductMovementReport = ({ toggleReportOrModal }) => {
         >
           <label
             htmlFor="movement-report-branch"
-            style={{ fontWeight: 700, color: "#274b78", fontSize: "0.9rem" }}
+            style={{ fontWeight: 700, color: "#274b78", fontSize: "1.3rem" }}
           >
             Branch
           </label>
@@ -260,7 +260,7 @@ const ProductMovementReport = ({ toggleReportOrModal }) => {
               padding: "10px 14px",
               border: "1.5px solid #c6daf7",
               borderRadius: "8px",
-              fontSize: "0.95rem",
+              fontSize: "1.3rem",
               background: "white",
               color: "#274b78",
               cursor: "pointer",
@@ -274,12 +274,12 @@ const ProductMovementReport = ({ toggleReportOrModal }) => {
             ))}
           </select>
           {branchesLoading && (
-            <span style={{ color: "#5c7ba6", fontSize: "0.85rem" }}>Loading branches…</span>
+            <span style={{ color: "#5c7ba6", fontSize: "1.2rem" }}>Loading branches…</span>
           )}
 
           <label
             htmlFor="movement-report-start"
-            style={{ fontWeight: 700, color: "#274b78", fontSize: "0.9rem", marginLeft: "12px" }}
+            style={{ fontWeight: 700, color: "#274b78", fontSize: "1.3rem", marginLeft: "12px" }}
           >
             From
           </label>
@@ -292,14 +292,14 @@ const ProductMovementReport = ({ toggleReportOrModal }) => {
               padding: "10px 14px",
               border: "1.5px solid #c6daf7",
               borderRadius: "8px",
-              fontSize: "0.95rem",
+              fontSize: "1.3rem",
               background: "white",
               color: "#274b78",
             }}
           />
           <label
             htmlFor="movement-report-end"
-            style={{ fontWeight: 700, color: "#274b78", fontSize: "0.9rem" }}
+            style={{ fontWeight: 700, color: "#274b78", fontSize: "1.3rem" }}
           >
             To
           </label>
@@ -312,7 +312,7 @@ const ProductMovementReport = ({ toggleReportOrModal }) => {
               padding: "10px 14px",
               border: "1.5px solid #c6daf7",
               borderRadius: "8px",
-              fontSize: "0.95rem",
+              fontSize: "1.3rem",
               background: "white",
               color: "#274b78",
             }}

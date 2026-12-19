@@ -10,7 +10,7 @@
   gap: 30px;
 }
 
-.activate-heading {
+.activate-main .activate-heading {
   color: #0867db;
   font-size: 32px;
   font-weight: 700;
@@ -18,7 +18,7 @@
   letter-spacing: 0.5px;
 }
 
-.activate-box {
+.activate-main .activate-box {
   background-color: #ffffff;
   width: 95%;
   max-width: 90%;
@@ -30,21 +30,21 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.activate-form-column {
+.activate-main .activate-form-column {
   display: flex;
   flex-direction: column;
   gap: 20px;
   width: 100%;
 }
 
-.input-cont {
+.activate-main .input-cont {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 10px;
 }
 
-.input-cont label {
+.activate-main .input-cont label {
   font-size: 14px;
   font-weight: 600;
   color: #555;
@@ -53,7 +53,7 @@
   white-space: nowrap;
 }
 
-.input-field {
+.activate-main .input-field {
   border: 1px solid #cfcfcf;
   padding: 12px 16px;
   border-radius: 6px;
@@ -64,24 +64,24 @@
   background-color: #ffffff;
 }
 
-.input-field:focus {
+.activate-main .input-field:focus {
   outline: none;
   border-color: #0867db;
   box-shadow: 0 0 0 1px rgba(8, 103, 219, 0.15);
 }
 
-.btn-cont {
+.activate-main .btn-cont {
   display: flex;
   gap: 20px;
   justify-content: center;
   align-items: center;
 }
 
-.btn-cont-mid {
+.activate-main .btn-cont-mid {
   margin-top: 10px;
 }
 
-.btn-update {
+.activate-main .btn-update {
   padding: 15px 35px;
   border-radius: 5px;
   border: none;
@@ -97,13 +97,13 @@
   min-width: 200px;
 }
 
-.btn-update:hover {
+.activate-main .btn-update:hover {
   background-color: #0654b8;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(8, 103, 219, 0.3);
 }
 
-.btn-warning {
+.activate-main .btn-warning {
   padding: 15px 35px;
   border-radius: 5px;
   border: none;
@@ -119,13 +119,13 @@
   min-width: 200px;
 }
 
-.btn-warning:hover {
+.activate-main .btn-warning:hover {
   background-color: #fb6b6d;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(252, 138, 139, 0.3);
 }
 
-.btn-change {
+.activate-main .btn-change {
   padding: 15px 35px;
   border-radius: 5px;
   border: none;
@@ -141,13 +141,13 @@
   min-width: 200px;
 }
 
-.btn-change:hover {
+.activate-main .btn-change:hover {
   background-color: #0654b8;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(8, 103, 219, 0.3);
 }
 
-.btn-close {
+.activate-main .btn-close {
   padding: 15px 35px;
   border-radius: 5px;
   border: none;
@@ -163,29 +163,84 @@
   min-width: 150px;
 }
 
-.btn-close:hover {
+.activate-main .btn-close:hover {
   background-color: #fb6b6d;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(252, 138, 139, 0.3);
 }
 
 @media (max-width: 968px) {
-  .activate-box {
+  .activate-main .activate-box {
     padding: 30px 20px;
   }
 
-  .input-field {
+  .activate-main .input-field {
     min-width: 100%;
   }
 
-  .btn-cont {
+  .activate-main .btn-cont {
     flex-direction: column;
   }
 
-  .btn-update,
-  .btn-warning,
-  .btn-change,
-  .btn-close {
+  .activate-main .btn-update,
+  .activate-main .btn-warning,
+  .activate-main .btn-change,
+  .activate-main .btn-close {
+    width: 100%;
+  }
+}
+
+/* Small screens: stack label over field instead of forcing a 100% min-width
+   field beside its label (which pushed the form off the page). */
+.activate-main .input-field {
+  min-width: 0;
+}
+
+.activate-main .activate-heading {
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  text-align: center;
+  line-height: 1.2;
+  padding: 0 1.6rem;
+}
+
+@media (max-width: 968px) {
+  .activate-main .input-cont {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .activate-main .input-field {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .activate-main .btn-update,
+  .activate-main .btn-warning,
+  .activate-main .btn-change,
+  .activate-main .btn-close {
+    min-width: 0;
+  }
+}
+
+/* "btn-close" is also Bootstrap's dismiss button: it added an X glyph behind
+   the CLEAR label, content-box sizing (so width:100% spilled the card) and
+   50% opacity. Neutralise those for this page's own button. */
+.activate-main .btn-close {
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  background-image: none;
+  opacity: 1;
+}
+
+.activate-main .btn-close:hover,
+.activate-main .btn-close:focus {
+  opacity: 1;
+}
+
+@media (max-width: 968px) {
+  .activate-main .btn-close {
     width: 100%;
   }
 }

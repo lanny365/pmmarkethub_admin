@@ -45,13 +45,13 @@
   color: #f3f8ff;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
 }
 
 .ignored-title p {
   margin: 2px 0 0;
   color: #dce9ff;
-  font-size: 0.84rem;
+  font-size: 1.25rem;
 }
 
 .ignored-actions {
@@ -86,7 +86,7 @@
 .ignored-toolbar p {
   margin: 0;
   color: #5c79a4;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
 .ignored-clear {
@@ -117,7 +117,7 @@
 
 .ignored-row {
   display: grid;
-  grid-template-columns: 64px 1fr auto;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
@@ -142,7 +142,7 @@
 .caller-main h4 {
   margin: 0;
   color: #1b4276;
-  font-size: 1rem;
+  font-size: 1.3rem;
 }
 
 .caller-main p {
@@ -245,7 +245,7 @@
 
 @media (max-width: 760px) {
   .ignored-row {
-    grid-template-columns: 54px 1fr;
+    grid-template-columns: 54px minmax(0, 1fr);
   }
 
   .caller-btns {
@@ -258,4 +258,26 @@
     flex: 1;
     justify-content: center;
   }
+}
+
+/* Base text size for this screen: the app sets html{font-size:62.5%}, so any
+   text without its own size inherited 10px from <body>. */
+.ignored-page {
+  font-size: 1.4rem;
+}
+
+/* The header logo (Flogo.png) is the white-on-transparent mark; on a solid
+   white tile it was invisible (an empty white square). */
+.ignored-title img {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.ignored-title {
+  min-width: 0;
+}
+
+.ignored-title h2,
+.ignored-title p {
+  overflow-wrap: anywhere;
 }

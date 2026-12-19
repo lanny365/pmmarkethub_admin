@@ -52,7 +52,7 @@
 
 .email-layout {
   display: grid;
-  grid-template-columns: 260px 1fr 420px;
+  grid-template-columns: 260px minmax(0, 1fr) 420px;
   min-height: 78vh;
 }
 
@@ -141,7 +141,7 @@
 .sidebar-stats h5 {
   margin: 0 0 10px;
   text-transform: uppercase;
-  font-size: 0.77rem;
+  font-size: 1.25rem;
   letter-spacing: 0.05em;
   color: #4d6890;
 }
@@ -151,7 +151,7 @@
   justify-content: space-between;
   padding: 7px 0;
   border-bottom: 1px solid #edf3fc;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
 }
 
 .stat-item:last-child {
@@ -193,7 +193,7 @@
   border: 1px solid #c9daf0;
   border-radius: 10px;
   padding: 0 14px 0 38px;
-  font-size: 0.93rem;
+  font-size: 1.3rem;
 }
 
 .search-box input:focus,
@@ -248,7 +248,7 @@
   border: 1px solid #d2e0f3;
   border-radius: 10px;
   background: #f1f7ff;
-  font-size: 0.88rem;
+  font-size: 1.25rem;
   color: #3b5c88;
   margin-bottom: 10px;
 }
@@ -269,7 +269,7 @@
   cursor: pointer;
   display: grid;
   align-items: center;
-  grid-template-columns: 28px 34px 1fr 24px 68px;
+  grid-template-columns: 28px 34px minmax(0, 1fr) 24px 68px;
   gap: 12px;
   padding: 12px 14px;
 }
@@ -364,7 +364,7 @@
 .email-attachment,
 .email-time {
   color: #6b84aa;
-  font-size: 0.82rem;
+  font-size: 1.25rem;
 }
 
 .email-details {
@@ -384,13 +384,13 @@
 .details-header h3 {
   margin: 0;
   color: #11386e;
-  font-size: 1rem;
+  font-size: 1.3rem;
 }
 
 .details-header p {
   margin: 4px 0 0;
   color: #56739f;
-  font-size: 0.82rem;
+  font-size: 1.25rem;
   text-transform: uppercase;
 }
 
@@ -456,14 +456,14 @@
 
 .sender-info-large h4 {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 1.3rem;
   color: #173d73;
 }
 
 .sender-info-large p {
   margin: 2px 0;
   color: #54729f;
-  font-size: 0.88rem;
+  font-size: 1.25rem;
 }
 
 .email-date {
@@ -526,7 +526,7 @@
   border: 1px solid #c9daf0;
   padding: 12px;
   resize: vertical;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   color: #1f4676;
 }
 
@@ -572,7 +572,7 @@
   margin: 0;
   color: #133f79;
   text-transform: uppercase;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   letter-spacing: 0.04em;
 }
 
@@ -583,7 +583,7 @@
 }
 
 .compose-modal-body label {
-  font-size: 0.82rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: #4b6790;
   text-transform: uppercase;
@@ -596,7 +596,7 @@
   border-radius: 8px;
   background: #fff;
   color: #1f4676;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
 }
 
 .compose-input {
@@ -644,7 +644,7 @@
 }
 
 .attachment-name {
-  font-size: 0.82rem;
+  font-size: 1.25rem;
   color: #4f6f9c;
 }
 
@@ -747,13 +747,13 @@
 
 @media (max-width: 1280px) {
   .email-layout {
-    grid-template-columns: 230px 1fr 360px;
+    grid-template-columns: 230px minmax(0, 1fr) 360px;
   }
 }
 
 @media (max-width: 1040px) {
   .email-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .email-sidebar {
@@ -789,8 +789,14 @@
   }
 
   .email-item {
-    grid-template-columns: 22px 28px 1fr 20px 56px;
+    grid-template-columns: 22px 28px minmax(0, 1fr) 20px 56px;
     gap: 8px;
     padding: 10px 10px;
   }
+}
+
+/* Base text size for this screen: the app sets html{font-size:62.5%}, so any
+   text without its own size inherited 10px from <body>. */
+.email-support-page {
+  font-size: 1.4rem;
 }

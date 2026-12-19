@@ -58,7 +58,7 @@
 
 .module-brand-subtitle {
   color: rgba(255, 255, 255, 0.82);
-  font-size: 0.9rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 
@@ -144,7 +144,7 @@
 .module-heading-copy p {
   margin: 0.35rem 0 0;
   color: #5f7fae;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 600;
 }
 
@@ -153,7 +153,7 @@
   border-radius: 999px;
   background: rgba(8, 103, 219, 0.1);
   color: #0867db;
-  font-size: 0.82rem;
+  font-size: 1.1rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -199,7 +199,7 @@
   border-radius: 50%;
   background: rgba(8, 103, 219, 0.1);
   color: #0867db;
-  font-size: 0.82rem;
+  font-size: 1.1rem;
   font-weight: 900;
 }
 
@@ -222,13 +222,13 @@
 
 .module-user-copy strong {
   color: #052f6f;
-  font-size: 0.9rem;
+  font-size: 1.25rem;
   font-weight: 1000;
 }
 
 .module-user-copy small {
   color: #526781;
-  font-size: 0.68rem;
+  font-size: 1.05rem;
   font-weight: 850;
   text-transform: uppercase;
 }
@@ -256,4 +256,135 @@
     width: 100%;
     justify-content: flex-start;
   }
+}
+
+/* Fly-out submenus of the right-most nav items used to open to the right, past
+   the edge of the window (a permanent sideways scrollbar, and the menu cut off
+   when opened). Open them to the left instead, and never let a hidden menu
+   widen the page. */
+.module-page-shell {
+  overflow-x: clip;
+}
+
+.module-desktop-nav .order-ul-dropdown,
+.module-desktop-nav .customer-details-subdropdown,
+.module-desktop-nav .suspended-details-subdropdown {
+  left: auto !important;
+  right: calc(100% + 10px);
+}
+
+.module-desktop-nav .container-fluid,
+.module-heading-band > * {
+  min-width: 0;
+}
+
+/* The module menu bar stays pinned to the top of the window while the page
+   scrolls underneath it. */
+.module-page-shell .module-desktop-nav {
+  position: sticky;
+  top: 1rem;
+  z-index: 1020;
+}
+
+.module-page-shell .module-mobile-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+/* Things that stopped the bar from sticking on some hubs: a wrapper div around
+   the nav (Inventory), an overflow:hidden page shell (Client), and module CSS
+   that re-set position (Recovery). */
+.module-page-shell > div:has(> .module-desktop-nav) {
+  display: contents;
+}
+
+.mainn.module-page-shell {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.module-page-shell nav.module-desktop-nav {
+  position: sticky !important;
+  top: 1rem;
+  z-index: 1020;
+}
+
+/* Readable menu text on every module hub (pills were 9-11.6px), no wrapped
+   labels at tablet width, and no 13px phantom scroll: the nav's top margin
+   used to collapse out through the 100vh shell. */
+.module-page-shell {
+  display: flow-root;
+}
+
+.module-page-shell .module-desktop-nav .module-brand-subtitle {
+  font-size: 1.2rem;
+}
+
+.module-page-shell .module-desktop-nav .module-nav-links > li > a,
+.module-page-shell .module-desktop-nav .module-nav-links > li > button,
+.module-page-shell .module-desktop-nav .module-nav-pill,
+.module-page-shell .module-desktop-nav .module-logout-btn,
+.module-page-shell .module-desktop-nav .Log_Out-btn {
+  font-size: 1.3rem !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .module-page-shell .module-desktop-nav .module-brand-copy {
+    display: none;
+  }
+
+  .module-page-shell .module-desktop-nav .module-nav-links {
+    gap: 0.5rem !important;
+  }
+
+  .module-page-shell .module-desktop-nav .module-nav-links > li > a,
+  .module-page-shell .module-desktop-nav .module-nav-pill {
+    padding: 0.8rem 0.9rem !important;
+  }
+}
+
+/* When a hub has more menu items than fit (e.g. Delivery at tablet width),
+   wrap them into tidy right-aligned rows instead of ragged ones. */
+.module-page-shell .module-desktop-nav .module-nav-links {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center !important;
+  row-gap: 0.6rem !important;
+  margin-bottom: 0 !important;
+}
+
+.module-page-shell .module-desktop-nav .module-nav-links > li {
+  margin: 0 !important;
+  align-self: center;
+}
+
+.module-page-shell .module-desktop-nav .module-nav-links > li.nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.module-page-shell .module-desktop-nav .module-nav-links > li.nav-item > a > button,
+.module-page-shell .module-desktop-nav .module-nav-links > li.nav-item > button {
+  margin: 0 !important;
+}
+
+/* Layering of the sticky menu bars. Before they were sticky the module bar sat
+   at z-index 30, and many of the app's own pop-ups use overlays at z-index
+   1-1000. Keep the original layer, and drop the bar beneath everything while
+   any pop-up / overlay is open so it can never cover one. */
+.module-page-shell nav.module-desktop-nav,
+.module-page-shell #recovery-nav.module-desktop-nav {
+  z-index: 30 !important;
+}
+
+.module-page-shell .module-mobile-bar {
+  z-index: 30;
+}
+
+body:has(.modal.show, .modal-backdrop, .offcanvas.show, [class*="modal-overlay"], [class*="_overlay"], [class*="-overlay"], [class*="modal-backdrop"], .fixed.inset-0) .module-page-shell nav.module-desktop-nav,
+body:has(.modal.show, .modal-backdrop, .offcanvas.show, [class*="modal-overlay"], [class*="_overlay"], [class*="-overlay"], [class*="modal-backdrop"], .fixed.inset-0) .module-page-shell .module-mobile-bar,
+body:has(.modal.show, .modal-backdrop, .offcanvas.show, [class*="modal-overlay"], [class*="_overlay"], [class*="-overlay"], [class*="modal-backdrop"], .fixed.inset-0) .admin-navbar-shell {
+  z-index: 0 !important;
 }

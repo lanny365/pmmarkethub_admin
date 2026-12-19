@@ -373,7 +373,8 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
   };  // Styles
   const styles = {
     container: {
-      maxWidth: "1280px",
+      maxWidth: "100%",
+      fontSize: "1.3rem",
       margin: "0 auto",
       padding: "16px",
       fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -383,6 +384,8 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
       boxShadow: "0 20px 45px rgba(18, 57, 110, 0.12)"
     },
     header: {
+      flexWrap: "wrap",
+      rowGap: "8px",
       marginBottom: "16px",
       background: "linear-gradient(90deg, #103b7a 0%, #1b5cb8 100%)",
       border: "1px solid #114583",
@@ -401,6 +404,8 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
       justifyContent: "flex-start"
     },
     headerRight: {
+      marginLeft: "auto",
+      flex: "0 0 auto",
       width: "96px",
       display: "flex",
       justifyContent: "flex-end",
@@ -418,6 +423,9 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
       border: "1px solid #d7e6ff"
     },
     title: {
+      flex: "1 1 12rem",
+      minWidth: 0,
+      textAlign: "center",
       fontSize: "2rem",
       fontWeight: "700",
       color: "#eef5ff",
@@ -432,7 +440,7 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
     closeBtn: {
       background: "transparent",
       border: "none",
-      fontSize: "1.08rem",
+      fontSize: "1.4rem",
       cursor: "pointer",
       color: "#e8f2ff",
       width: "28px",
@@ -474,7 +482,7 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
     },
     label: {
       display: "block",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontWeight: "700",
       color: "#5e7ca8",
       textTransform: "uppercase",
@@ -486,7 +494,7 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
       padding: "11px 12px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1.12rem",
+      fontSize: "1.4rem",
       fontFamily: "inherit",
       transition: "border-color 0.2s ease",
       outline: "none",
@@ -497,7 +505,7 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
       padding: "11px 12px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1.12rem",
+      fontSize: "1.4rem",
       fontFamily: "inherit",
       backgroundColor: "#fff",
       cursor: "pointer"
@@ -507,7 +515,7 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
       padding: "11px 12px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1.12rem",
+      fontSize: "1.4rem",
       fontFamily: "inherit",
       resize: "vertical",
       minHeight: "80px"
@@ -517,7 +525,7 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
       padding: "11px 12px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1.12rem",
+      fontSize: "1.4rem",
       backgroundColor: "#f4f7fb",
       color: "#486892"
     },
@@ -542,7 +550,7 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
       padding: "12px 16px",
       borderRadius: "10px",
       marginBottom: "20px",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontWeight: "600",
       textAlign: "center"
     },
@@ -560,7 +568,7 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
       textAlign: "center",
       padding: "20px",
       color: "#486892",
-      fontSize: "1.02rem"
+      fontSize: "1.4rem"
     },
     spinner: {
       border: "3px solid #f3f4f6",
@@ -584,12 +592,12 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
       borderBottom: "1px solid #e5e7eb"
     },
     calculationLabel: {
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontWeight: "500",
       color: "#6b7280"
     },
     calculationValue: {
-      fontSize: "1.08rem",
+      fontSize: "1.4rem",
       fontWeight: "600",
       color: "#0867db"
     }
@@ -692,7 +700,7 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
                 </option>
               ))}
             </select>
-            <small style={{ display: "block", marginTop: "6px", fontSize: "0.85rem", color: "#6b7280" }}>
+            <small style={{ display: "block", marginTop: "6px", fontSize: "1.2rem", color: "#6b7280" }}>
               Showing {filteredReferenceNumbers.length} of {referenceNumbers.length} unpaid order reference{referenceNumbers.length === 1 ? "" : "s"}.
             </small>
           </div>
@@ -854,7 +862,7 @@ const OneOfOrder = ({ toggleOneOfOrdModal }) => {
                 </div>
                 <div style={{ ...styles.calculationRow, borderBottom: "none", marginTop: "10px", paddingTop: "10px", borderTop: "2px solid #0867db" }}>
                   <span style={{ ...styles.calculationLabel, fontWeight: "bold", color: "#0867db" }}>TOTAL AMOUNT</span>
-                  <span style={{ ...styles.calculationValue, fontSize: "1.1rem", fontWeight: "bold", color: "#10b981" }}>
+                  <span style={{ ...styles.calculationValue, fontSize: "1.4rem", fontWeight: "bold", color: "#10b981" }}>
                     {formatCurrency(totalAmount)}
                   </span>
                 </div>

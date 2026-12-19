@@ -8,7 +8,7 @@
 .approval-workspace-main {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 136px 28px 40px;
+  padding: 28px 28px 40px;
 }
 
 .approval-workspace-hero {
@@ -43,7 +43,7 @@
 .approval-workspace-hero p {
   max-width: 760px;
   margin: 10px 0 0;
-  font-size: 1rem;
+  font-size: 1.3rem;
   line-height: 1.6;
   color: #53667f;
 }
@@ -60,7 +60,7 @@
 .approval-workspace-stat-label {
   display: block;
   margin-bottom: 6px;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -80,14 +80,14 @@
   margin-bottom: 16px;
   padding: 16px 18px;
   border-radius: 18px;
-  font-size: 0.98rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 
 .approval-workspace-alert button {
   border: none;
   background: transparent;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -144,7 +144,7 @@
 
 .approval-surface-header p {
   margin: 8px 0 0;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   color: #61748d;
 }
 
@@ -153,7 +153,7 @@
   border-radius: 999px;
   background: #edf4ff;
   color: #1a63d8;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -182,7 +182,7 @@
   top: 0;
   padding: 14px 16px;
   background: #eff5ff;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -201,7 +201,7 @@
 .approval-table td {
   padding: 16px;
   border-bottom: 1px solid #edf2f8;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   color: #28405f;
   vertical-align: top;
 }
@@ -213,7 +213,7 @@
   padding: 10px 14px;
   background: #1466d8;
   color: #fff;
-  font-size: 0.86rem;
+  font-size: 1.2rem;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 10px 18px rgba(15, 106, 230, 0.18);
@@ -253,13 +253,13 @@
 }
 
 .approval-primary-cell strong {
-  font-size: 1rem;
+  font-size: 1.3rem;
   color: #17325b;
 }
 
 .approval-primary-cell span {
   color: #67809c;
-  font-size: 0.88rem;
+  font-size: 1.2rem;
 }
 
 .approval-pill-group {
@@ -275,7 +275,7 @@
   border-radius: 999px;
   background: #edf4ff;
   color: #1d5fc9;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
@@ -287,7 +287,7 @@
 .approval-empty strong {
   display: block;
   margin-bottom: 10px;
-  font-size: 1.08rem;
+  font-size: 1.3rem;
   color: #19345f;
 }
 
@@ -332,7 +332,7 @@
 
 .approval-detail-section h5 {
   margin: 0 0 16px;
-  font-size: 0.98rem;
+  font-size: 1.2rem;
   color: #24446f;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -354,7 +354,7 @@
 .approval-detail-field-label {
   display: block;
   margin-bottom: 8px;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -365,7 +365,7 @@
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
-  font-size: 0.98rem;
+  font-size: 1.2rem;
   color: #1f385e;
 }
 
@@ -373,7 +373,7 @@
   max-height: 180px;
   overflow: auto;
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   line-height: 1.5;
 }
 
@@ -392,13 +392,13 @@
   padding: 12px 14px;
   border-bottom: 1px solid #edf2f8;
   text-align: left;
-  font-size: 0.9rem;
+  font-size: 1.2rem;
 }
 
 .approval-detail-table th {
   background: #eff5ff;
   color: #315684;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -442,7 +442,7 @@
 }
 
 .approval-control-field label {
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -466,7 +466,7 @@
   border: none;
   border-radius: 16px;
   padding: 13px 18px;
-  font-size: 0.94rem;
+  font-size: 1.2rem;
   font-weight: 800;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
@@ -535,7 +535,7 @@
 }
 
 .supplier-contact-cell strong {
-  font-size: 0.94rem;
+  font-size: 1.2rem;
 }
 
 .supplier-terms-stack {
@@ -550,19 +550,19 @@
 
 .supplier-terms-stack em {
   color: #6d7f95;
-  font-size: 0.86rem;
+  font-size: 1.2rem;
   font-style: normal;
 }
 
 @media (max-width: 1180px) {
   .approval-workspace-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 760px) {
   .approval-workspace-main {
-    padding: 120px 16px 28px;
+    padding: 20px 16px 28px;
   }
 
   .approval-workspace-hero {
@@ -592,6 +592,72 @@
 
   .approval-detail-grid,
   .approval-control-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Grid/flex children must be allowed to shrink, otherwise a wide table inside
+   a card pushes the whole page sideways instead of scrolling in its own box. */
+.approval-workspace-grid > *,
+.approval-surface,
+.approval-workspace-hero > * {
+  min-width: 0;
+}
+
+.approval-table-scroll {
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  .approval-workspace-stat {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .approval-surface-header {
+    flex-wrap: wrap;
+  }
+}
+
+/* Card headings were the same 12px as their helper copy. */
+.approval-surface-header h2,
+.approval-surface-header h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.approval-surface-header p {
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.approval-empty p {
+  font-size: 1.3rem;
+}
+
+/* The queue table keeps a minimum width and scrolls sideways on narrow
+   screens; pin the empty-state message to the visible part of the card so
+   it is not cut off at the right edge. */
+.approval-table td > .approval-empty {
+  position: sticky;
+  left: 0;
+  width: var(--approval-empty-width, auto);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  .approval-surface-header {
+    padding: 18px 16px 0;
+  }
+
+  .approval-table-scroll {
+    padding: 14px 16px 18px;
+  }
+
+  .approval-table td > .approval-empty {
+    --approval-empty-width: calc(100vw - 9.6rem);
+    padding: 36px 8px;
   }
 }

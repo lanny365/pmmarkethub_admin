@@ -96,12 +96,12 @@
 
 .home-login-modal-content .login-form-subtitle {
   margin: 0.65rem 0 1.55rem;
-  font-size: 1.12rem;
+  font-size: 1.3rem;
 }
 
 .home-login-modal-content .login-label {
   margin-bottom: 0.55rem;
-  font-size: 1rem;
+  font-size: 1.3rem;
 }
 
 .home-login-modal-content .login-input {
@@ -110,7 +110,7 @@
 }
 
 .home-login-modal-content .login-input::placeholder {
-  font-size: 1.12rem;
+  font-size: 1.3rem;
 }
 
 .home-login-modal-content .login-input-wrap {
@@ -137,7 +137,7 @@
 .home-login-modal-content .login-error,
 .home-login-modal-content .login-success {
   margin-top: 1rem;
-  font-size: 1.12rem;
+  font-size: 1.3rem;
 }
 
 /**************************/
@@ -309,7 +309,7 @@
 
 .form__input-error-message {
   margin-top: 0.5rem;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   color: var(--color-error);
 }
 
@@ -362,7 +362,7 @@
 .grid-cols {
   margin-top: 4rem;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5rem;
 }
 .why_cards {
@@ -385,7 +385,7 @@
   font-family: "Montserrat", sans-serif;
   margin: 2.1rem 0;
 }
-.card-text {
+.why_cards .card-text {
   color: #868e96;
   font-size: 1.6rem;
   line-height: 24px;
@@ -409,7 +409,7 @@
 /**************************/
 .download-box {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 .img-download__box {
   height: fit-content;
@@ -560,7 +560,10 @@ width: 98% !important;
   object-fit: contain;
   margin: 5rem 0 2rem;
 }
-input {
+/* Was a bare `input` selector: it leaked 60% width, 2.4rem padding and 18px
+   text/placeholders into every form in the app. Scoped to the legacy footer
+   it was written for. */
+.footers-container input {
   width: 60%;
   padding: 2.4rem 2rem;
   border-radius: 8px;
@@ -569,7 +572,7 @@ input {
   font-size: 1.8rem;
   font-size: 1.8rem;
 }
-input::placeholder {
+.footers-container input::placeholder {
   font-size: 1.8rem;
   color: #adb5bd;
   font-family: "Montserrat";

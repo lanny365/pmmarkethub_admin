@@ -364,7 +364,7 @@ MOBILE-FIRST RECOVERY OFFICER FORM
 
 .recovery-officer-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -379,7 +379,7 @@ MOBILE-FIRST RECOVERY OFFICER FORM
   margin-bottom: 6px;
   color: #3f5f86;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -405,7 +405,7 @@ MOBILE-FIRST RECOVERY OFFICER FORM
 
 .recovery-officer-upload-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -473,7 +473,7 @@ MOBILE-FIRST RECOVERY OFFICER FORM
   }
 
   .recovery-officer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .recovery-officer-span-2 {
@@ -481,7 +481,7 @@ MOBILE-FIRST RECOVERY OFFICER FORM
   }
 
   .recovery-officer-upload-grid {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .recovery-officer-submit-btn {
@@ -614,7 +614,7 @@ MANAGE RECOVERY OFFICERS
   background: #eaf2ff;
   color: #2a4e7a;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.03em;
   padding: 12px 10px;
@@ -834,7 +834,7 @@ SUSPENDED OFFICERS
 
 .suspended-recovery-suspend-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -847,7 +847,7 @@ SUSPENDED OFFICERS
   margin-bottom: 6px;
   color: #3f5f86;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -938,7 +938,7 @@ SUSPENDED OFFICERS
   background: #eaf2ff;
   color: #2a4e7a;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.03em;
   padding: 12px 10px;
@@ -1001,7 +1001,7 @@ SUSPENDED OFFICERS
   margin-bottom: 6px;
   color: #3f5f86;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -1049,7 +1049,7 @@ SUSPENDED OFFICERS
   }
 
   .suspended-recovery-suspend-grid {
-    grid-template-columns: 1.2fr 1.6fr auto;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) auto;
     align-items: end;
   }
 
@@ -1057,4 +1057,73 @@ SUSPENDED OFFICERS
     min-width: 140px;
     height: 46px;
   }
+}
+
+/* ---- Recovery hub hero: keep "RECOVERY" inside its column at every width. ---- */
+.client-box .recovery-h1 {
+  font-size: clamp(4.4rem, 7vw, 10rem);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+@media (max-width: 991.98px) {
+  .client-box .recovery-h1 {
+    font-size: clamp(4.4rem, 12.5vw, 9rem);
+  }
+}
+
+/* Base text size for this screen: the app sets html{font-size:62.5%}, so any
+   text without its own size inherited 10px from <body>. */
+.manage-recovery-shell,
+.suspended-recovery-shell,
+.recovery-officer-shell {
+  font-size: 1.4rem;
+}
+
+/* Recovery hub menu bar on tablets (768-1199px, where the desktop bar is shown):
+   the single row of pills was wider than the bar, so the right-hand items
+   (Report, Log out) were cut off. Let them wrap onto a second row. */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .module-desktop-nav:has(.recovery_links) .navbar-collapse {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .module-desktop-nav .module-nav-links:has(.recovery_links) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0.6rem !important;
+    column-gap: 0.6rem !important;
+  }
+
+  .module-desktop-nav .module-nav-links:has(.recovery_links) .module-nav-pill {
+    white-space: nowrap;
+  }
+}
+
+/* The Recovery "Report" pill has id="report", and Inventory.css (loaded
+   globally) sets `#report { padding: 0 !important }`, so it rendered as bare
+   text instead of a pill like its neighbours. Restore the pill padding. */
+.module-nav-links > li#report.recovery_links {
+  padding: 1rem 1.2rem !important;
+  text-decoration: none;
+}
+
+@media (max-width: 1100px) {
+  .module-nav-links > li#report.recovery_links {
+    padding: 0.8rem 0.9rem !important;
+  }
+}
+
+/* Log out sat lower than the other pills (its <a> wrapper added line height). */
+.module-nav-links:has(.recovery_links) > li.nav-item > a:has(.module-logout-btn) {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* #recovery-nav had z-index 3000, so now that the bar is sticky it stayed
+   bright on top of every Recovery modal overlay (Officers info, notifications).
+   Use the same stacking level as the other module bars. */
+.module-page-shell nav#recovery-nav.module-desktop-nav {
+  z-index: 1020;
 }

@@ -54,7 +54,7 @@ const MainBalance = () => {
   );
 
   return (
-    <div style={{ backgroundColor: "white", minHeight: "100vh" }}>
+    <div className="payment-subpage" style={{ backgroundColor: "white", minHeight: "100vh" }}>
       <div
         style={{
           padding: "1rem 2.5rem",

@@ -95,7 +95,7 @@
   margin: 14px 16px 0;
   padding: 10px 12px;
   border-radius: 10px;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 600;
 }
 
@@ -126,7 +126,7 @@
   color: #f4f8ff;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-size: 1.14rem;
+  font-size: 1.4rem;
   font-weight: 700;
 }
 
@@ -165,7 +165,7 @@
 
 .csh-field label {
   margin-bottom: 6px;
-  font-size: 1.02rem;
+  font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   color: #5e7ca8;
@@ -208,7 +208,7 @@
 }
 
 .csh-fulfillment-option span {
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: #264a7f;
   text-transform: uppercase;
@@ -218,7 +218,7 @@
 .csh-field small {
   margin-top: 5px;
   color: #6a86ad !important;
-  font-size: 0.86rem !important;
+  font-size: 1.2rem !important;
 }
 
 .csh-payment-option-field {
@@ -233,7 +233,7 @@
   border-radius: 10px;
   background: #fdfefe;
   color: #264a7f;
-  font-size: 1.16rem;
+  font-size: 1.4rem;
   padding: 10px 11px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -279,7 +279,7 @@
   border: 0;
   border-radius: 10px !important;
   padding: 11px 16px !important;
-  font-size: 1.12rem !important;
+  font-size: 1.4rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.03em;
   cursor: pointer;
@@ -310,7 +310,7 @@
   width: 100%;
   min-width: 980px;
   border-collapse: collapse;
-  font-size: 1.08rem;
+  font-size: 1.4rem;
 }
 
 .csh-table thead {
@@ -322,7 +322,7 @@
   color: #32598f;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-size: 0.98rem;
+  font-size: 1.3rem;
   font-weight: 700;
   border-bottom: 1px solid #d6e4f8;
   text-align: center;
@@ -333,7 +333,7 @@
   color: #375b8e;
   border-bottom: 1px solid #eef3fb;
   text-align: center;
-  font-size: 1.04rem;
+  font-size: 1.4rem;
 }
 
 .csh-table tbody tr:nth-child(even) {
@@ -388,7 +388,7 @@
 
   .csh-grid-3,
   .csh-grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .csh-payment-option-field {

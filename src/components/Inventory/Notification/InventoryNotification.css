@@ -29,7 +29,7 @@
   padding: 0 0.5rem;
   background: #ef4444;
   color: #fff;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   line-height: 1.7rem;
   font-weight: 700;
   text-align: center;
@@ -63,7 +63,7 @@
 }
 
 .inv-notif-loading {
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 500;
   opacity: 0.85;
 }
@@ -95,7 +95,7 @@
   padding: 0.1rem 0.7rem;
   border-radius: 999px;
   color: #fff;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   text-align: center;
 }
 
@@ -120,7 +120,7 @@
   border: none;
   background: transparent;
   color: #1b5cb8;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 600;
   text-transform: none;
   cursor: pointer;
@@ -175,7 +175,7 @@
 }
 
 .inv-notif-item-main small {
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   color: #5b6b82;
 }
 
@@ -183,7 +183,7 @@
   flex-shrink: 0;
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -235,7 +235,7 @@
 }
 
 .inv-notif-group-toggle .bi {
-  font-size: 1rem;
+  font-size: 1.3rem;
 }
 
 .inv-notif-group-toggle + .inv-notif-mark-read {

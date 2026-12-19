@@ -57,7 +57,7 @@
 
 .supplier-nav-eyebrow {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -75,7 +75,7 @@
 .supplier-nav-subtitle {
   margin: 0;
   color: rgba(255, 255, 255, 0.88);
-  font-size: 0.96rem;
+  font-size: 1.3rem;
 }
 
 .nav-buttons {
@@ -96,7 +96,7 @@
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.34);
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 700;
   transition:
     transform 0.18s ease,
@@ -164,7 +164,7 @@
   margin: 0;
   max-width: 50rem;
   color: #56729c;
-  font-size: 1rem;
+  font-size: 1.3rem;
   line-height: 1.65;
 }
 
@@ -187,7 +187,7 @@
   display: block;
   margin-bottom: 0.35rem;
   color: #6b84a6;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -203,7 +203,7 @@
 .supplier-summary-card p {
   margin: 0.35rem 0 0;
   color: #67809f;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
 }
 
 .supplier-panel {
@@ -235,7 +235,7 @@
 .supplier-toolbar-copy p {
   margin: 0.35rem 0 0;
   color: #67809f;
-  font-size: 0.94rem;
+  font-size: 1.3rem;
 }
 
 .search-section {
@@ -249,7 +249,7 @@
   left: 1rem;
   transform: translateY(-50%);
   color: #7390b4;
-  font-size: 1rem;
+  font-size: 1.3rem;
   pointer-events: none;
 }
 
@@ -260,7 +260,7 @@
   border: 1px solid #d6e2f4;
   border-radius: 999px;
   background: #fff;
-  font-size: 1rem;
+  font-size: 1.3rem;
   color: #173f82;
   transition:
     border-color 0.18s ease,
@@ -293,7 +293,7 @@
   padding: 1rem 0.95rem;
   text-align: left;
   color: #fff;
-  font-size: 0.84rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   background: linear-gradient(135deg, #0f5fd2, #2b87ff);
@@ -312,7 +312,7 @@
   padding: 1rem 0.95rem;
   border-bottom: 1px solid #e9eff8;
   color: #294a79;
-  font-size: 0.96rem;
+  font-size: 1.3rem;
   vertical-align: middle;
   background: rgba(255, 255, 255, 0.94);
 }
@@ -324,7 +324,7 @@
 .supplier-company strong {
   display: block;
   color: #173f82;
-  font-size: 0.98rem;
+  font-size: 1.3rem;
   font-weight: 800;
 }
 
@@ -332,14 +332,14 @@
 .supplier-email,
 .address-cell {
   color: #68819f;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
 .supplier-id-cell {
   font-weight: 700;
   color: #1665d8;
   font-family: Consolas, "Courier New", monospace;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
 .supplier-badge {
@@ -351,7 +351,7 @@
   background: #eef5ff;
   border: 1px solid #d4e3fb;
   color: #1d5fca;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
@@ -380,7 +380,7 @@
   padding: 3rem 1.5rem;
   text-align: center;
   color: #5f799c;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 600;
 }
 
@@ -402,7 +402,7 @@
   }
 
   .supplier-summary {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .search-section {

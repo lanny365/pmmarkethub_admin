@@ -65,7 +65,7 @@
   background: none;
   border: none;
   color: #e8f2ff;
-  font-size: 1rem;
+  font-size: 1.4rem;
   width: 30px;
   height: 30px;
   display: flex;
@@ -98,7 +98,7 @@
 }
 
 .dbg-ord-field label {
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: #33507a;
@@ -109,7 +109,7 @@
   padding: 8px 10px;
   border: 1px solid #c5d6ef;
   border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   min-width: 120px;
 }
 
@@ -131,7 +131,7 @@
 
 .dbg-ord-url {
   margin-top: 10px;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   color: #52627a;
   word-break: break-all;
 }
@@ -155,7 +155,7 @@
   align-items: center;
   margin-bottom: 6px;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   letter-spacing: 0.04em;
   color: #33507a;
 }
@@ -165,7 +165,7 @@
   border: 1px solid #c5d6ef;
   border-radius: 6px;
   padding: 4px 10px;
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -174,7 +174,7 @@
   width: 100%;
   min-height: 360px;
   font-family: "Consolas", "Menlo", monospace;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   border: 1px solid #c5d6ef;
   border-radius: 10px;
   padding: 12px;

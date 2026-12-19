@@ -8,7 +8,7 @@
   min-height: 80vh;
   padding: 20px 60px;
   gap: 20px;
-  margin-top: 90px;
+  margin-top: 24px;
   font-family: "Montserrat", sans-serif;
 }
 
@@ -71,4 +71,24 @@
 
 .mail-display-option-card:active {
   transform: translateY(0);
+}
+
+/* Fluid gutters so the card keeps its shape from phone to wide desktop */
+.mail-display-parent {
+  padding: 20px clamp(12px, 4vw, 60px);
+}
+
+.mail-display-card-full {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .mail-display-form,
+  .mail-display-options-container,
+  .mail-display-detail {
+    padding: 20px 16px;
+  }
 }

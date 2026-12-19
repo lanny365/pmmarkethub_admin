@@ -44,13 +44,14 @@
   padding: 12px 16px;
   border: 2px solid #ffffff;
   border-radius: 8px;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-family: "Montserrat", sans-serif;
   background-color: #ffffff;
   color: #333333;
 }
 
 .footer-email-input::placeholder {
+  font-size: 1.4rem;
   color: #999999;
 }
 
@@ -65,7 +66,7 @@
   color: #0867db;
   border: 2px solid #ffffff;
   border-radius: 8px;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 600;
   font-family: "Montserrat", sans-serif;
   cursor: pointer;
@@ -78,7 +79,7 @@
 }
 
 .footer-copyright {
-  font-size: 0.9rem;
+  font-size: 1.2rem;
   color: rgba(255, 255, 255, 0.8);
   font-family: "Montserrat", sans-serif;
 }
@@ -93,14 +94,14 @@
 
 .footer-links {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px 40px;
 }
 
 .footer-link {
   color: #ffffff;
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 500;
   font-family: "Montserrat", sans-serif;
   transition: opacity 0.3s ease;
@@ -173,7 +174,7 @@
   }
   
   .footer-links {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 15px;
   }
   

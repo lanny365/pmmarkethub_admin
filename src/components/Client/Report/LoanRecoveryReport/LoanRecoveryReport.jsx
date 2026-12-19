@@ -97,7 +97,7 @@ const LoanRecoveryReport = () => {
               onChange={(e) => setEndDate(e.target.value)}
             />
           </div>
-          <div className="col-md-3 d-flex align-items-end">
+          <div className="col-md-3 d-flex align-items-end order-last">
             <button
               className="btn btn-primary w-100"
               onClick={handleGenerateReport}

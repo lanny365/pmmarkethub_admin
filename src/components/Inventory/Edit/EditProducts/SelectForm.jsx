@@ -198,12 +198,12 @@ const SelectForm = () => {
       )}
 
       {error && (
-        <div style={{ color: "#dc3545", padding: "0 1rem 0.5rem", fontSize: "0.85rem" }}>
+        <div style={{ color: "#dc3545", padding: "0 1rem 0.5rem", fontSize: "1.2rem" }}>
           {error}
         </div>
       )}
       {success && (
-        <div style={{ color: "#28a745", padding: "0 1rem 0.5rem", fontSize: "0.85rem" }}>
+        <div style={{ color: "#28a745", padding: "0 1rem 0.5rem", fontSize: "1.2rem" }}>
           {success}
         </div>
       )}

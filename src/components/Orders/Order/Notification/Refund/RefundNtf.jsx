@@ -127,7 +127,8 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
   // Styles with Blue theme
   const styles = {
     container: {
-      maxWidth: "1080px",
+      maxWidth: "100%",
+      fontSize: "1.3rem",
       margin: "0 auto",
       padding: "14px",
       fontFamily: "'Montserrat', sans-serif",
@@ -137,6 +138,8 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
       boxShadow: "0 20px 45px rgba(18, 57, 110, 0.12)"
     },
     header: {
+      flexWrap: "wrap",
+      rowGap: "8px",
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
@@ -165,6 +168,9 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
       padding: "4px"
     },
     title: {
+      flex: "1 1 12rem",
+      minWidth: 0,
+      textAlign: "center",
       fontSize: "1.6rem",
       fontWeight: "700",
       color: "#eef5ff",
@@ -173,6 +179,8 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
       letterSpacing: "0.05em"
     },
     headerRight: {
+      marginLeft: "auto",
+      flex: "0 0 auto",
       display: "flex",
       alignItems: "center",
       gap: "8px"
@@ -185,7 +193,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
       background: "transparent",
       color: "#e8f2ff",
       border: "none",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       cursor: "pointer",
       width: "30px",
       height: "30px",
@@ -204,7 +212,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
     table: {
       width: "100%",
       borderCollapse: "collapse",
-      fontSize: "0.875rem"
+      fontSize: "1.2rem"
     },
     th: {
       padding: "14px 16px",
@@ -213,7 +221,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
       fontWeight: "700",
       color: "#2c4d7e",
       borderBottom: "1px solid #e5e7eb",
-      fontSize: "0.86rem",
+      fontSize: "1.2rem",
       textTransform: "uppercase",
       letterSpacing: "0.5px"
     },
@@ -228,7 +236,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
       color: "white",
       border: "none",
       borderRadius: "8px",
-      fontSize: "0.8rem",
+      fontSize: "1.2rem",
       fontWeight: "700",
       cursor: "pointer",
       transition: "all 0.2s ease"
@@ -256,7 +264,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
       padding: "12px 20px",
       borderRadius: "8px",
       marginBottom: "12px",
-      fontSize: "0.9rem",
+      fontSize: "1.3rem",
       fontWeight: "500",
       textAlign: "center",
       backgroundColor: "#fff4e5",
@@ -303,7 +311,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
     },
     title: {
       margin: 0,
-      fontSize: "1.15rem",
+      fontSize: "1.4rem",
       fontWeight: "700",
       color: "#eff6ff",
       letterSpacing: "0.02em",
@@ -312,7 +320,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
     closeModalBtn: {
       background: "transparent",
       border: "none",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       cursor: "pointer",
       color: "#eff6ff",
       width: "32px",
@@ -330,7 +338,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
       marginBottom: "16px"
     },
     sectionTitle: {
-      fontSize: "0.82rem",
+      fontSize: "1.2rem",
       fontWeight: "700",
       color: "#375b8f",
       textTransform: "uppercase",
@@ -341,7 +349,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
     },
     infoGrid: {
       display: "grid",
-      gridTemplateColumns: "repeat(2, 1fr)",
+      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
       gap: "10px",
       backgroundColor: "#f7faff",
       padding: "14px",
@@ -354,23 +362,23 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
       gap: "4px"
     },
     infoLabel: {
-      fontSize: "0.68rem",
+      fontSize: "1.2rem",
       fontWeight: "600",
       color: "#6b7280",
       textTransform: "uppercase"
     },
     infoValue: {
-      fontSize: "0.94rem",
+      fontSize: "1.3rem",
       fontWeight: "600",
       color: "#152b4c"
     },
     amountValue: {
-      fontSize: "0.98rem",
+      fontSize: "1.3rem",
       fontWeight: "700",
       color: "#1b5cb8"
     },
     paidValue: {
-      fontSize: "0.98rem",
+      fontSize: "1.3rem",
       fontWeight: "700",
       color: "#0f7a45"
     },
@@ -383,7 +391,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
     },
     messageText: {
       margin: 0,
-      fontSize: "0.9rem",
+      fontSize: "1.3rem",
       color: "#1b5cb8",
       lineHeight: "1.55"
     },
@@ -391,7 +399,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
       display: "inline-block",
       padding: "5px 12px",
       borderRadius: "20px",
-      fontSize: "0.75rem",
+      fontSize: "1.2rem",
       fontWeight: "700",
       backgroundColor: "#dcfce7",
       color: "#166534",
@@ -413,7 +421,7 @@ const RefundNtf = ({ toggleNtfRefundModal }) => {
       color: "white",
       border: "none",
       borderRadius: "8px",
-      fontSize: "0.86rem",
+      fontSize: "1.2rem",
       fontWeight: "700",
       cursor: "pointer",
       transition: "all 0.2s ease"

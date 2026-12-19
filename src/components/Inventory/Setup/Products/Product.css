@@ -185,7 +185,7 @@ SUCCESSFUL  MODAL FORM STYLING
   font-family: "Montserrat", sans-serif;
   font-weight: 600;
 }
-.text-success {
+.modal-success-txt .text-success {
   font-size: 1.8rem;
   font-weight: 500;
   color: #212529;
@@ -219,7 +219,7 @@ SUCCESSFUL  MODAL FORM STYLING
 .product-standard-eyebrow {
   margin: 0 0 0.5rem;
   color: #0867db;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -228,7 +228,7 @@ SUCCESSFUL  MODAL FORM STYLING
 .product-standard-subtitle {
   margin: 0.75rem 0 0;
   color: #637087;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   line-height: 1.65;
 }
 
@@ -280,7 +280,7 @@ SUCCESSFUL  MODAL FORM STYLING
   color: #0867db;
   border-radius: 999px;
   padding: 0.45rem 0.85rem;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -308,7 +308,7 @@ SUCCESSFUL  MODAL FORM STYLING
   border: 1px solid #d7e3f3;
   background: #fbfdff;
   color: #21324b;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   padding: 1rem 1.1rem;
 }
 
@@ -318,7 +318,7 @@ SUCCESSFUL  MODAL FORM STYLING
 }
 
 .product-standard-form label {
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   letter-spacing: 0.05em;
   color: #193253;
 }
@@ -352,7 +352,7 @@ SUCCESSFUL  MODAL FORM STYLING
   border: 0;
   border-radius: 999px;
   padding: 0.95rem 1.5rem;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -360,5 +360,5 @@ SUCCESSFUL  MODAL FORM STYLING
 
 .product-standard-error {
   margin-top: 0.75rem;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
 }

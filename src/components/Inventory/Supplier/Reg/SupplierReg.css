@@ -58,10 +58,11 @@ body.product_active-modal {
   padding: 5px 10px;
   font-weight: 600;
   position: relative;
-  left: 75em;
-  top: -5rem;
   cursor: pointer;
 }
+/* The old `left: 75em; top: -5rem` offsets were dropped from the shared rule above:
+   it is global and pushed every .adjust-cancel-btn in other modules off-screen.
+   The supplier-registration close button is placed by `.reg_modal #reg-supplier-cancel` below. */
 .reg-form label {
   color: #868e96;
   font-size: 12px;
@@ -121,9 +122,174 @@ margin-top: 3rem;
 }
 .grid-supplier-reg_supplier{
   display: grid;
-  grid-template-columns: 1fr 1fr ;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 3rem;
   padding: 1rem 0 4rem;
   
  
 }
+
+/* === INV-RESPONSIVE-FIX START (scoped layout/readability overrides) === */
+.reg_modal .reg_modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50% !important;
+  transform: translate(-50%, -50%);
+  width: min(100rem, calc(100vw - 2.4rem));
+  min-width: 0;
+  max-width: none;
+  max-height: calc(100vh - 2.4rem);
+  line-height: 1.5;
+  background: transparent;
+  border-radius: 12px;
+}
+
+.reg_modal .bg-reg-container {
+  position: relative;
+  width: 100%;
+  max-height: none;
+  padding: 2.4rem 3.2rem 2.8rem;
+  box-sizing: border-box;
+}
+
+.reg_modal .bg-reg-container > .btn {
+  top: 2rem !important;
+  left: 2.4rem;
+  font-size: 1.3rem;
+}
+
+.reg_modal .bg-reg-container .supplier-reg-h1 {
+  width: auto;
+  margin: 0 11rem 1.2rem;
+  font-size: clamp(1.9rem, 2.4vw, 2.5rem);
+  line-height: 1.3;
+}
+
+.reg_modal #reg-supplier-cancel {
+  position: absolute;
+  top: 2rem;
+  left: auto;
+  right: 2.4rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.3rem;
+}
+
+.reg_modal .bg-reg-container > .container {
+  max-width: none;
+  padding: 0;
+}
+
+.reg_modal .grid-supplier-reg.grid-supplier-reg_supplier {
+  width: auto !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3.6rem;
+  padding: 1rem 0 0;
+}
+
+.reg_modal .reg-form {
+  width: 100%;
+  max-width: none;
+  flex: none;
+}
+
+.reg_modal .reg-form.form-end {
+  padding-left: 0;
+}
+
+.reg_modal .reg-form label {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.reg_modal .reg-inputs {
+  width: 100%;
+  font-size: 1.4rem;
+  box-sizing: border-box;
+}
+
+.reg_modal .reg-form .account-picker {
+  margin-bottom: 2rem;
+}
+
+.reg_modal #reg-uploader {
+  position: relative;
+  height: auto;
+  min-height: 9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.reg_modal #reg-uploader form {
+  position: static;
+}
+
+.reg_modal #reg-uploader .reg-file-upload {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.reg_modal #reg-uploader .icon-reg-uploader {
+  position: static;
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.reg_modal #save-reg-btn {
+  position: static;
+  left: auto;
+  top: auto;
+  width: auto;
+  min-width: 16rem;
+  margin: 1.6rem 0 0;
+  padding: 1.1rem 2.4rem;
+  border: 0;
+  border-radius: 6px;
+}
+
+.reg_modal .bg-reg-container .alert {
+  font-size: 1.3rem;
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .reg_modal .reg_modal-content {
+    width: calc(100vw - 1.6rem);
+    max-height: calc(100vh - 1.6rem);
+  }
+
+  .reg_modal .bg-reg-container {
+    padding: 6.8rem 1.8rem 2.4rem;
+  }
+
+  .reg_modal .bg-reg-container > .btn {
+    left: 1.8rem;
+  }
+
+  .reg_modal #reg-supplier-cancel {
+    right: 1.8rem;
+  }
+
+  .reg_modal .bg-reg-container .supplier-reg-h1 {
+    margin: 0 0 1.2rem;
+  }
+
+  .reg_modal .grid-supplier-reg.grid-supplier-reg_supplier {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reg_modal #save-reg-btn {
+    width: 100%;
+  }
+}
+/* === INV-RESPONSIVE-FIX END === */

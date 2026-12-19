@@ -94,7 +94,7 @@
 /* Toggle Status Button */
 .toggle-status-btn {
   padding: 0.8rem 1.8rem;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 700;
   border: none;
   border-radius: 6px;
@@ -128,7 +128,7 @@
 /* View Details Button */
 .view-details-button {
   padding: 0.8rem 2.5rem;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 700;
   background-color: #0867db;
   color: white;

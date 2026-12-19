@@ -130,12 +130,12 @@ const EditSubCat = ({ handleSave, toggleEditSubCat }) => {
       </span>
 
       {error && (
-        <div style={{ color: "#dc3545", fontSize: "0.85rem", marginBottom: "0.5rem" }}>
+        <div style={{ color: "#dc3545", fontSize: "1.2rem", marginBottom: "0.5rem" }}>
           {error}
         </div>
       )}
       {success && (
-        <div style={{ color: "#28a745", fontSize: "0.85rem", marginBottom: "0.5rem" }}>
+        <div style={{ color: "#28a745", fontSize: "1.2rem", marginBottom: "0.5rem" }}>
           {success}
         </div>
       )}

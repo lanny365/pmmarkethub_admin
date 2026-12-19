@@ -14,7 +14,7 @@
     padding: 20px 30px;
     border-bottom: 1px solid #e0e0e0;
     background-color: #fafafa;
-    margin-top: 120px;
+    margin-top: 24px;
   }
   
   .section-title {
@@ -64,7 +64,7 @@
   
   .form-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 30px;
   }
   
@@ -148,13 +148,13 @@
   /* Responsive adjustments */
   @media (max-width: 1024px) {
     .form-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   
   @media (max-width: 768px) {
     .form-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     
     .approval-options {
@@ -190,7 +190,7 @@
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     margin: 0px auto;
-    margin-top: 120px;
+    margin-top: 24px;
   }
   
   /* Dashboard/Board Section */
@@ -247,7 +247,7 @@
   
   .form-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 30px;
   }
   
@@ -343,13 +343,13 @@
   /* Responsive adjustments */
   @media (max-width: 1024px) {
     .form-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   
   @media (max-width: 768px) {
     .form-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     
     .approval-options {

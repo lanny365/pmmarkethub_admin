@@ -336,7 +336,7 @@ const CareSocialMediaModal = ({ isOpen, onClose }) => {
                     {item.data && typeof item.data === 'object' && (
                       <div style={{ display: 'flex', gap: '10px', marginTop: '5px' }}>
                         {Object.entries(item.data).map(([key, value]) => (
-                          <span key={key} className="badge bg-light text-dark" style={{ fontSize: '10px' }}>
+                          <span key={key} className="badge bg-light text-dark" style={{ fontSize: '12px' }}>
                             {key}: {value}
                           </span>
                         ))}
@@ -345,14 +345,14 @@ const CareSocialMediaModal = ({ isOpen, onClose }) => {
                   </div>
                   <span
                     className={`badge ${item.isActive ? 'bg-success' : 'bg-secondary'}`}
-                    style={{ fontSize: '10px' }}
+                    style={{ fontSize: '12px' }}
                   >
                     {item.isActive ? 'Active' : 'Inactive'}
                   </span>
                   <button
                     type="button"
                     className="btn btn-sm btn-outline-danger"
-                    style={{ marginLeft: "8px", fontSize: "11px" }}
+                    style={{ marginLeft: "8px", fontSize: "12px" }}
                     onClick={() => handleDeleteSocialMedia(item.id)}
                   >
                     Remove
@@ -368,7 +368,7 @@ const CareSocialMediaModal = ({ isOpen, onClose }) => {
                       <FaFacebook />
                     </span>
                     <h2>Facebook</h2>
-                    <span className="badge bg-secondary" style={{ fontSize: '10px' }}>
+                    <span className="badge bg-secondary" style={{ fontSize: '12px' }}>
                       No Data
                     </span>
                   </div>
@@ -377,7 +377,7 @@ const CareSocialMediaModal = ({ isOpen, onClose }) => {
                       <FaInstagram />
                     </span>
                     <h2>Instagram</h2>
-                    <span className="badge bg-secondary" style={{ fontSize: '10px' }}>
+                    <span className="badge bg-secondary" style={{ fontSize: '12px' }}>
                       No Data
                     </span>
                   </div>
@@ -386,7 +386,7 @@ const CareSocialMediaModal = ({ isOpen, onClose }) => {
                       <FaXTwitter />
                     </span>
                     <h2>Twitter</h2>
-                    <span className="badge bg-secondary" style={{ fontSize: '10px' }}>
+                    <span className="badge bg-secondary" style={{ fontSize: '12px' }}>
                       No Data
                     </span>
                   </div>

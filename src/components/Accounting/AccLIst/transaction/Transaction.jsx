@@ -2,7 +2,7 @@ import React from "react";
 import "../../Account.css";
 import logo from "../../../../assets/images/adminLogo.png";
 import { Link } from "react-router-dom";
-import fig from "../../../../assets/images/online-transactions.png";
+import fig from "../../../../assets/images/Coins.png";
 import AccDashboard from "../../AccDashboard";
 
 const Transaction = () => {

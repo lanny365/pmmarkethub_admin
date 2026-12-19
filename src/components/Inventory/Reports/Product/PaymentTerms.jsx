@@ -110,7 +110,7 @@ const PaymentTermsDisplay = ({ toggleDisplay }) => {
         overflowY: "auto",
       }}
     >
-      <div style={{ backgroundColor: "white", minHeight: "100vh", padding: "30px 50px" }}>
+      <div style={{ backgroundColor: "white", minHeight: "100vh", padding: "clamp(16px, 3.6vw, 30px) clamp(14px, 3.6vw, 50px)" }}>
         {/* Header Section */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "40px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
@@ -119,8 +119,8 @@ const PaymentTermsDisplay = ({ toggleDisplay }) => {
               <h3 style={{ color: "#0d6efd", fontSize: "1.5rem", fontWeight: "700", margin: 0, letterSpacing: "1px" }}>
                 PM MARKET HUB
               </h3>
-              <p style={{ color: "#999", fontSize: "0.9rem", margin: "5px 0 0 0" }}>64 OGUI ROAD,ENUGU-STATE</p>
-              <p style={{ color: "#999", fontSize: "0.9rem", margin: "2px 0 0 0" }}>TEL: 080XXXXX</p>
+              <p style={{ color: "#999", fontSize: "1.2rem", margin: "5px 0 0 0" }}>64 OGUI ROAD,ENUGU-STATE</p>
+              <p style={{ color: "#999", fontSize: "1.2rem", margin: "2px 0 0 0" }}>TEL: 080XXXXX</p>
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
@@ -193,15 +193,15 @@ const PaymentTermsDisplay = ({ toggleDisplay }) => {
           style={{
             border: "2px solid #0d6efd",
             borderRadius: "12px",
-            padding: "50px 60px",
+            padding: "clamp(20px, 4.5vw, 50px) clamp(16px, 4.5vw, 60px)",
             maxWidth: "900px",
             margin: "0 auto",
           }}
         >
           {/* Date Filters */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px", marginBottom: "35px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "clamp(16px, 3vw, 40px)", marginBottom: "35px" }}>
             <div>
-              <label style={{ display: "block", color: "#666", fontSize: "0.85rem", marginBottom: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+              <label style={{ display: "block", color: "#666", fontSize: "1.2rem", marginBottom: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                 START DATE
               </label>
               <div style={{ position: "relative" }}>
@@ -219,7 +219,7 @@ const PaymentTermsDisplay = ({ toggleDisplay }) => {
                     padding: "12px 15px 12px 45px",
                     border: "1.5px solid #ddd",
                     borderRadius: "8px",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     outline: "none",
                     color: "#666",
                   }}
@@ -227,7 +227,7 @@ const PaymentTermsDisplay = ({ toggleDisplay }) => {
               </div>
             </div>
             <div>
-              <label style={{ display: "block", color: "#666", fontSize: "0.85rem", marginBottom: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+              <label style={{ display: "block", color: "#666", fontSize: "1.2rem", marginBottom: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                 END DATE
               </label>
               <div style={{ position: "relative" }}>
@@ -245,7 +245,7 @@ const PaymentTermsDisplay = ({ toggleDisplay }) => {
                     padding: "12px 15px 12px 45px",
                     border: "1.5px solid #ddd",
                     borderRadius: "8px",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     outline: "none",
                     color: "#666",
                   }}
@@ -255,9 +255,9 @@ const PaymentTermsDisplay = ({ toggleDisplay }) => {
           </div>
 
           {/* Supplier Filters */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px", marginBottom: "45px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "clamp(16px, 3vw, 40px)", marginBottom: "45px" }}>
             <div>
-              <label style={{ display: "block", color: "#666", fontSize: "0.85rem", marginBottom: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+              <label style={{ display: "block", color: "#666", fontSize: "1.2rem", marginBottom: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                 NAME OF SUPPLIER
               </label>
               <select
@@ -273,7 +273,7 @@ const PaymentTermsDisplay = ({ toggleDisplay }) => {
                   padding: "12px 15px",
                   border: "1.5px solid #ddd",
                   borderRadius: "8px",
-                  fontSize: "1rem",
+                  fontSize: "1.4rem",
                   outline: "none",
                   backgroundColor: "white",
                   cursor: "pointer",
@@ -294,7 +294,7 @@ const PaymentTermsDisplay = ({ toggleDisplay }) => {
               </select>
             </div>
             <div>
-              <label style={{ display: "block", color: "#666", fontSize: "0.85rem", marginBottom: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+              <label style={{ display: "block", color: "#666", fontSize: "1.2rem", marginBottom: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                 SUPPLIER'S ID
               </label>
               <input
@@ -307,7 +307,7 @@ const PaymentTermsDisplay = ({ toggleDisplay }) => {
                   padding: "12px 15px",
                   border: "1.5px solid #ddd",
                   borderRadius: "8px",
-                  fontSize: "1rem",
+                  fontSize: "1.4rem",
                   outline: "none",
                   backgroundColor: "#f8f9fa",
                   color: "#666",
@@ -327,7 +327,7 @@ const PaymentTermsDisplay = ({ toggleDisplay }) => {
                 border: "none",
                 borderRadius: "8px",
                 padding: "14px 60px",
-                fontSize: "1rem",
+                fontSize: "1.4rem",
                 fontWeight: "600",
                 cursor: loading ? "not-allowed" : "pointer",
                 letterSpacing: "1px",
@@ -404,89 +404,89 @@ const GeneratedAgreement = ({ data, onClose, onExit }) => {
         {/* Agreement Details */}
         <div style={{ marginBottom: "30px" }}>
           {/* Invoice Number */}
-          <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "15px", marginBottom: "15px" }}>
-            <span style={{ color: "#666", fontWeight: "500", fontSize: "0.95rem" }}>INVOICE NUMBER</span>
-            <span style={{ color: "#666", fontWeight: "600", fontSize: "0.95rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0, 1fr)", gap: "15px", marginBottom: "15px" }}>
+            <span style={{ color: "#666", fontWeight: "500", fontSize: "1.3rem" }}>INVOICE NUMBER</span>
+            <span style={{ color: "#666", fontWeight: "600", fontSize: "1.3rem" }}>
               {data?.invoiceNumber || "-"}
             </span>
           </div>
 
           {/* Supplier ID */}
-          <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "15px", marginBottom: "15px" }}>
-            <span style={{ color: "#666", fontWeight: "500", fontSize: "0.95rem" }}>SUPPLIER ID</span>
-            <span style={{ color: "#666", fontWeight: "600", fontSize: "0.95rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0, 1fr)", gap: "15px", marginBottom: "15px" }}>
+            <span style={{ color: "#666", fontWeight: "500", fontSize: "1.3rem" }}>SUPPLIER ID</span>
+            <span style={{ color: "#666", fontWeight: "600", fontSize: "1.3rem" }}>
               {data?.supplierId || "-"}
             </span>
           </div>
 
           {/* Period of Payment */}
-          <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "15px", marginBottom: "15px" }}>
-            <span style={{ color: "#666", fontWeight: "500", fontSize: "0.95rem" }}>PERIOUD OF PAYMENT</span>
-            <span style={{ color: "#666", fontWeight: "600", fontSize: "0.95rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0, 1fr)", gap: "15px", marginBottom: "15px" }}>
+            <span style={{ color: "#666", fontWeight: "500", fontSize: "1.3rem" }}>PERIOUD OF PAYMENT</span>
+            <span style={{ color: "#666", fontWeight: "600", fontSize: "1.3rem" }}>
               {data?.paymentPeriod || "-7"}
             </span>
           </div>
 
           {/* Invoice Amount */}
-          <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "15px", marginBottom: "15px" }}>
-            <span style={{ color: "#666", fontWeight: "500", fontSize: "0.95rem" }}>INVOICE AMOUNT</span>
-            <span style={{ color: "#666", fontWeight: "600", fontSize: "0.95rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0, 1fr)", gap: "15px", marginBottom: "15px" }}>
+            <span style={{ color: "#666", fontWeight: "500", fontSize: "1.3rem" }}>INVOICE AMOUNT</span>
+            <span style={{ color: "#666", fontWeight: "600", fontSize: "1.3rem" }}>
               {data?.invoiceAmount || "#400,000"}
             </span>
           </div>
 
           {/* Rules for Payment */}
-          <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "15px", marginBottom: "15px" }}>
-            <span style={{ color: "#666", fontWeight: "500", fontSize: "0.95rem" }}>RULES FOR PAYMENT</span>
-            <span style={{ color: "#666", fontWeight: "600", fontSize: "0.95rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0, 1fr)", gap: "15px", marginBottom: "15px" }}>
+            <span style={{ color: "#666", fontWeight: "500", fontSize: "1.3rem" }}>RULES FOR PAYMENT</span>
+            <span style={{ color: "#666", fontWeight: "600", fontSize: "1.3rem" }}>
               {data?.paymentRules || "CBS"}
             </span>
           </div>
 
           {/* Advance Payment Plans Details */}
-          <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "15px", marginBottom: "15px" }}>
-            <span style={{ color: "#666", fontWeight: "500", fontSize: "0.95rem" }}>ADVANCE PAYMENT PLANS DETAILS</span>
-            <span style={{ color: "#666", fontWeight: "600", fontSize: "0.95rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0, 1fr)", gap: "15px", marginBottom: "15px" }}>
+            <span style={{ color: "#666", fontWeight: "500", fontSize: "1.3rem" }}>ADVANCE PAYMENT PLANS DETAILS</span>
+            <span style={{ color: "#666", fontWeight: "600", fontSize: "1.3rem" }}>
               {data?.advancePaymentDetails || "TIMELINE OF DELIVERY"}
             </span>
           </div>
 
           {/* Percentage Made */}
-          <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "15px", marginBottom: "15px" }}>
-            <span style={{ color: "#666", fontWeight: "500", fontSize: "0.95rem" }}>PERCENTAGE MADE</span>
-            <span style={{ color: "#666", fontWeight: "600", fontSize: "0.95rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0, 1fr)", gap: "15px", marginBottom: "15px" }}>
+            <span style={{ color: "#666", fontWeight: "500", fontSize: "1.3rem" }}>PERCENTAGE MADE</span>
+            <span style={{ color: "#666", fontWeight: "600", fontSize: "1.3rem" }}>
               {data?.percentageMade || "20%"}
             </span>
           </div>
 
           {/* Tenure of Delivery Goods */}
-          <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "15px", marginBottom: "15px" }}>
-            <span style={{ color: "#666", fontWeight: "500", fontSize: "0.95rem" }}>TENURE OF DELIVERY GOODS</span>
-            <span style={{ color: "#666", fontWeight: "600", fontSize: "0.95rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0, 1fr)", gap: "15px", marginBottom: "15px" }}>
+            <span style={{ color: "#666", fontWeight: "500", fontSize: "1.3rem" }}>TENURE OF DELIVERY GOODS</span>
+            <span style={{ color: "#666", fontWeight: "600", fontSize: "1.3rem" }}>
               {data?.deliveryTenure || "2WEEKS"}
             </span>
           </div>
 
           {/* Process Incase of Non-Delivery */}
-          <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "15px", marginBottom: "15px" }}>
-            <span style={{ color: "#666", fontWeight: "500", fontSize: "0.95rem" }}>PROCESS INCASE OF NON-DELIVERY</span>
-            <span style={{ color: "#666", fontWeight: "600", fontSize: "0.95rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0, 1fr)", gap: "15px", marginBottom: "15px" }}>
+            <span style={{ color: "#666", fontWeight: "500", fontSize: "1.3rem" }}>PROCESS INCASE OF NON-DELIVERY</span>
+            <span style={{ color: "#666", fontWeight: "600", fontSize: "1.3rem" }}>
               {data?.nonDeliveryProcess || "PROCESS INCASE OF NON-DELIVERY"}
             </span>
           </div>
 
           {/* Accepted Payment Method */}
-          <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "15px", marginBottom: "15px" }}>
-            <span style={{ color: "#666", fontWeight: "500", fontSize: "0.95rem" }}>ACCEPED PAYMENT METHOD</span>
-            <span style={{ color: "#666", fontWeight: "600", fontSize: "0.95rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0, 1fr)", gap: "15px", marginBottom: "15px" }}>
+            <span style={{ color: "#666", fontWeight: "500", fontSize: "1.3rem" }}>ACCEPED PAYMENT METHOD</span>
+            <span style={{ color: "#666", fontWeight: "600", fontSize: "1.3rem" }}>
               {data?.paymentMethod || "BANK TRANSFER"}
             </span>
           </div>
 
           {/* Payment Date */}
-          <div style={{ display: "grid", gridTemplateColumns: "200px 1fr", gap: "15px", marginBottom: "15px" }}>
-            <span style={{ color: "#666", fontWeight: "500", fontSize: "0.95rem" }}>PAYMENT DATE</span>
-            <span style={{ color: "#666", fontWeight: "600", fontSize: "0.95rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0, 1fr)", gap: "15px", marginBottom: "15px" }}>
+            <span style={{ color: "#666", fontWeight: "500", fontSize: "1.3rem" }}>PAYMENT DATE</span>
+            <span style={{ color: "#666", fontWeight: "600", fontSize: "1.3rem" }}>
               {data?.paymentDate || "06/06/2024"}
             </span>
           </div>
@@ -496,26 +496,26 @@ const GeneratedAgreement = ({ data, onClose, onExit }) => {
         <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
           <button
             onClick={onClose}
-            style={{ backgroundColor: "#0d6efd", color: "white", border: "none", borderRadius: "6px", padding: "10px 30px", fontSize: "0.95rem", fontWeight: "600", cursor: "pointer" }}
+            style={{ backgroundColor: "#0d6efd", color: "white", border: "none", borderRadius: "6px", padding: "10px 30px", fontSize: "1.3rem", fontWeight: "600", cursor: "pointer" }}
           >
             ← BACK TO FILTERS
           </button>
           <button
             onClick={handleExportExcel}
-            style={{ backgroundColor: "#28a745", color: "white", border: "none", borderRadius: "6px", padding: "10px 20px", fontSize: "0.95rem", fontWeight: "600", cursor: "pointer" }}
+            style={{ backgroundColor: "#28a745", color: "white", border: "none", borderRadius: "6px", padding: "10px 20px", fontSize: "1.3rem", fontWeight: "600", cursor: "pointer" }}
           >
             Export Excel
           </button>
           <button
             onClick={() => window.print()}
-            style={{ backgroundColor: "#6c757d", color: "white", border: "none", borderRadius: "6px", padding: "10px 20px", fontSize: "0.95rem", fontWeight: "600", cursor: "pointer" }}
+            style={{ backgroundColor: "#6c757d", color: "white", border: "none", borderRadius: "6px", padding: "10px 20px", fontSize: "1.3rem", fontWeight: "600", cursor: "pointer" }}
           >
             Print / PDF
           </button>
           {onExit && (
             <button
               onClick={onExit}
-              style={{ backgroundColor: "#dc3545", color: "white", border: "none", borderRadius: "6px", padding: "10px 20px", fontSize: "0.95rem", fontWeight: "600", cursor: "pointer" }}
+              style={{ backgroundColor: "#dc3545", color: "white", border: "none", borderRadius: "6px", padding: "10px 20px", fontSize: "1.3rem", fontWeight: "600", cursor: "pointer" }}
             >
               CLOSE
             </button>

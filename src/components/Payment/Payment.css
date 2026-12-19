@@ -1,0 +1,332 @@
+/* Payment hub landing page. Root font-size is 62.5% (1rem = 10px). */
+.payment-hub {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+}
+
+.payment-hub-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 1.2rem clamp(1.4rem, 3vw, 4rem);
+  background-color: #0867db;
+}
+
+.payment-hub-logo img {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+
+.payment-hub-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem clamp(1.2rem, 2.4vw, 3.2rem);
+  min-width: 0;
+}
+
+.payment-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.2rem;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.payment-hub-link:hover {
+  color: #dbeaff;
+}
+
+.payment-hub-dropdown {
+  position: relative;
+}
+
+.payment-hub-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 0;
+  z-index: 1000;
+  min-width: 20rem;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.payment-hub-dropdown-menu button {
+  display: block;
+  width: 100%;
+  padding: 1.2rem 1.6rem;
+  border: 0;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #fff;
+  color: #333;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.payment-hub-dropdown-menu button:last-child {
+  border-bottom: 0;
+}
+
+.payment-hub-dropdown-menu button:hover {
+  background-color: #f5f5f5;
+}
+
+.payment-hub-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem 1.4rem;
+  min-width: 0;
+}
+
+.payment-hub-back {
+  display: inline-flex;
+  color: #fff;
+}
+
+.payment-hub-logout {
+  padding: 0.7rem 1.4rem;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.payment-hub-logout:hover {
+  background-color: #fff;
+  color: #0867db;
+}
+
+.payment-hub-main {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.4rem, 5vw, 6rem) clamp(1.6rem, 4vw, 6rem);
+}
+
+.payment-hub-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.4rem, 5vw, 8rem);
+  width: 100%;
+  max-width: 120rem;
+}
+
+.payment-hub-art {
+  display: flex;
+  justify-content: center;
+}
+
+.payment-hub-art-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: min(100%, 38rem);
+  padding: clamp(2rem, 3vw, 3.2rem);
+  border: 2.4rem solid #e6f2ff;
+  border-radius: 2.4rem;
+  background-color: #fff;
+  box-shadow: 0 10px 24px rgba(8, 103, 219, 0.12);
+}
+
+.payment-hub-art-card small {
+  color: #333;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.payment-hub-art-field {
+  display: block;
+  padding: 1rem 1.4rem;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  color: #555;
+  font-size: 1.4rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.payment-hub-art-pay {
+  display: block;
+  padding: 1rem 1.4rem;
+  border-radius: 999px;
+  background-color: #0867db;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.payment-hub-title {
+  margin: 0;
+  color: #0867db;
+  font-size: clamp(4rem, 8vw, 9.6rem);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48em) {
+  .payment-hub-links {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .payment-hub-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .payment-hub-title {
+    order: -1;
+  }
+}
+
+@media (max-width: 30em) {
+  .payment-hub-logo img {
+    height: 40px;
+  }
+
+  .payment-hub-link {
+    font-size: 1.3rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Payment sub-pages (balances, main balance, disputes, notifications).
+   They are built from Bootstrap utilities only, which size from 1rem
+   (10px in this app), so text and controls came out tiny.
+   ------------------------------------------------------------------ */
+.payment-subpage {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: #44536a;
+}
+
+.payment-subpage > div:first-child {
+  gap: 1.2rem;
+  padding-left: clamp(1.6rem, 4vw, 4rem) !important;
+  padding-right: clamp(1.6rem, 4vw, 4rem) !important;
+}
+
+.payment-subpage > div:first-child h2 {
+  font-size: clamp(1.8rem, 2.4vw, 2.6rem);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.payment-subpage > .container,
+.payment-subpage > .container-fluid,
+.payment-subpage > div:nth-child(2) {
+  padding-left: clamp(1.6rem, 4vw, 4rem) !important;
+  padding-right: clamp(1.6rem, 4vw, 4rem) !important;
+  padding-bottom: 4rem;
+}
+
+.payment-subpage > .container {
+  max-width: 120rem;
+}
+
+.payment-subpage h4 {
+  font-size: 1.6rem;
+}
+
+.payment-subpage h5 {
+  font-size: 1.5rem;
+}
+
+.payment-subpage .display-4 {
+  font-size: clamp(2.8rem, 4vw, 4.4rem);
+}
+
+.payment-subpage table {
+  min-width: 72rem;
+  font-size: 1.35rem;
+}
+
+.payment-subpage table th {
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.payment-subpage label,
+.payment-subpage .fs-5 {
+  font-size: 1.35rem !important;
+}
+
+.payment-subpage .form-select,
+.payment-subpage .form-control {
+  min-height: 4.6rem;
+  font-size: 1.4rem;
+  padding: 0.8rem 3.6rem 0.8rem 1.4rem;
+}
+
+.payment-subpage .btn {
+  --bs-btn-font-size: 1.4rem;
+  font-size: 1.4rem !important;
+  min-width: 16rem;
+  min-height: 4.6rem;
+}
+
+.payment-subpage p,
+.payment-subpage li,
+.payment-subpage span {
+  font-size: 1.4rem;
+}
+
+@media (max-width: 47.9em) {
+  .payment-subpage .p-5 {
+    padding: 2rem !important;
+  }
+
+  .payment-subpage .row.g-5 {
+    --bs-gutter-y: 1.6rem;
+  }
+
+  .payment-subpage .btn.w-25 {
+    width: 100% !important;
+  }
+
+  .payment-subpage .mt-5.pt-5 {
+    margin-top: 2rem !important;
+    padding-top: 0 !important;
+  }
+}
+
+/* Phone: tables scroll sideways, so a centred "nothing found" row ended up
+   off-screen. Anchor it to the visible left edge. */
+@media (max-width: 47.9em) {
+  .payment-subpage table td[colspan] {
+    text-align: left !important;
+    padding-left: 1.6rem !important;
+  }
+}

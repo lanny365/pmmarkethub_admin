@@ -93,7 +93,7 @@ background-color: white;
   .grid-supplier-reg{
     display: grid;
     width: max-content !important;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   #save-reg-btn {
     left: 19em;

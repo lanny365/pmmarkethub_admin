@@ -40,7 +40,7 @@
 .acc-section-box {
   margin-top: 2rem;
   display: grid;
-  grid-template-columns: 0.5fr 3fr;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 3fr);
 
   img {
     width: 90%;
@@ -55,7 +55,7 @@
   display: grid;
   width: 80%;
   margin: 6rem auto 0;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   img {
     width: 110%;
     /* height: 120%; */
@@ -92,7 +92,7 @@
     min-height: 68px;
     border-radius: 18px;
     padding: 1rem 1.35rem;
-    font-size: 1rem;
+    font-size: 1.3rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -143,7 +143,7 @@
       font-weight: 700;
       cursor: pointer;
       border-bottom: 1px solid #edf3fb;
-      font-size: 0.96rem;
+      font-size: 1.2rem;
       text-transform: uppercase;
       border-radius: 12px;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -217,7 +217,7 @@
 }
 .loan-effect-bnt-box {
   width: 82%;
-  margin: 1rem auto 3rem 17em;
+  margin: 1rem auto 3rem 17rem;
 }
 .LOAN-INTEREST-TYPE-box {
   display: flex;
@@ -308,7 +308,7 @@
       background-color: #0d6dfc;
       color: white;
       text-transform: uppercase;
-      font-size: 1rem;
+      font-size: 1.3rem;
       position: sticky;
       top: 0;
       z-index: 2;
@@ -350,7 +350,7 @@
 }
 .acc-type-add-form {
   display: grid;
-  grid-template-columns: minmax(160px, 220px) 1fr auto;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr) auto;
   align-items: end;
   gap: 1rem;
   margin-bottom: 1.2rem;
@@ -366,14 +366,14 @@
 }
 .acc-type-field label {
   color: #3c5c78;
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 .acc-type-add-form input {
   border: 1px solid #bfd5f6;
   border-radius: 6px;
   padding: 0.75rem 0.9rem;
-  font-size: 1rem;
+  font-size: 1.3rem;
   outline: none;
   min-height: 46px;
 }
@@ -429,7 +429,7 @@
 .acc-type-header p {
   margin: 0.25rem 0 0;
   color: #607991;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 .acc-type-secondary-btn {
@@ -438,7 +438,7 @@
   color: #24557f;
   border-radius: 6px;
   padding: 0.55rem 1rem;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 700;
   min-height: 40px;
 }
@@ -514,7 +514,7 @@
 }
 .w-chart-acc-select {
   width: 100%;
-  gap: 7em;
+  gap: 7rem;
   justify-content: flex-start;
 
   input {
@@ -584,14 +584,14 @@
   color: white;
 }
 .control-lg-text {
-  font-size: 1.15rem;
+  font-size: 1.3rem;
 }
 .control-table-lg th {
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   padding: 1rem 1.2rem !important;
 }
 .control-table-lg td {
-  font-size: 1.08rem;
+  font-size: 1.3rem;
   font-weight: 500;
   padding: 0.95rem 1.2rem !important;
 }
@@ -617,7 +617,7 @@
   padding: 1.15rem 1.3rem !important;
 }
 .expense-control-table td {
-  font-size: 1.12rem !important;
+  font-size: 1.3rem !important;
   padding: 1.1rem 1.3rem !important;
 }
 .control-action-btn {
@@ -653,7 +653,7 @@
 .control-register-header p {
   margin: 0.25rem 0 0;
   color: #607991;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 .control-register-form {
@@ -675,7 +675,7 @@
 }
 .control-register-field label {
   color: #3c5c78;
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 .control-register-field input {
@@ -684,7 +684,7 @@
   border: 1px solid #b7cee8;
   border-radius: 6px;
   color: #20384f;
-  font-size: 1rem;
+  font-size: 1.3rem;
   text-align: left;
   padding: 0.55rem 0.7rem;
   background-color: #ffffff;
@@ -721,7 +721,7 @@
   border-spacing: 0;
 }
 .control-register-table th {
-  font-size: 0.82rem !important;
+  font-size: 1.2rem !important;
   letter-spacing: 0;
   font-weight: 800 !important;
   padding: 0.85rem 0.9rem !important;
@@ -729,7 +729,7 @@
   text-align: left;
 }
 .control-register-table td {
-  font-size: 0.94rem !important;
+  font-size: 1.2rem !important;
   word-break: break-word;
   padding: 0.85rem 0.9rem !important;
   vertical-align: middle;
@@ -793,7 +793,7 @@
 .account-details-subtitle {
   margin: 0.25rem 0 0;
   color: #607991;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 .account-details-header-actions {
@@ -807,14 +807,14 @@
   background: #e8f1ff;
   color: #0d6dfc;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1.2rem;
   border-radius: 6px;
   padding: 0.35rem 0.8rem;
 }
 .account-details-mode {
   display: inline-block;
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   border-radius: 6px;
   padding: 0.2rem 0.6rem;
 }
@@ -833,7 +833,7 @@
   color: #24557f;
   border-radius: 6px;
   padding: 0.55rem 1rem;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 700;
   min-height: 40px;
 }
@@ -903,7 +903,7 @@
   min-width: 0;
   font-weight: 700;
   color: #3c5c78;
-  font-size: 0.92rem;
+  font-size: 1.2rem;
 }
 .account-details-selector .chart-acc-select select,
 .account-details-selector .chart-acc-select input {
@@ -912,7 +912,7 @@
   border-color: #b7cee8 !important;
   border-radius: 6px;
   color: #20384f;
-  font-size: 1rem;
+  font-size: 1.3rem;
   text-align: left;
   padding: 0.55rem 0.7rem;
   background-color: #ffffff;
@@ -921,7 +921,7 @@
   grid-column: 1 / -1;
 }
 .account-details-table th {
-  font-size: 0.82rem !important;
+  font-size: 1.2rem !important;
   letter-spacing: 0;
   font-weight: 800 !important;
   padding: 0.85rem 0.9rem !important;
@@ -929,7 +929,7 @@
   text-align: left;
 }
 .account-details-table td {
-  font-size: 0.94rem;
+  font-size: 1.2rem;
   word-break: break-word;
   padding: 0.85rem 0.9rem !important;
   vertical-align: middle;
@@ -1044,7 +1044,7 @@
 .journal-page-subtitle {
   margin: 0.3rem 0 0;
   color: #6884a8;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 .journal-header-badge {
@@ -1052,7 +1052,7 @@
   background: #e9f2ff;
   color: #0d6dfc;
   padding: 0.7rem 1rem;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1073,7 +1073,7 @@
   display: block;
   margin-bottom: 0.45rem;
   color: #6983a5;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -1115,7 +1115,7 @@
 .journal-section-title-row p {
   margin: 0.25rem 0 0;
   color: #6d85a4;
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 .journal-section-title-row-tight {
@@ -1130,7 +1130,7 @@
 }
 .journal-field-row label {
   text-transform: uppercase;
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   letter-spacing: 0.02em;
 }
 .journal-radio-stack {
@@ -1159,7 +1159,7 @@
   background: #fff;
 }
 .journal-entry-table th {
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   letter-spacing: 0.02em;
 }
 .journal-footer-row {
@@ -1217,7 +1217,7 @@
   display: block;
   margin-bottom: 0.45rem;
   text-transform: uppercase;
-  font-size: 0.84rem;
+  font-size: 1.2rem;
 }
 .transaction-search-actions {
   display: flex;
@@ -1226,7 +1226,7 @@
 }
 .transaction-footnote {
   color: #6d85a4;
-  font-size: 0.9rem;
+  font-size: 1.2rem;
   font-weight: 600;
   max-width: 640px;
 }
@@ -1241,7 +1241,7 @@
 .filters-title {
   margin: 0 0 1rem;
   color: #1d2939;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1319,7 +1319,7 @@
 }
 
 .transaction-account-item strong {
-  font-size: 0.88rem;
+  font-size: 1.2rem;
   letter-spacing: 0.05em;
   font-weight: 800;
   color: #0867db;
@@ -1327,7 +1327,7 @@
 
 .transaction-account-item span {
   color: #6d85a4;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1384,7 +1384,7 @@
 }
 
 .transaction-search-group label {
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
@@ -1416,14 +1416,14 @@
 .transaction-account-hero p {
   margin: 0;
   color: #5f7a96;
-  font-size: 0.93rem;
+  font-size: 1.2rem;
   font-weight: 600;
   line-height: 1.6;
 }
 
 .transaction-card-title {
   display: block;
-  font-size: 1rem !important;
+  font-size: 1.3rem !important;
   line-height: 1.4;
 }
 
@@ -1502,7 +1502,7 @@
   .acc-section-box {
     margin-top: 2rem;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .offcanvas-accounting {
     width: 26% !important;
@@ -1518,7 +1518,7 @@
     display: grid;
     width: 80%;
     margin: 6rem auto 0;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     img {
       width: 100%;
       /* height: 120%; */
@@ -1560,7 +1560,7 @@
 
   .w-chart-acc-select {
     width: 100%;
-    gap: 9.6em;
+    gap: 9.6rem;
   }
   .exp-w-control-acc {
     gap: 6rem;
@@ -1652,7 +1652,7 @@
     min-height: 56px;
     border-radius: 14px;
     padding: 0.85rem 1rem;
-    font-size: 0.92rem;
+    font-size: 1.2rem;
   }
   .acc-dropdown-link ul {
     min-width: 100%;
@@ -1675,7 +1675,7 @@
     padding: 1.4rem;
     max-height: calc(100vh - 90px);
     .acc-type-add-form {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .acc-type-form-actions {
       justify-content: flex-start;
@@ -1811,7 +1811,7 @@
     flex-direction: column;
   }
   .control-register-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .control-register-actions {
     justify-content: flex-start;
@@ -1825,10 +1825,10 @@
     gap: 0.5rem;
   }
   .account-details-selector {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .account-details-form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .account-details-name-field,
   .account-details-btn-row,
@@ -1836,7 +1836,7 @@
     grid-column: auto;
   }
   .account-details-title {
-    font-size: 1.15rem;
+    font-size: 1.3rem;
   }
   .account-details-panel {
     padding: 1.2rem 1rem 0.8rem !important;
@@ -1897,7 +1897,7 @@
   display: block;
 }
  .journal-summary-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .journal-standard-shell {
     padding: 0.9rem;
@@ -1910,7 +1910,7 @@
     border-radius: 14px;
   }
   .transaction-account-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .transaction-search-row,
   .transaction-date-row,
@@ -1947,7 +1947,7 @@
   gap: 0.35rem;
   border-radius: 999px;
   padding: 0.28rem 0.7rem;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -1986,7 +1986,7 @@
   border: 1px solid transparent;
   border-radius: 9px;
   padding: 0.32rem 0.6rem;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 700;
   background: #eef6ff;
   color: #0d6dfc;
@@ -2053,7 +2053,7 @@
   color: #35507a;
 }
 .journal-balance-status {
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 800;
 }
 .journal-balance-figures {
@@ -2064,12 +2064,398 @@
 }
 .journal-balance-figures span {
   text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   letter-spacing: 0.02em;
   opacity: 0.85;
 }
 .journal-balance-figures strong {
   display: inline-block;
   margin-left: 0.35rem;
-  font-size: 1.05rem;
+  font-size: 1.3rem;
+}
+
+/* ------------------------------------------------------------------
+   Accounting top bar + hub banners: fluid from phone to wide desktop.
+   The bar holds logo | dropdown group | log out. The dropdowns used a
+   fixed 230px min-width each, so 2-4 of them overflowed the bar.
+   ------------------------------------------------------------------ */
+nav.bg-primary.d-flex {
+  flex-wrap: wrap;
+  gap: 0.8rem 1.6rem;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+  padding-left: clamp(1.2rem, 3vw, 3rem) !important;
+  padding-right: clamp(1.2rem, 3vw, 3rem) !important;
+}
+
+nav.bg-primary.d-flex > .d-flex {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+nav.bg-primary.d-flex .acc-dropdown-link {
+  flex: 0 1 230px;
+  min-width: 0;
+  margin: 0;
+}
+
+nav.bg-primary.d-flex .acc-dropdown-link .btn {
+  min-height: 52px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+nav.bg-primary.d-flex .Log_Out-btn {
+  width: auto;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.acc-setup-box {
+  overflow: hidden;
+}
+
+.acc-setup-box-grid {
+  align-items: center;
+  gap: clamp(1.6rem, 4vw, 4rem);
+  width: min(80%, 120rem);
+}
+
+.acc-setup-box-grid img {
+  width: 100%;
+  max-width: 100%;
+}
+
+.acc-setup-box-grid .acc-setup-box-grid-col-1 {
+  min-width: 0;
+}
+
+.acc-setup-box-grid .acc-setup-box-grid-col-1 h2 {
+  font-size: clamp(3rem, 5vw, 6rem);
+}
+
+.acc-setup-box-grid .acc-setup-box-grid-col-1 h1 {
+  max-width: 100%;
+  margin-left: 0;
+  padding: 0 clamp(1.2rem, 2vw, 3rem);
+  font-size: clamp(2.4rem, 4.2vw, 6.2rem);
+  white-space: nowrap;
+}
+
+@media (max-width: 59em) {
+  /* dropdown group drops to its own row under logo + log out */
+  nav.bg-primary.d-flex > .d-flex {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+
+  nav.bg-primary.d-flex .acc-dropdown-link {
+    flex: 1 1 180px;
+  }
+
+  .acc-setup-box-grid {
+    width: 92%;
+    margin-top: 3rem;
+  }
+
+  .acc-setup-box-grid .acc-setup-box-grid-col-1 h1 {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 34em) {
+  nav.bg-primary.d-flex .acc-dropdown-link {
+    flex: 1 1 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  nav.bg-primary.d-flex .logo-acc {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Setup / Transaction hero: keep the illustration inside the viewport */
+.acc-setup-box-grid img {
+  max-height: min(60vh, 52rem);
+  object-fit: contain;
+  justify-self: center;
+}
+
+/* ------------------------------------------------------------------
+   Readable type on the accounting screens.
+   Bootstrap sizes everything from 1rem, which is 10px under the app's
+   62.5% root, so unstyled table cells, buttons and helper text rendered
+   at 9-10px. Scoped to accounting-only containers.
+   ------------------------------------------------------------------ */
+.journal-container,
+.acc-type-container,
+.chart-acc-box,
+.loan-percentage-box,
+.loan-effect-bnt-box,
+.control-tab-flex {
+  font-size: 1.4rem;
+}
+
+.journal-container .btn,
+.acc-type-container .btn,
+.chart-acc-box .btn,
+.loan-percentage-box .btn,
+.loan-effect-bnt-box .btn,
+.control-tab-flex .btn {
+  --bs-btn-font-size: 1.3rem;
+  font-size: 1.3rem;
+}
+
+.journal-container .btn.btn-sm,
+.acc-type-container .btn.btn-sm,
+.chart-acc-box .btn.btn-sm {
+  --bs-btn-font-size: 1.2rem;
+  font-size: 1.2rem;
+}
+
+.journal-container .table,
+.acc-type-container .table,
+.chart-acc-box .table,
+.loan-percentage-box table,
+.control-tab-flex .table {
+  font-size: 1.3rem;
+}
+
+.journal-container .table th,
+.acc-type-container .table th,
+.chart-acc-box .table th,
+.loan-percentage-box table th {
+  font-size: 1.2rem;
+}
+
+.journal-container small,
+.acc-type-container small,
+.chart-acc-box small,
+.journal-container .form-text,
+.acc-type-container .form-text {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.journal-container .form-control,
+.journal-container .form-select,
+.acc-type-container .form-control,
+.acc-type-container .form-select {
+  font-size: 1.35rem;
+}
+
+/* Log out button in the accounting top bar (only bars carrying .logo-acc) */
+nav.bg-primary.d-flex:has(.logo-acc) .Log_Out-btn {
+  font-size: 1.3rem;
+  padding: 0.9rem 1.6rem;
+}
+
+/* Account ID register: the 10-column table had widths for 9 columns and a
+   1150px floor inside an 80%-wide card, so ACTIONS was always cut off on
+   laptops. Use the available width and size all ten columns. */
+.chart-acc-box.account-details-panel {
+  width: min(96%, 160rem);
+}
+
+.account-details-table {
+  min-width: 112rem;
+}
+
+.account-details-table th:nth-child(1),
+.account-details-table td:nth-child(1) {
+  width: 4.5%;
+}
+.account-details-table th:nth-child(2),
+.account-details-table td:nth-child(2) {
+  width: 9%;
+}
+.account-details-table th:nth-child(3),
+.account-details-table td:nth-child(3) {
+  width: 11%;
+}
+.account-details-table th:nth-child(4),
+.account-details-table td:nth-child(4) {
+  width: 11%;
+}
+.account-details-table th:nth-child(5),
+.account-details-table td:nth-child(5) {
+  width: 9.5%;
+}
+.account-details-table th:nth-child(6),
+.account-details-table td:nth-child(6) {
+  width: 18%;
+}
+.account-details-table th:nth-child(7),
+.account-details-table td:nth-child(7) {
+  width: 10%;
+}
+.account-details-table th:nth-child(8),
+.account-details-table td:nth-child(8) {
+  width: 9.5%;
+}
+.account-details-table th:nth-child(9),
+.account-details-table td:nth-child(9) {
+  width: 8%;
+}
+.account-details-table th:nth-child(10),
+.account-details-table td:nth-child(10) {
+  width: 9.5%;
+}
+
+/* Automatic GL shares the register table styles but has six columns. */
+.account-details-table.automatic-gl-table {
+  min-width: 76rem;
+}
+.account-details-table.automatic-gl-table th:nth-child(1),
+.account-details-table.automatic-gl-table td:nth-child(1) {
+  width: 7%;
+}
+.account-details-table.automatic-gl-table th:nth-child(2),
+.account-details-table.automatic-gl-table td:nth-child(2) {
+  width: 24%;
+}
+.account-details-table.automatic-gl-table th:nth-child(3),
+.account-details-table.automatic-gl-table td:nth-child(3) {
+  width: 27%;
+}
+.account-details-table.automatic-gl-table th:nth-child(4),
+.account-details-table.automatic-gl-table td:nth-child(4) {
+  width: 16%;
+}
+.account-details-table.automatic-gl-table th:nth-child(5),
+.account-details-table.automatic-gl-table td:nth-child(5) {
+  width: 13%;
+}
+.account-details-table.automatic-gl-table th:nth-child(6),
+.account-details-table.automatic-gl-table td:nth-child(6) {
+  width: 13%;
+}
+
+.journal-container .acc-type-back-btn,
+.acc-type-container .acc-type-back-btn,
+.chart-acc-box .acc-type-back-btn {
+  font-size: 1.4rem;
+}
+
+.journal-container .transaction-account-empty {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+/* Ledger tables were pinned to 400-430px inline, leaving a large blank box
+   under short listings; let them size to their rows up to a scroll limit. */
+.journal-container .journal-table-wrap[style] {
+  height: auto !important;
+  min-height: 18rem;
+  max-height: min(62vh, 52rem);
+  overflow: auto;
+}
+
+/* Phone: summary tiles two-up instead of a long single column. */
+@media (max-width: 34em) {
+  .journal-container .journal-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .journal-container .journal-summary-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Phone/tablet: the hero grid sat beside the menu button with a fixed 92%
+   width, so its right edge (and the illustration) ran off the screen. */
+@media (max-width: 59em) {
+  .acc-setup-box > .acc-setup-box-grid {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    margin: 3rem 1.6rem 2rem 1.2rem;
+  }
+
+  .acc-setup-box .acc-menubar {
+    margin-left: 1.6rem;
+  }
+
+  .acc-setup-box-grid img {
+    max-height: 42vh;
+  }
+}
+
+/* Phone: ledger tables scroll sideways; keep full-width status rows
+   (empty / error messages) readable at the visible left edge. */
+@media (max-width: 47.9em) {
+  .journal-container table td[colspan].text-center,
+  .acc-type-container table td[colspan].text-center {
+    text-align: left !important;
+  }
+
+  .journal-container table td[colspan].text-center > * {
+    max-width: calc(100vw - 8rem);
+  }
+}
+
+/* Accounting side menu: a percentage width made it ~100px on phones and
+   clipped every label. Keep a usable floor at all sizes. */
+.offcanvas.offcanvas-accounting {
+  min-width: 24rem;
+  max-width: 86vw;
+}
+
+.offcanvas-accounting .accounting-ul-dashboard li {
+  overflow-wrap: anywhere;
+}
+
+nav.bg-primary.d-flex:has(.logo-acc) .acc-dropdown-link .dropdown-menu a {
+  font-size: 1.35rem;
+}
+
+.account-details-table th {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.account-details-table.automatic-gl-table {
+  min-width: 84rem;
+}
+
+/* Percentage set-up tables: line the column headings up with the inputs
+   beneath them and keep each heading on one line. */
+.loan-percentage-table-box .loan-percentage-table-width thead th {
+  padding-left: 1.6rem;
+  padding-right: 0.8rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Higher specificity than `.chart-account-select-table-box
+   .chart-acc-select-table { min-width: 100% }`, which was collapsing the
+   register table on tablets and breaking headings mid-word. */
+.account-details-table-box .account-details-table {
+  min-width: 112rem;
+}
+
+.account-details-table-box .account-details-table.automatic-gl-table {
+  min-width: 84rem;
+}
+
+.account-details-table-box .account-details-table th {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+
+/* Blue header row for the percentage set-up tables: it used to come from a
+   global `thead tr` rule in the Inventory goods stylesheet, now scoped. */
+.loan-percentage-table-width thead tr {
+  background-color: #0867db;
+  color: #fff;
 }

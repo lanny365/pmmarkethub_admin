@@ -74,7 +74,7 @@
   max-width: 1320px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 230px 1fr;
+  grid-template-columns: 230px minmax(0, 1fr);
   gap: 14px;
 }
 
@@ -210,7 +210,7 @@
   border-radius: 8px;
   background: linear-gradient(135deg, #0867db 0%, #0a88f7 100%);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   padding: 7px 10px;
@@ -241,7 +241,7 @@
   background: linear-gradient(180deg, #edf4ff 0%, #e4efff 100%);
   color: #2a4e7a;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.03em;
   padding: 11px 9px;
@@ -275,7 +275,7 @@
   border-radius: 7px;
   background: linear-gradient(135deg, #0867db 0%, #0a88f7 100%);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   padding: 6px 8px;
   cursor: pointer;
@@ -283,7 +283,7 @@
 
 .reminder-standard-form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -297,7 +297,7 @@
   margin-bottom: 5px;
   color: #3f5f86;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -341,7 +341,7 @@
   display: block;
   margin-top: 6px;
   color: #59789e;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -394,7 +394,7 @@
 
 .reminder-standard-suggestions small {
   color: #6888ad;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -403,7 +403,7 @@
   margin-bottom: 5px;
   color: #3f5f86;
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -501,7 +501,7 @@
 
 .reminder-email-multi-toolbar small {
   color: #59789e;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -517,7 +517,7 @@
   border-radius: 8px;
   background: #fff;
   color: #0867db;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .reminder-standard-form .reminder-email-multi-toolbar button:hover {
@@ -570,7 +570,7 @@
 
 .reminder-email-multi-text small {
   color: #6888ad;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -669,7 +669,7 @@
   }
 
   .reminder-standard-main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .reminder-standard-sidebar {
@@ -682,11 +682,54 @@
   }
 
   .reminder-standard-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .reminder-standard-form .full,
   .reminder-standard-form button {
     grid-column: span 1;
+  }
+}
+
+/* Base text size for this screen: the app sets html{font-size:62.5%}, so any
+   text without its own size inherited 10px from <body>. */
+.reminder-standard-shell {
+  font-size: 1.4rem;
+}
+
+/* Report tiles: five cards fitted 4 + 1 orphan on laptops; let all five share
+   one row when there is room. */
+.reminder-standard-shell .reminder-standard-report-grid {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+/* Tablet/phone header: the un-classed BranchBadge wrapper had no order, so it
+   jumped ahead of the logo. Logo | title | actions on one row, badge below. */
+@media (max-width: 62em) {
+  .reminder-standard-shell .reminder-standard-header .reminder-standard-logo {
+    order: 1;
+    margin-right: 0;
+  }
+
+  .reminder-standard-shell .reminder-standard-header h1 {
+    order: 2;
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .reminder-standard-shell .reminder-standard-header .reminder-standard-header-actions {
+    order: 3;
+  }
+
+  .reminder-standard-shell .reminder-standard-header > h1 + div {
+    order: 4;
+    flex-basis: 100%;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+  }
+
+  .reminder-standard-shell .reminder-standard-logo img {
+    height: 44px;
   }
 }

@@ -113,14 +113,14 @@
   border-radius: 8px;
   padding: 0.8rem 1.2rem;
   margin-bottom: 1.5rem;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 500;
 }
 
 /* Form Grid */
 .payment-form-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.2rem 1.8rem;
   margin-bottom: 2rem;
 }
@@ -136,7 +136,7 @@
 }
 
 .payment-field label {
-  font-size: 0.7rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #495057;
   margin-bottom: 0.5rem;
@@ -148,7 +148,7 @@
 .payment-field select {
   width: 100%;
   padding: 0.7rem 0.9rem;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   border: 1.5px solid #ced4da;
   border-radius: 6px;
   outline: none;
@@ -170,7 +170,7 @@
 
 .payment-field input::placeholder {
   color: #adb5bd;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
 }
 
 .payment-field input:disabled,
@@ -196,7 +196,7 @@
   color: #0867db;
   border: none;
   border-radius: 6px;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -217,7 +217,7 @@
   color: white;
   border: none;
   border-radius: 6px;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -245,7 +245,7 @@
   }
 
   .payment-form-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .payment-field-span-2 {
@@ -255,7 +255,7 @@
 
 @media (max-width: 700px) {
   .payment-form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .payment-field-span-2 {
@@ -310,7 +310,7 @@
 .payment-eyebrow {
   margin: 0 0 0.35rem;
   color: #5f7ea8;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -330,7 +330,7 @@
 .payment-subtitle {
   margin: 0.5rem 0 0;
   color: #67809f;
-  font-size: 0.98rem;
+  font-size: 1.3rem;
   line-height: 1.6;
   max-width: 50rem;
 }
@@ -345,7 +345,7 @@
 
 .payment-field label {
   color: #2b4e88;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -356,7 +356,7 @@
   padding: 0.9rem 1rem;
   border: 1px solid #d7e3f3;
   border-radius: 1rem;
-  font-size: 0.98rem;
+  font-size: 1.3rem;
   color: #173f82;
 }
 
@@ -376,7 +376,7 @@
 .payment-generate-btn {
   min-height: 3.1rem;
   border-radius: 999px;
-  font-size: 0.96rem;
+  font-size: 1.3rem;
   font-weight: 800;
 }
 
@@ -390,3 +390,100 @@
   background: linear-gradient(135deg, #0f5fd2, #2b87ff);
   box-shadow: 0 16px 28px rgba(15, 95, 210, 0.18);
 }
+
+/* === INV-RESPONSIVE-FIX START (scoped layout/readability overrides) === */
+.payment_modal .payment_modal-content {
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+  background: transparent;
+}
+
+.payment_modal .payment-wrapper {
+  z-index: 1050;
+  padding: 1.2rem;
+  box-sizing: border-box;
+}
+
+.payment_modal .payment-modal-content {
+  width: 100%;
+  max-height: calc(100vh - 2.4rem);
+  box-sizing: border-box;
+}
+
+.payment_modal .payment-hero {
+  padding-right: 9.5rem;
+}
+
+.payment_modal .payment-eyebrow {
+  font-size: 1.2rem;
+}
+
+.payment_modal .payment-subtitle {
+  font-size: 1.4rem;
+}
+
+.payment_modal .payment-alert-error {
+  font-size: 1.3rem;
+}
+
+.payment_modal .payment-field label {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.payment_modal .payment-field input,
+.payment_modal .payment-field select {
+  width: 100%;
+  height: auto;
+  min-height: 4.4rem;
+  font-size: 1.4rem;
+  box-sizing: border-box;
+}
+
+.payment_modal .payment-field input::placeholder {
+  font-size: 1.3rem;
+}
+
+.payment_modal .payment-actions {
+  flex-wrap: wrap;
+}
+
+.payment_modal .payment-save-btn,
+.payment_modal .payment-generate-btn {
+  min-height: 4.2rem;
+  font-size: 1.3rem;
+}
+
+@media (max-width: 900px) {
+  .payment_modal .payment-save-btn,
+  .payment_modal .payment-generate-btn {
+    flex: 1 1 18rem;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .payment_modal .payment-wrapper {
+    padding: 0.8rem;
+  }
+
+  .payment_modal .payment-modal-content {
+    max-height: calc(100vh - 1.6rem);
+    padding: 1.2rem;
+  }
+
+  .payment_modal .payment-hero {
+    padding: 4.6rem 1.4rem 1.4rem;
+  }
+
+  .payment_modal .payment-form-grid {
+    padding: 1.2rem;
+  }
+
+  .payment_modal .payment-save-btn,
+  .payment_modal .payment-generate-btn {
+    flex: 1 1 100%;
+  }
+}
+/* === INV-RESPONSIVE-FIX END === */

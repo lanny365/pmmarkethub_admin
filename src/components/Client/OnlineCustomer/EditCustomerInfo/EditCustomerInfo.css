@@ -173,15 +173,15 @@
 }
 
 .edit-three-col {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .edit-two-col {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .edit-full-width {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* ============================================
@@ -197,7 +197,7 @@
    FORM LABELS
    ============================================ */
 .edit-form-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-medium);
   text-transform: uppercase;
@@ -439,11 +439,11 @@
   }
   
   .edit-three-col {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   
   .edit-two-col {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   
   .edit-form-wrapper {
@@ -564,7 +564,7 @@
   }
   
   .edit-form-label {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.6px;
   }
   

@@ -164,35 +164,35 @@ const RecoveryReport = ({ toggleRecoveryReportModal }) => {
       border: '1px solid #e9ecef'
     }}>
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '11px', color: '#666', marginBottom: '4px' }}>TOTAL RECOVERIES</div>
+        <div style={{ fontSize: '12px', color: '#666', marginBottom: '4px' }}>TOTAL RECOVERIES</div>
         <div style={{ fontSize: '16px', fontWeight: '700', color: '#0867db' }}>
           {summaryStats.totalRecoveries}
         </div>
       </div>
       
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '11px', color: '#666', marginBottom: '4px' }}>SUCCESS RATE</div>
+        <div style={{ fontSize: '12px', color: '#666', marginBottom: '4px' }}>SUCCESS RATE</div>
         <div style={{ fontSize: '16px', fontWeight: '700', color: '#28a745' }}>
           {summaryStats.successRate}
         </div>
       </div>
       
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '11px', color: '#666', marginBottom: '4px' }}>RECOVERED BOXES</div>
+        <div style={{ fontSize: '12px', color: '#666', marginBottom: '4px' }}>RECOVERED BOXES</div>
         <div style={{ fontSize: '16px', fontWeight: '700', color: '#17a2b8' }}>
           {summaryStats.recoveredBoxes}
         </div>
       </div>
       
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '11px', color: '#666', marginBottom: '4px' }}>PENDING BOXES</div>
+        <div style={{ fontSize: '12px', color: '#666', marginBottom: '4px' }}>PENDING BOXES</div>
         <div style={{ fontSize: '16px', fontWeight: '700', color: '#ffc107' }}>
           {summaryStats.pendingBoxes}
         </div>
       </div>
       
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '11px', color: '#666', marginBottom: '4px' }}>FAILED BOXES</div>
+        <div style={{ fontSize: '12px', color: '#666', marginBottom: '4px' }}>FAILED BOXES</div>
         <div style={{ fontSize: '16px', fontWeight: '700', color: '#dc3545' }}>
           {summaryStats.failedBoxes}
         </div>

@@ -108,7 +108,7 @@ body.product_active-modal {
   cursor: pointer;
 }
 
-.btn-save {
+.cat-container-box .btn-save {
   position: relative;
   left: 21.4em;
   width: 25%;

@@ -53,7 +53,7 @@
 .inventory-report-brand p {
   margin: 0;
   color: #61728b;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-family: "Montserrat", sans-serif;
 }
 
@@ -63,7 +63,7 @@
   background: #ffffff;
   color: #1152ae;
   padding: 0.95rem 1.5rem;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 700;
   font-family: "Montserrat", sans-serif;
   cursor: pointer;
@@ -89,7 +89,7 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
   color: #ddebff;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -122,7 +122,7 @@
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-weight: 800;
   font-family: "Montserrat", sans-serif;
   text-align: center;
@@ -147,7 +147,7 @@
   display: block;
   margin-bottom: 0.45rem;
   color: #70819a;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -188,13 +188,13 @@
 .inventory-report-card-header p {
   margin: 0;
   color: #65768e;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-family: "Montserrat", sans-serif;
 }
 
 .inventory-report-page-note {
   color: #5b6d85;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-family: "Montserrat", sans-serif;
 }
 
@@ -212,7 +212,7 @@
   background: #edf5ff;
   color: #14458a;
   padding: 1rem 1.1rem;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -231,7 +231,7 @@
 .inventory-report-table tbody td {
   padding: 1rem 1.1rem;
   color: #35506f;
-  font-size: 1.08rem;
+  font-size: 1.4rem;
   font-family: "Montserrat", sans-serif;
   border-bottom: 1px solid #e7effb;
   vertical-align: top;
@@ -250,7 +250,7 @@
   padding: 3rem 1.5rem;
   text-align: center;
   color: #5e6f87;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-family: "Montserrat", sans-serif;
 }
 
@@ -269,7 +269,7 @@
 
 .inventory-report-pagination-info {
   color: #667890;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-family: "Montserrat", sans-serif;
 }
 
@@ -287,7 +287,7 @@
   padding: 0.75rem 1rem;
   border-radius: 14px;
   min-width: 42px;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   font-family: "Montserrat", sans-serif;
   cursor: pointer;
@@ -322,3 +322,63 @@
     align-items: stretch;
   }
 }
+
+/* === INV-RESPONSIVE-FIX START (scoped layout/readability overrides) === */
+.inventory-report-shell .inventory-report-kicker,
+.inventory-report-shell .inventory-report-stat span,
+.inventory-report-shell .inventory-report-table thead th,
+.inventory-report-shell .inventory-report-pagination-info,
+.inventory-report-shell .inventory-report-page-note {
+  font-size: 1.2rem;
+}
+
+.inventory-report-shell .inventory-report-brand p,
+.inventory-report-shell .inventory-report-close,
+.inventory-report-shell .inventory-report-count,
+.inventory-report-shell .inventory-report-card-header p,
+.inventory-report-shell .inventory-report-table tbody td,
+.inventory-report-shell .inventory-report-status,
+.inventory-report-shell .inventory-report-pagination-buttons button {
+  font-size: 1.3rem;
+}
+
+.inventory-report-shell .inventory-report-hero p {
+  font-size: 1.4rem;
+}
+
+/* inline-styled filter bar (branch / date range) */
+.inventory-report-shell > div[style*="flex-wrap: wrap"] > label {
+  margin: 0 !important;
+  font-size: 1.2rem !important;
+  text-transform: uppercase;
+}
+
+.inventory-report-shell > div[style*="flex-wrap: wrap"] > select,
+.inventory-report-shell > div[style*="flex-wrap: wrap"] > input {
+  width: auto;
+  min-width: 0 !important;
+  flex: 0 1 22rem;
+  font-size: 1.4rem !important;
+}
+
+.inventory-report-shell > div[style*="flex-wrap: wrap"] > span,
+.inventory-report-shell > div[style*="flex-wrap: wrap"] > button {
+  font-size: 1.3rem !important;
+}
+
+.inventory-report-shell .inventory-report-hero [style*="font-size: 0.82rem"],
+.inventory-report-shell .inventory-report-hero [style*="font-size: 0.78rem"] {
+  font-size: 1.2rem !important;
+}
+
+@media (max-width: 575.98px) {
+  .inventory-report-shell > div[style*="flex-wrap: wrap"] > label {
+    flex: 0 0 100%;
+  }
+
+  .inventory-report-shell > div[style*="flex-wrap: wrap"] > select,
+  .inventory-report-shell > div[style*="flex-wrap: wrap"] > input {
+    flex: 1 1 100%;
+  }
+}
+/* === INV-RESPONSIVE-FIX END === */

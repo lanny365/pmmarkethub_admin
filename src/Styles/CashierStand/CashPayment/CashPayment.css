@@ -51,7 +51,7 @@ body.product_active-modal {
   border-radius: 18px;
   background: transparent;
   padding: 2rem;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .cPay-header {
@@ -72,7 +72,7 @@ body.product_active-modal {
   background: #0f6fe0;
   color: #fff;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 1.4rem;
   margin-left: auto;
 }
 
@@ -109,7 +109,7 @@ body.product_active-modal {
 .cPay-subtitle {
   margin: 0;
   color: #506680;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .cPay-total-chip {
@@ -145,7 +145,7 @@ body.product_active-modal {
 
 .cPay-section-title {
   margin: 0;
-  font-size: 1.12rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: #163964;
   text-transform: uppercase;
@@ -164,7 +164,7 @@ body.product_active-modal {
 .cPay-grid label {
   display: inline-block;
   margin-bottom: 0.45rem;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #4d6280;
@@ -173,7 +173,7 @@ body.product_active-modal {
 .cPay-input {
   width: 100%;
   border-radius: 10px;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   padding: 0.85rem 0.7rem;
   border: 1px solid #bfd0e4;
   background: #fdfefe;
@@ -199,7 +199,7 @@ body.product_active-modal {
   border-radius: 10px;
   padding: 0.65rem 1rem;
   text-transform: uppercase;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   letter-spacing: 0.04em;
   font-weight: 700;
   color: #fff;
@@ -222,7 +222,7 @@ body.product_active-modal {
 
 .cPay-table tr th {
   text-transform: uppercase;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   letter-spacing: 0.04em;
   color: #5a6e89;
   background: #eef4fb;
@@ -233,7 +233,7 @@ body.product_active-modal {
 .cPay-table td {
   padding: 0.5rem 0.45rem;
   border-bottom: 1px solid #edf2f7;
-  font-size: 1rem;
+  font-size: 1.4rem;
 }
 
 .cPay-table-input {
@@ -242,7 +242,7 @@ body.product_active-modal {
   background: #fff;
   border-radius: 8px;
   padding: 0.6rem;
-  font-size: 1rem;
+  font-size: 1.4rem;
 }
 
 .cPay-table-input:focus {
@@ -256,7 +256,7 @@ body.product_active-modal {
   padding: 0.45rem 0.7rem;
   background: #ef4545;
   color: #fff;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   cursor: pointer;
 }
 
@@ -278,7 +278,7 @@ body.product_active-modal {
   border: 1px solid transparent;
   border-radius: 12px;
   padding: 0.9rem 1.3rem;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -317,7 +317,7 @@ body.product_active-modal {
 /* Payment dropdown */
 .custom-dropdown {
   width: 100%;
-  font-size: 1.02rem;
+  font-size: 1.4rem;
   position: relative;
 }
 
@@ -417,7 +417,7 @@ body.product_active-modal {
 
   .cPay-grid,
   .cPay-grid-compact {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cPay-submit {

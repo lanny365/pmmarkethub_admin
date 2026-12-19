@@ -76,7 +76,7 @@
 
 .online-customer-eyebrow {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -85,7 +85,7 @@
 
 .online-customer-address {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   color: rgba(255, 255, 255, 0.8);
@@ -208,7 +208,7 @@
 
 .customer-table-eyebrow {
   margin: 0 0 6px;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -309,7 +309,7 @@
   padding: 14px 18px;
   background: #edf4ff;
   border-bottom: 1px solid #d6e4f5;
-  font-size: 1.18rem;
+  font-size: 1.4rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -360,7 +360,7 @@
 }
 
 .customer-name-cell span {
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -384,7 +384,7 @@
   min-width: 96px;
   padding: 7px 12px;
   border-radius: 999px;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -532,7 +532,7 @@
   }
 
   .customer-stats-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .customer-table-summary,

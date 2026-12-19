@@ -117,7 +117,8 @@ const List = ({ toggleOrdListModal }) => {
   // Styles with Blue theme
   const styles = {
     container: {
-      maxWidth: "1080px",
+      maxWidth: "100%",
+      fontSize: "1.3rem",
       margin: "0 auto",
       padding: "14px",
       fontFamily: "'Montserrat', sans-serif",
@@ -127,6 +128,8 @@ const List = ({ toggleOrdListModal }) => {
       boxShadow: "0 20px 45px rgba(18, 57, 110, 0.12)"
     },
     header: {
+      flexWrap: "wrap",
+      rowGap: "8px",
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
@@ -155,6 +158,9 @@ const List = ({ toggleOrdListModal }) => {
       padding: "4px"
     },
     title: {
+      flex: "1 1 12rem",
+      minWidth: 0,
+      textAlign: "center",
       fontSize: "1.6rem",
       fontWeight: "700",
       color: "#eef5ff",
@@ -163,6 +169,8 @@ const List = ({ toggleOrdListModal }) => {
       letterSpacing: "0.05em"
     },
     headerRight: {
+      marginLeft: "auto",
+      flex: "0 0 auto",
       display: "flex",
       alignItems: "center",
       gap: "8px"
@@ -175,7 +183,7 @@ const List = ({ toggleOrdListModal }) => {
       background: "transparent",
       color: "#e8f2ff",
       border: "none",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       cursor: "pointer",
       width: "30px",
       height: "30px",
@@ -194,7 +202,7 @@ const List = ({ toggleOrdListModal }) => {
     table: {
       width: "100%",
       borderCollapse: "collapse",
-      fontSize: "0.875rem"
+      fontSize: "1.2rem"
     },
     th: {
       padding: "14px 16px",
@@ -203,7 +211,7 @@ const List = ({ toggleOrdListModal }) => {
       fontWeight: "700",
       color: "#2c4d7e",
       borderBottom: "1px solid #e5e7eb",
-      fontSize: "0.86rem",
+      fontSize: "1.2rem",
       textTransform: "uppercase",
       letterSpacing: "0.5px"
     },
@@ -218,7 +226,7 @@ const List = ({ toggleOrdListModal }) => {
       color: "white",
       border: "none",
       borderRadius: "8px",
-      fontSize: "0.8rem",
+      fontSize: "1.2rem",
       fontWeight: "700",
       cursor: "pointer",
       transition: "all 0.2s ease"
@@ -246,7 +254,7 @@ const List = ({ toggleOrdListModal }) => {
       padding: "12px 20px",
       borderRadius: "8px",
       marginBottom: "12px",
-      fontSize: "0.9rem",
+      fontSize: "1.3rem",
       fontWeight: "500",
       textAlign: "center",
       backgroundColor: "#fff4e5",
@@ -317,7 +325,7 @@ const List = ({ toggleOrdListModal }) => {
       marginBottom: "24px"
     },
     sectionTitle: {
-      fontSize: "0.875rem",
+      fontSize: "1.2rem",
       fontWeight: "600",
       color: "#6b7280",
       textTransform: "uppercase",
@@ -328,7 +336,7 @@ const List = ({ toggleOrdListModal }) => {
     },
     infoGrid: {
       display: "grid",
-      gridTemplateColumns: "repeat(2, 1fr)",
+      gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
       gap: "12px",
       backgroundColor: "#f9fafb",
       padding: "16px",
@@ -340,18 +348,18 @@ const List = ({ toggleOrdListModal }) => {
       gap: "4px"
     },
     infoLabel: {
-      fontSize: "0.7rem",
+      fontSize: "1.2rem",
       fontWeight: "600",
       color: "#6b7280",
       textTransform: "uppercase"
     },
     infoValue: {
-      fontSize: "0.875rem",
+      fontSize: "1.2rem",
       fontWeight: "500",
       color: "#1f2937"
     },
     amountValue: {
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontWeight: "700",
       color: "#10b981"
     },
@@ -363,7 +371,7 @@ const List = ({ toggleOrdListModal }) => {
     },
     messageText: {
       margin: 0,
-      fontSize: "0.875rem",
+      fontSize: "1.2rem",
       color: "#1b5cb8",
       lineHeight: "1.5"
     },
@@ -371,7 +379,7 @@ const List = ({ toggleOrdListModal }) => {
       display: "inline-block",
       padding: "4px 12px",
       borderRadius: "20px",
-      fontSize: "0.75rem",
+      fontSize: "1.2rem",
       fontWeight: "600",
       backgroundColor: "#e7f3ff",
       color: "#1b5cb8"
@@ -627,7 +635,7 @@ const List = ({ toggleOrdListModal }) => {
                         color: "white",
                         border: "none",
                         borderRadius: "8px",
-                        fontSize: "0.875rem",
+                        fontSize: "1.2rem",
                         fontWeight: "500",
                         cursor: "pointer",
                         transition: "all 0.2s ease"

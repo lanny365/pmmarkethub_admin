@@ -769,7 +769,7 @@ Reference: ${paidReference || formData.transactionInfo.transactionId}
                           onMouseLeave={(e) => e.target.style.background = "white"}
                         >
                           <div style={{ fontWeight: 500 }}>{product.productName || product.name}</div>
-                          <div style={{ fontSize: "11px", color: "#666", marginTop: "2px" }}>
+                          <div style={{ fontSize: "12px", color: "#666", marginTop: "2px" }}>
                             Code: {product.productCode || product.id} • ₦{product.sellingPrice || product.price}
                           </div>
                         </div>
@@ -969,7 +969,7 @@ Reference: ${paidReference || formData.transactionInfo.transactionId}
                               onMouseLeave={(e) => e.target.style.background = "white"}
                             >
                               <div style={{ fontWeight: 500 }}>{name}</div>
-                              <div style={{ fontSize: "11px", color: "#666", marginTop: "2px" }}>
+                              <div style={{ fontSize: "12px", color: "#666", marginTop: "2px" }}>
                                 Acct: {customer.accountNumber || "N/A"} • {customer.phoneNumber || "No phone"}
                               </div>
                             </div>

@@ -50,12 +50,12 @@
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .incoming-header p {
   margin: 5px 0 0;
-  font-size: 0.85rem;
+  font-size: 1.25rem;
   color: #d9e8ff;
 }
 
@@ -195,7 +195,7 @@
 }
 
 .end-form label {
-  font-size: 0.82rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: #4b6790;
   text-transform: uppercase;
@@ -208,7 +208,7 @@
   border-radius: 8px;
   background: #fff;
   color: #1f4676;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   padding: 10px 11px;
 }
 
@@ -249,4 +249,10 @@
 @keyframes spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
+}
+
+/* Base text size for this screen: the app sets html{font-size:62.5%}, so any
+   text without its own size inherited 10px from <body>. */
+.incoming-modal {
+  font-size: 1.4rem;
 }

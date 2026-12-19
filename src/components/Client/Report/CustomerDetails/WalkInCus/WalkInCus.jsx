@@ -219,7 +219,7 @@ const WalkInCus = ({ closeModal }) => {
               border: "1px solid #0867db",
               padding: "9px 14px",
               borderRadius: "10px",
-              fontSize: "0.9rem",
+              fontSize: "1.3rem",
               fontWeight: "700",
               cursor: "pointer",
             }}
@@ -248,7 +248,7 @@ const WalkInCus = ({ closeModal }) => {
                   padding: "8px 10px",
                   border: "1px solid #c6daf7",
                   borderRadius: "8px",
-                  fontSize: "0.9rem",
+                  fontSize: "1.3rem",
                 }}
               />
               <input
@@ -259,7 +259,7 @@ const WalkInCus = ({ closeModal }) => {
                   padding: "8px 10px",
                   border: "1px solid #c6daf7",
                   borderRadius: "8px",
-                  fontSize: "0.9rem",
+                  fontSize: "1.3rem",
                 }}
               />
               <button
@@ -270,7 +270,7 @@ const WalkInCus = ({ closeModal }) => {
                   border: "none",
                   padding: "8px 12px",
                   borderRadius: "8px",
-                  fontSize: "0.9rem",
+                  fontSize: "1.3rem",
                   fontWeight: "700",
                   cursor: "pointer",
                 }}
@@ -285,7 +285,7 @@ const WalkInCus = ({ closeModal }) => {
                   border: "none",
                   padding: "8px 12px",
                   borderRadius: "8px",
-                  fontSize: "0.9rem",
+                  fontSize: "1.3rem",
                   fontWeight: "700",
                   cursor: "pointer",
                 }}
@@ -308,7 +308,7 @@ const WalkInCus = ({ closeModal }) => {
             background: filteredCustomers.length === 0 ? "#eef2f6" : "#ffffff",
             color: filteredCustomers.length === 0 ? "#8ea0b5" : "#1f9d55",
             padding: "10px 14px",
-            fontSize: "0.92rem",
+            fontSize: "1.3rem",
             fontWeight: "700",
             cursor: filteredCustomers.length === 0 ? "not-allowed" : "pointer",
           }}
@@ -337,7 +337,7 @@ const WalkInCus = ({ closeModal }) => {
             border: "1px solid #f3c7cc",
             background: "#fff2f4",
             color: "#a42034",
-            fontSize: "0.92rem",
+            fontSize: "1.3rem",
             fontWeight: "600",
           }}
         >
@@ -362,15 +362,15 @@ const WalkInCus = ({ closeModal }) => {
           </div>
 
           {loading ? (
-            <div style={{ textAlign: "center", padding: "40px", color: "#4f6788", fontSize: "0.95rem" }}>
+            <div style={{ textAlign: "center", padding: "40px", color: "#4f6788", fontSize: "1.3rem" }}>
               Loading walk-in customers report...
             </div>
           ) : customers.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "40px", color: "#4f6788", fontSize: "0.95rem" }}>
+            <div style={{ textAlign: "center", padding: "40px", color: "#4f6788", fontSize: "1.3rem" }}>
               No walk-in customers found in the system.
             </div>
           ) : filteredCustomers.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "40px", color: "#4f6788", fontSize: "0.95rem" }}>
+            <div style={{ textAlign: "center", padding: "40px", color: "#4f6788", fontSize: "1.3rem" }}>
               No walk-in customers match the current search.
             </div>
           ) : (
@@ -389,7 +389,7 @@ const WalkInCus = ({ closeModal }) => {
                     borderBottom: "1px solid #edf2f8",
                     background: index % 2 === 0 ? "#ffffff" : "#f9fbff",
                     color: "#164476",
-                    fontSize: "0.88rem",
+                    fontSize: "1.25rem",
                   }}
                 >
                   <div style={{ width: "6%", textAlign: "center", fontWeight: "700" }}>{displayIndex}</div>
@@ -421,12 +421,12 @@ const WalkInCus = ({ closeModal }) => {
                         background: `${statusColor}15`,
                         color: statusColor,
                         border: `1px solid ${statusColor}30`,
-                        fontSize: "0.78rem",
+                        fontSize: "1.25rem",
                         fontWeight: "800",
                         textTransform: "uppercase",
                       }}
                     >
-                      <FaCheck style={{ fontSize: "0.7rem" }} />
+                      <FaCheck style={{ fontSize: "1.2rem" }} />
                       {customer.status || "N/A"}
                     </span>
                   </div>
@@ -448,7 +448,7 @@ const WalkInCus = ({ closeModal }) => {
               borderTop: "1px solid #d6e7fb",
               background: "#f7fbff",
               color: "#36597e",
-              fontSize: "0.88rem",
+              fontSize: "1.25rem",
             }}
           >
             <div>

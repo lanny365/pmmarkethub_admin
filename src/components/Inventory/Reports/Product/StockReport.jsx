@@ -217,7 +217,7 @@ const StockDisplay = ({ toggleDisplay }) => {
         style={{
           backgroundColor: "white",
           minHeight: "100vh",
-          padding: "30px 50px",
+          padding: "clamp(16px, 3.6vw, 30px) clamp(14px, 3.6vw, 50px)",
         }}
       >
         {/* Header Section */}
@@ -250,7 +250,7 @@ const StockDisplay = ({ toggleDisplay }) => {
               <p
                 style={{
                   color: "#999",
-                  fontSize: "0.9rem",
+                  fontSize: "1.2rem",
                   margin: "5px 0 0 0",
                 }}
               >
@@ -259,7 +259,7 @@ const StockDisplay = ({ toggleDisplay }) => {
               <p
                 style={{
                   color: "#999",
-                  fontSize: "0.9rem",
+                  fontSize: "1.2rem",
                   margin: "2px 0 0 0",
                 }}
               >
@@ -349,7 +349,7 @@ const StockDisplay = ({ toggleDisplay }) => {
           style={{
             border: "2px solid #0d6efd",
             borderRadius: "12px",
-            padding: "50px 60px",
+            padding: "clamp(20px, 4.5vw, 50px) clamp(16px, 4.5vw, 60px)",
             maxWidth: "900px",
             margin: "0 auto",
           }}
@@ -358,8 +358,8 @@ const StockDisplay = ({ toggleDisplay }) => {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "40px",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+              gap: "clamp(16px, 3vw, 40px)",
               marginBottom: "35px",
             }}
           >
@@ -368,7 +368,7 @@ const StockDisplay = ({ toggleDisplay }) => {
                 style={{
                   display: "block",
                   color: "#666",
-                  fontSize: "0.85rem",
+                  fontSize: "1.2rem",
                   marginBottom: "10px",
                   fontWeight: "600",
                   textTransform: "uppercase",
@@ -387,7 +387,7 @@ const StockDisplay = ({ toggleDisplay }) => {
                     padding: "12px 15px",
                     border: "1.5px solid #ddd",
                     borderRadius: "8px",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     outline: "none",
                     color: "#666",
                   }}
@@ -399,7 +399,7 @@ const StockDisplay = ({ toggleDisplay }) => {
                 style={{
                   display: "block",
                   color: "#666",
-                  fontSize: "0.85rem",
+                  fontSize: "1.2rem",
                   marginBottom: "10px",
                   fontWeight: "600",
                   textTransform: "uppercase",
@@ -418,7 +418,7 @@ const StockDisplay = ({ toggleDisplay }) => {
                     padding: "12px 15px",
                     border: "1.5px solid #ddd",
                     borderRadius: "8px",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     outline: "none",
                     color: "#666",
                   }}
@@ -431,8 +431,8 @@ const StockDisplay = ({ toggleDisplay }) => {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "40px",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+              gap: "clamp(16px, 3vw, 40px)",
               marginBottom: "45px",
             }}
           >
@@ -441,7 +441,7 @@ const StockDisplay = ({ toggleDisplay }) => {
                 style={{
                   display: "block",
                   color: "#666",
-                  fontSize: "0.85rem",
+                  fontSize: "1.2rem",
                   marginBottom: "10px",
                   fontWeight: "600",
                   textTransform: "uppercase",
@@ -474,17 +474,18 @@ const StockDisplay = ({ toggleDisplay }) => {
                 >
                   <input
                     type="checkbox"
+                    style={{ width: "auto", flex: "0 0 auto" }}
                     checked={selectedSupplierIds.length === 0}
                     onChange={() => setSelectedSupplierIds([])}
                   />
                   All Suppliers
                 </label>
                 {loadingSuppliers ? (
-                  <div style={{ padding: "12px 15px", color: "#999" }}>
+                  <div style={{ padding: "12px 15px", color: "#999", fontSize: "1.3rem" }}>
                     Loading suppliers...
                   </div>
                 ) : suppliers.length === 0 ? (
-                  <div style={{ padding: "12px 15px", color: "#999" }}>
+                  <div style={{ padding: "12px 15px", color: "#999", fontSize: "1.3rem" }}>
                     No suppliers found.
                   </div>
                 ) : (
@@ -504,6 +505,7 @@ const StockDisplay = ({ toggleDisplay }) => {
                       >
                         <input
                           type="checkbox"
+                          style={{ width: "auto", flex: "0 0 auto" }}
                           checked={selectedSupplierIds.includes(key)}
                           onChange={() => toggleSupplier(supplier.id)}
                         />
@@ -516,7 +518,7 @@ const StockDisplay = ({ toggleDisplay }) => {
                   })
                 )}
               </div>
-              <small style={{ color: "#666", display: "block", marginTop: "8px" }}>
+              <small style={{ color: "#666", display: "block", marginTop: "8px", fontSize: "1.2rem" }}>
                 {selectedSupplierIds.length === 0
                   ? "All suppliers included"
                   : `${selectedSupplierIds.length} supplier(s) selected`}
@@ -527,7 +529,7 @@ const StockDisplay = ({ toggleDisplay }) => {
                 style={{
                   display: "block",
                   color: "#666",
-                  fontSize: "0.85rem",
+                  fontSize: "1.2rem",
                   marginBottom: "10px",
                   fontWeight: "600",
                   textTransform: "uppercase",
@@ -546,7 +548,7 @@ const StockDisplay = ({ toggleDisplay }) => {
                   padding: "12px 15px",
                   border: "1.5px solid #ddd",
                   borderRadius: "8px",
-                  fontSize: "1rem",
+                  fontSize: "1.4rem",
                   outline: "none",
                   backgroundColor: "#f8f9fa",
                   color: "#666",
@@ -561,7 +563,7 @@ const StockDisplay = ({ toggleDisplay }) => {
               style={{
                 display: "block",
                 color: "#666",
-                fontSize: "0.85rem",
+                fontSize: "1.2rem",
                 marginBottom: "10px",
                 fontWeight: "600",
                 textTransform: "uppercase",
@@ -580,7 +582,7 @@ const StockDisplay = ({ toggleDisplay }) => {
                   padding: "12px 15px",
                   border: "1.5px solid #ddd",
                   borderRadius: "8px",
-                  fontSize: "1rem",
+                  fontSize: "1.4rem",
                   outline: "none",
                   backgroundColor: "white",
                   cursor: "pointer",
@@ -615,14 +617,14 @@ const StockDisplay = ({ toggleDisplay }) => {
                     padding: "12px 15px",
                     border: "1.5px solid #ddd",
                     borderRadius: "8px",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     outline: "none",
                     backgroundColor: "#f8f9fa",
                     color: "#666",
                     cursor: "not-allowed",
                   }}
                 />
-                <small style={{ color: "#666", display: "block", marginTop: "8px" }}>
+                <small style={{ color: "#666", display: "block", marginTop: "8px", fontSize: "1.2rem" }}>
                   Branch users can only view their own branch. Sign in with a
                   head-office account to select another branch.
                 </small>
@@ -641,7 +643,7 @@ const StockDisplay = ({ toggleDisplay }) => {
                 border: "none",
                 borderRadius: "8px",
                 padding: "14px 60px",
-                fontSize: "1rem",
+                fontSize: "1.4rem",
                 fontWeight: "600",
                 cursor: loading ? "not-allowed" : "pointer",
                 letterSpacing: "1px",
@@ -757,7 +759,7 @@ const StockReport = ({
         backgroundColor: "white",
         zIndex: 10000,
         overflowY: "auto",
-        padding: "30px 50px",
+        padding: "clamp(16px, 3.6vw, 30px) clamp(14px, 3.6vw, 50px)",
       }}
     >
       {/* Header */}
@@ -808,7 +810,7 @@ const StockReport = ({
               borderRadius: "5px",
               padding: "8px 15px",
               color: "#0d6efd",
-              fontSize: "0.9rem",
+              fontSize: "1.2rem",
               fontWeight: "600",
               cursor: "pointer",
             }}
@@ -1044,7 +1046,7 @@ const StockReport = ({
                     <p
                       style={{
                         color: "#999",
-                        fontSize: "1.1rem",
+                        fontSize: "1.4rem",
                         maxWidth: "400px",
                       }}
                     >
@@ -1059,7 +1061,7 @@ const StockReport = ({
                         border: "none",
                         borderRadius: "5px",
                         padding: "10px 25px",
-                        fontSize: "1rem",
+                        fontSize: "1.4rem",
                         fontWeight: "600",
                         cursor: "pointer",
                         marginTop: "10px",
@@ -1208,7 +1210,7 @@ const StockReport = ({
               border: "none",
               borderRadius: "5px",
               cursor: currentPage === 1 ? "not-allowed" : "pointer",
-              fontSize: "1rem",
+              fontSize: "1.4rem",
               fontWeight: "500",
             }}
           >
@@ -1235,7 +1237,7 @@ const StockReport = ({
                     border: currentPage === page ? "none" : "1px solid #0d6efd",
                     borderRadius: "5px",
                     cursor: "pointer",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     fontWeight: "500",
                     minWidth: "40px",
                   }}
@@ -1257,7 +1259,7 @@ const StockReport = ({
               border: "none",
               borderRadius: "5px",
               cursor: currentPage === totalPages ? "not-allowed" : "pointer",
-              fontSize: "1rem",
+              fontSize: "1.4rem",
               fontWeight: "500",
             }}
           >

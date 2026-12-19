@@ -244,7 +244,7 @@
     font-size: 1.3rem;
   }
   .del-btn {
-    font-size: 1.1rem;
+    font-size: 1.4rem;
 
     padding: 12px 8px;
   }
@@ -331,7 +331,7 @@
 
 @media (max-width: 34em) {
   .products-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
 

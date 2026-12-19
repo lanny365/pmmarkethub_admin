@@ -30,7 +30,7 @@
 
 .received-report-heading {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
@@ -52,7 +52,7 @@
 .received-report-company p {
   margin: 2px 0;
   color: #4f6788;
-  font-size: 0.82rem;
+  font-size: 1.25rem;
   font-weight: 600;
 }
 
@@ -87,7 +87,7 @@
   border: 1px solid #b7d1f3;
   border-radius: 12px;
   padding: 10px 14px;
-  font-size: 0.94rem;
+  font-size: 1.3rem;
   color: #1c3f6a;
   background: #fff;
 }
@@ -140,7 +140,7 @@
   display: block;
   margin-bottom: 8px;
   color: #577091;
-  font-size: 0.85rem;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
@@ -157,7 +157,7 @@
   border: 1px solid #f3c7cc;
   background: #fff2f4;
   color: #a42034;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   font-weight: 600;
 }
 
@@ -177,7 +177,7 @@
   background: linear-gradient(90deg, #0b4da5 0%, #0867db 50%, #4c9eff 100%);
   color: #fff;
   text-align: center;
-  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  font-size: clamp(1.3rem, 1.3vw, 1.6rem);
   font-weight: 800;
   letter-spacing: 0.05em;
 }
@@ -185,7 +185,7 @@
 .received-report-table-header,
 .received-report-row {
   display: grid;
-  grid-template-columns: 110px 1.2fr 110px 100px 100px 140px 1.1fr 1.1fr;
+  grid-template-columns: 110px minmax(0, 1.2fr) 110px 100px 100px 140px minmax(0, 1.1fr) minmax(0, 1.1fr);
   align-items: center;
 }
 
@@ -194,7 +194,7 @@
   color: #0f4f9f;
   border-top: 1px solid #d6e7fb;
   border-bottom: 1px solid #d6e7fb;
-  font-size: 0.74rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
@@ -210,7 +210,7 @@
 
 .received-report-row {
   color: #164476;
-  font-size: 0.85rem;
+  font-size: 1.25rem;
   border-bottom: 1px solid #edf2f8;
 }
 
@@ -240,7 +240,7 @@
   padding: 42px 16px;
   text-align: center;
   color: #4f6788;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
 }
 
 .received-report-footer {
@@ -253,7 +253,7 @@
   border-top: 1px solid #d6e7fb;
   background: #f7fbff;
   color: #36597e;
-  font-size: 0.88rem;
+  font-size: 1.25rem;
 }
 
 .received-report-pagination {
@@ -278,7 +278,7 @@
   }
 
   .received-report-heading {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .received-report-summary {
@@ -289,4 +289,17 @@
   .received-report-row {
     min-width: 1180px;
   }
+}
+
+/* Base text size for this screen: the app sets html{font-size:62.5%}, so any
+   text without its own size inherited 10px from <body>. */
+.received-report-modal {
+  font-size: 1.4rem;
+}
+
+/* The search box's wrapper shrank to its content, so the field was only
+   ~190px wide and the placeholder was cut off. */
+.received-report-search {
+  flex: 1 1 320px;
+  min-width: 0;
 }

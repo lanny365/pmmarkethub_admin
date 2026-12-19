@@ -131,3 +131,54 @@
   font-family: "Montserrat", sans-serif;
 }
 
+
+/* Header bar: keep brand left and the action right at every width, and stop
+   other screens' .cart-icon-nav / .Log_Out-btn rules from restyling it. */
+.subcategory-list-container .subcategory-nav {
+  padding: 1.4rem clamp(1.6rem, 4vw, 6rem);
+}
+
+.subcategory-list-container .subcategory-nav > div {
+  width: 100%;
+  gap: 1.6rem !important;
+  min-width: 0;
+}
+
+.subcategory-list-container .subcategory-nav .cart-icon-nav {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.subcategory-list-container .subcategory-nav-title {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.2;
+}
+
+.subcategory-list-container .subcategory-nav .Log_Out-btn {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 2rem;
+  background-color: #fff;
+  color: #0867db;
+  font-size: 1.3rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: none;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .subcategory-list-container .subcategory-content {
+    padding: 2rem 1.2rem;
+  }
+
+  .subcategory-list-container .subcategory-nav .Log_Out-btn {
+    padding: 0.8rem 1.2rem;
+    font-size: 1.2rem;
+  }
+}

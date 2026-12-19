@@ -60,7 +60,7 @@
 }
 
 /* Alerts */
-.alert {
+.recovery-box-container .alert {
   max-width: 1600px;
   margin: 20px auto;
   padding: 15px 25px;
@@ -70,13 +70,13 @@
   animation: slideDown 0.3s ease;
 }
 
-.alert-error {
+.recovery-box-container .alert-error {
   background: #fee;
   color: #c33;
   border-left: 4px solid #c33;
 }
 
-.alert-success {
+.recovery-box-container .alert-success {
   background: #efe;
   color: #3c3;
   border-left: 4px solid #3c3;
@@ -112,7 +112,7 @@
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 30px;
   margin-bottom: 30px;
 }
@@ -123,12 +123,12 @@
   gap: 20px;
 }
 
-.form-group {
+.recovery-box-container .form-group {
   display: flex;
   flex-direction: column;
 }
 
-.form-group label {
+.recovery-box-container .form-group label {
   font-size: 13px;
   font-weight: 600;
   color: #666;
@@ -138,7 +138,7 @@
 }
 
 .form-input,
-.form-select {
+.recovery-box-container .form-select {
   width: 100%;
   padding: 12px 16px;
   border: 1px solid #d0d0d0;
@@ -151,7 +151,7 @@
 
 .search-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
 }
 
@@ -177,13 +177,13 @@
 }
 
 .form-input:focus,
-.form-select:focus {
+.recovery-box-container .form-select:focus {
   outline: none;
   border-color: #0867db;
   box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
 }
 
-.form-select {
+.recovery-box-container .form-select {
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23666' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -323,7 +323,7 @@
   font-style: italic;
 }
 
-.btn-delete {
+.recovery-box-container .btn-delete {
   background: #ff4444;
   color: white;
   border: none;
@@ -339,7 +339,7 @@
   justify-content: center;
 }
 
-.btn-delete:hover {
+.recovery-box-container .btn-delete:hover {
   background: #cc0000;
   transform: scale(1.1);
 }
@@ -351,7 +351,7 @@
   padding-top: 10px;
 }
 
-.btn-save {
+.recovery-box-container .btn-save {
   background: #0066cc;
   color: white;
   border: none;
@@ -365,19 +365,19 @@
   letter-spacing: 1px;
 }
 
-.btn-save:hover:not(:disabled) {
+.recovery-box-container .btn-save:hover:not(:disabled) {
   background: #0052a3;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
 }
 
-.btn-save:disabled {
+.recovery-box-container .btn-save:disabled {
   background: #ccc;
   cursor: not-allowed;
   opacity: 0.6;
 }
 
-.btn-save:active:not(:disabled) {
+.recovery-box-container .btn-save:active:not(:disabled) {
   transform: translateY(0);
 }
 
@@ -395,7 +395,7 @@
 
 @media (max-width: 1024px) {
   .form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
   
@@ -428,7 +428,7 @@
   }
   
   .btn-insert,
-  .btn-save {
+  .recovery-box-container .btn-save {
     padding: 12px 40px;
     font-size: 15px;
   }
@@ -464,12 +464,12 @@
     font-size: 20px;
   }
   
-  .form-group label {
+  .recovery-box-container .form-group label {
     font-size: 12px;
   }
   
   .form-input,
-  .form-select {
+  .recovery-box-container .form-select {
     padding: 10px 12px;
     font-size: 14px;
   }
@@ -479,13 +479,13 @@
   }
   
   .btn-insert,
-  .btn-save {
+  .recovery-box-container .btn-save {
     width: 100%;
     padding: 12px 20px;
   }
   
   .recovery-table th {
-    font-size: 11px;
+    font-size: 12px;
     padding: 12px 6px;
   }
   
@@ -512,4 +512,74 @@
 
 .table-wrapper::-webkit-scrollbar-thumb:hover {
   background: #0867db;
+}
+
+/* Base text size for this screen: the app sets html{font-size:62.5%}, so any
+   text without its own size inherited 10px from <body>. */
+.recovery-box-container {
+  font-size: 1.4rem;
+}
+
+/* Header action buttons (Dashboard "DB", Refresh, Close) had no layout or
+   styling: "DB" rendered as blue link text on the blue bar and the refresh
+   glyph as a tiny grey browser button, stacked above the close button. */
+.recovery-box-container .recovery-box-header .header-actions {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.recovery-box-container .recovery-box-header .btn-refresh {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #ffffff;
+  min-width: 45px;
+  height: 45px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recovery-box-container .recovery-box-header .btn-refresh:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.recovery-box-container .recovery-box-header .btn-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Phone/tablet: logo | title | actions on one row, branch badge underneath. */
+@media (max-width: 768px) {
+  .recovery-box-container .recovery-box-header .header-content {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .recovery-box-container .recovery-box-header .header-title {
+    min-width: 0;
+  }
+
+  .recovery-box-container .recovery-box-header .header-content > div:not([class]) {
+    order: 4;
+    flex-basis: 100%;
+    margin: 0 !important;
+  }
+
+  .recovery-box-container .recovery-box-header .btn-refresh,
+  .recovery-box-container .recovery-box-header .btn-close-header {
+    min-width: 38px;
+    width: auto;
+    height: 38px;
+    font-size: 1.5rem;
+  }
 }

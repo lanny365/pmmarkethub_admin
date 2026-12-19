@@ -57,7 +57,7 @@
 
 .supplier-nav-eyebrow {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -75,7 +75,7 @@
 .supplier-nav-subtitle {
   margin: 0;
   color: rgba(255, 255, 255, 0.88);
-  font-size: 0.96rem;
+  font-size: 1.3rem;
 }
 
 .supplier-back-link {
@@ -89,7 +89,7 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.16);
   color: #fff;
-  font-size: 0.98rem;
+  font-size: 1.3rem;
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -141,7 +141,7 @@
   margin: 0;
   max-width: 48rem;
   color: #53719c;
-  font-size: 1rem;
+  font-size: 1.3rem;
   line-height: 1.6;
 }
 
@@ -152,7 +152,7 @@
   background: #edf4ff;
   border: 1px solid #cfe0ff;
   color: #1156bf;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -164,7 +164,7 @@
   padding: 1rem 1.1rem;
   border-radius: 1rem;
   border: 1px solid transparent;
-  font-size: 0.98rem;
+  font-size: 1.3rem;
   line-height: 1.5;
 }
 
@@ -196,7 +196,7 @@
 
 .loading-message {
   color: #4d6a95;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 600;
 }
 
@@ -247,7 +247,7 @@
 .supplier-section-head p {
   margin: 0;
   color: #5b779f;
-  font-size: 0.96rem;
+  font-size: 1.3rem;
   line-height: 1.5;
 }
 
@@ -269,7 +269,7 @@
 
 .supplier-field-group label {
   color: #2a4e88;
-  font-size: 0.84rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -283,7 +283,7 @@
   background: #fdfefe;
   padding: 0.95rem 1rem;
   color: #153b72;
-  font-size: 1rem;
+  font-size: 1.3rem;
   transition:
     border-color 0.18s ease,
     box-shadow 0.18s ease,
@@ -352,7 +352,7 @@
   display: block;
   margin-bottom: 0.35rem;
   color: #204786;
-  font-size: 1.02rem;
+  font-size: 1.3rem;
 }
 
 .supplier-remove-image {
@@ -394,7 +394,7 @@
   background: linear-gradient(135deg, #1564da, #2f86ff);
   color: #fff;
   border: none;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 16px 28px rgba(21, 100, 218, 0.18);
@@ -416,14 +416,14 @@
 
 .supplier-file-name {
   color: #1f6b36;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   font-weight: 700;
 }
 
 .supplier-photo-meta {
   margin: 0;
   color: #6a819f;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   line-height: 1.6;
 }
 
@@ -443,7 +443,7 @@
 
 .supplier-meta-item span {
   color: #7a90ad;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -451,7 +451,7 @@
 
 .supplier-meta-item strong {
   color: #23487f;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   word-break: break-word;
 }
@@ -471,7 +471,7 @@
   padding: 0.9rem 1.5rem;
   border-radius: 999px;
   border: none;
-  font-size: 0.98rem;
+  font-size: 1.3rem;
   font-weight: 800;
   cursor: pointer;
   transition:
@@ -506,7 +506,7 @@
 
 @media (max-width: 1024px) {
   .supplier-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .supplier-side-card {
@@ -536,7 +536,7 @@
   }
 
   .supplier-form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .supplier-form-actions {
@@ -549,3 +549,9 @@
     justify-content: center;
   }
 }
+
+/* === INV-RESPONSIVE-FIX START (scoped layout/readability overrides) === */
+.supplier-photo-placeholder span {
+  font-size: 1.2rem;
+}
+/* === INV-RESPONSIVE-FIX END === */

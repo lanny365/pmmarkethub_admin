@@ -158,7 +158,7 @@ const RecoveryNotificationDetail = ({ notification, onClose }) => {
           {/* Main Content Grid */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr 1fr',
+            gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)',
             gap: '40px'
           }}>
             {/* Left Column */}
@@ -480,7 +480,7 @@ const RecoveryNotificationDetail = ({ notification, onClose }) => {
           {/* Form Grid */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
+            gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
             gap: '25px',
             marginBottom: '20px'
           }}>

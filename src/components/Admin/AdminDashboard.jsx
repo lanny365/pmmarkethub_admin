@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import AdminNav from "./Navigation/AdminNav";
 import "./Admin.css";
-import admin from '../../assets/images/admin.png'
+import admin from '../../assets/images/adminHub.png'
 import { fetchAdminOverview } from "../../lib/adminApi";
 import { useLanguage } from "../../context/LanguageContext";
 const AdminDashboard = () => {

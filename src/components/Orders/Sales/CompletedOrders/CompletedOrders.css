@@ -75,3 +75,25 @@
   margin-top: 14px;
   font-size: 13px;
 }
+
+/* ---- Layout fixes (responsive pass) ---- */
+/* The search row, helper text and table ran edge-to-edge while the header and
+   alerts are inset by 12px. */
+.cmp-pay-body > .cmo-search,
+.cmp-pay-body > .cmo-search + .helper-text,
+.cmp-pay-body > .cmo-table-wrap,
+.cmp-pay-body > .cmo-pager,
+.cmp-pay-body > .cmo-empty {
+  margin-left: 12px;
+  margin-right: 12px;
+}
+.cmp-pay-body > .cmo-search + .helper-text {
+  display: block;
+  margin-bottom: 8px;
+}
+.cmp-pay-body > .cmo-empty {
+  font-size: 1.3rem;
+}
+.cmp-pay-body > .cmo-pager {
+  margin-bottom: 14px;
+}

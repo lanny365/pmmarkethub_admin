@@ -90,3 +90,104 @@
     font-weight: 600;
   }
 }
+
+/* === INV-RESPONSIVE-FIX START (scoped layout/readability overrides) === */
+.subcategory_modal .subcategory_modal-content {
+  top: 50%;
+  width: min(72rem, calc(100vw - 2.4rem));
+  max-height: calc(100vh - 2.4rem);
+  border-radius: 20px;
+}
+
+.subcategory_modal .subcategory-box {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  padding: 2.4rem 3.2rem 2.8rem;
+  box-sizing: border-box;
+}
+
+.subcategory_modal .subcategory-box .btn-primary {
+  left: 2.4rem !important;
+  top: 2rem !important;
+  font-size: 1.3rem;
+}
+
+.subcategory_modal .subcategory-header {
+  margin: 0 11rem 2.4rem;
+  font-size: clamp(1.9rem, 2.4vw, 2.3rem);
+  line-height: 1.6;
+}
+
+.subcategory_modal #sm-cancel-subCat {
+  position: absolute;
+  left: auto !important;
+  right: 2.4rem;
+  top: 2rem !important;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.3rem;
+}
+
+.subcategory_modal .subcategory-box form label {
+  display: block;
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.subcategory_modal .subcategory-input,
+.subcategory_modal .message-input {
+  width: 100%;
+  height: auto;
+  min-height: 4.6rem;
+  padding: 1rem 1.4rem;
+  font-size: 1.4rem;
+  box-sizing: border-box;
+}
+
+.subcategory_modal .message-input {
+  min-height: 14rem;
+}
+
+.subcategory_modal .add-btn-sub {
+  position: static;
+  left: auto;
+  display: block;
+  width: auto;
+  min-width: 16rem;
+  margin: 2rem 0 0 auto;
+}
+
+@media (max-width: 575.98px) {
+  .subcategory_modal .subcategory_modal-content {
+    width: calc(100vw - 1.6rem);
+    max-height: calc(100vh - 1.6rem);
+  }
+
+  .subcategory_modal .subcategory-box {
+    padding: 6.8rem 1.8rem 2.4rem;
+  }
+
+  .subcategory_modal .subcategory-box .btn-primary {
+    left: 1.8rem !important;
+  }
+
+  .subcategory_modal #sm-cancel-subCat {
+    right: 1.8rem;
+  }
+
+  .subcategory_modal .subcategory-header {
+    margin: 0 0 1.6rem;
+  }
+
+  .subcategory_modal .add-btn-sub {
+    width: 100%;
+  }
+}
+/* === INV-RESPONSIVE-FIX END === */

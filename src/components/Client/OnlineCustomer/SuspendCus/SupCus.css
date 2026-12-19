@@ -74,7 +74,7 @@
 .online-suspend-brand-name {
   margin: 0;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 0.8rem;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -83,7 +83,7 @@
 .online-suspend-brand-title {
   margin: 2px 0 0;
   color: #fff;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-size: clamp(1.4rem, 1.5vw, 1.7rem);
   font-weight: 800;
   letter-spacing: 0.03em;
 }
@@ -98,7 +98,7 @@
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.15);
   color: #fff;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -158,7 +158,7 @@
   background: transparent;
   color: #53709b;
   font-weight: 800;
-  font-size: 0.8rem;
+  font-size: 1.25rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   cursor: pointer;
@@ -191,7 +191,7 @@
 .online-suspend-section-label {
   margin: 0 0 6px;
   color: #4d74a4;
-  font-size: 0.76rem;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -213,7 +213,7 @@
   border-radius: 999px;
   background: #edf4ff;
   color: #446b99;
-  font-size: 0.78rem;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -231,7 +231,7 @@
 
 .online-suspend-hint {
   margin: 0 0 14px;
-  font-size: 0.84rem;
+  font-size: 1.25rem;
   color: #5a6f8f;
   font-style: italic;
 }
@@ -246,7 +246,7 @@
 
 .online-suspend-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 180px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 180px;
   gap: 25px;
   margin-bottom: 30px;
 }
@@ -264,7 +264,7 @@
 
 .online-suspend-label {
   color: #49688f;
-  font-size: 0.68rem;
+  font-size: 1.2rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -279,7 +279,7 @@
   background: #fff;
   padding: 13px 16px;
   color: #23486f;
-  font-size: 0.93rem;
+  font-size: 1.3rem;
   font-family: "Montserrat", sans-serif;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -377,7 +377,7 @@
   }
 
   .online-suspend-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .online-suspend-scrollable {
@@ -415,4 +415,10 @@
   .online-suspend-btn-cancel {
     width: 100%;
   }
+}
+
+/* Photo placeholder text rendered at 10px. */
+.online-suspend-passport span {
+  font-size: 1.3rem;
+  text-align: center;
 }

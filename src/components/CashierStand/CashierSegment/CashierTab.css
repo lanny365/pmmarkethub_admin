@@ -14,7 +14,7 @@ body {
 }
 .cashier-grid-2 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   padding-top: 0;
 }
@@ -29,7 +29,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: 1.4rem;
   text-align: center;
   padding: 1.25rem;
   border-radius: 8px;
@@ -68,7 +68,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0;
@@ -91,7 +91,7 @@ body {
   padding: 0.55rem 0.85rem;
   border-color: rgba(8, 103, 219, 0.2);
   background: #ffffff;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
 }
 
 .cashier-action-icon {
@@ -121,7 +121,7 @@ body {
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
   padding: 0.48rem 0.78rem;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0;
@@ -156,7 +156,7 @@ body {
   background: #e21d48;
   color: #ffffff;
   padding: 0 0.25rem;
-  font-size: 0.58rem;
+  font-size: 1.2rem;
   font-weight: 900;
   line-height: 1;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
@@ -185,7 +185,7 @@ body {
   border-bottom: 1px solid #e7eefb;
   background: #f8fbff;
   color: #1e3858;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
 }
 
 .cashier-sales-notification-head button {
@@ -194,7 +194,7 @@ body {
   background: #ffffff;
   color: #0b4a96;
   padding: 0.35rem 0.6rem;
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
@@ -225,20 +225,20 @@ body {
 
 .cashier-sales-reference-item strong {
   color: #0a3c7e;
-  font-size: 0.88rem;
+  font-size: 1.2rem;
 }
 
 .cashier-sales-reference-item span,
 .cashier-sales-reference-item small {
   color: #617b9d;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
 .cashier-sales-empty {
   padding: 18px 12px;
   color: #6b82a3;
-  font-size: 0.86rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
@@ -266,7 +266,7 @@ body {
   color: #0a3d7b;
   padding: 0.75rem 1rem;
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 1.4rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -285,7 +285,7 @@ body {
   border-radius: 999px;
   background: #e21d48;
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
 }
 
 .cashier-mobile-reference-list {
@@ -300,7 +300,7 @@ body {
   background: #f8fbff;
   color: #0a3c7e;
   padding: 0.35rem 0.55rem;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 800;
   cursor: pointer;
 }
@@ -322,7 +322,7 @@ body {
 
 @media (max-width: 59em) {
   .cashier-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     gap: 1rem;
   }
@@ -335,11 +335,11 @@ body {
 
 @media (max-width: 34em) {
   .cashier-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
  
   .cashier-grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding-top: 0;
   }
@@ -348,5 +348,51 @@ body {
   }
   .balance-mt {
     margin-top: 1rem;
+  }
+}
+
+/* ---- Layout fixes (responsive pass) ---- */
+/* 2 x 2 tile grid: the three column wrappers used to leave "payment" orphaned
+   on its own row. Flatten the wrappers so all four tiles share one grid. */
+.cashier-container .cashier-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cashier-container .cashier-grid-2 > div {
+  display: contents;
+}
+.cashier-container .cashier-grid-2 .balance-mt {
+  margin-top: 0;
+}
+.cashier-container .stock-options {
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+}
+.cashier-container .stock-options p {
+  margin: 0;
+}
+/* Mobile top-bar "Dashboard" pill was white text on a white background. */
+.cashier-dashboard-btn-sm {
+  color: #0867db;
+}
+@media (max-width: 59em) {
+  .cashier-container .stock-img {
+    height: auto;
+    max-height: 32vh;
+  }
+}
+@media (max-width: 34em) {
+  .cashier-container .cashier-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+  .cashier-container .stock-options {
+    min-height: 96px;
+    font-size: 1.3rem;
+    padding: 1rem;
+  }
+}
+@media (max-width: 59em) {
+  .cashier-container .cashier-grid {
+    padding: 0 1.2rem 1.2rem;
   }
 }

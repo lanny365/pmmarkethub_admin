@@ -89,7 +89,7 @@
 .edit-brand-name {
   margin: 0;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 0.82rem;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -117,7 +117,7 @@
 }
 
 .edit-title {
-  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+  font-size: clamp(1.4rem, 1.7vw, 1.8rem);
   font-weight: 800;
   color: #ffffff;
   text-transform: uppercase;
@@ -185,7 +185,7 @@
 
 .edit-section-title {
   margin: 0 0 14px;
-  font-size: 0.84rem;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -199,9 +199,9 @@
   align-items: start;
 }
 
-.edit-three-col { grid-template-columns: repeat(3, 1fr); }
-.edit-two-col { grid-template-columns: repeat(2, 1fr); }
-.edit-full-width { grid-template-columns: 1fr; }
+.edit-three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.edit-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.edit-full-width { grid-template-columns: minmax(0, 1fr); }
 
 .edit-form-group {
   display: flex;
@@ -210,7 +210,7 @@
 }
 
 .edit-form-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-medium);
   text-transform: uppercase;
@@ -222,7 +222,7 @@
 
 .edit-helper-text {
   margin-top: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: #4f6788;
   font-weight: 600;
 }
@@ -378,7 +378,7 @@
 
 /* Responsive */
 @media (max-width: 992px) {
-  .edit-three-col, .edit-two-col { grid-template-columns: 1fr; }
+  .edit-three-col, .edit-two-col { grid-template-columns: minmax(0, 1fr); }
   .edit-form-wrapper { padding: 0 30px; }
   .edit-form-container { padding: 35px 30px; }
   .edit-modal-content {
@@ -388,7 +388,7 @@
 }
 
 @media (max-width: 768px) {
-  .edit-title { font-size: 1rem; }
+  .edit-title { font-size: 1.3rem; }
   .edit-form-wrapper { padding: 0 20px; }
   .edit-form-container { padding: 30px 25px; }
   .edit-register-btn { width: 100%; min-width: auto; }
@@ -539,4 +539,109 @@
 
 .clear-file-btn:hover {
   background: #c53030;
+}
+
+/* ---- Walk-in "Customer info edit" modal shape fixes ----
+   .edit-modal-header / .edit-error-message are also defined by the Inventory
+   EditProduct and online EditCustomerInfo stylesheets (all CSS is global), which
+   turned this header into a centred flex row: the blue brand bar shrank to a
+   470px box floating in the middle and the error banner ran edge to edge.
+   Scoped with :has(.edit-brand-header) because the online edit modal reuses
+   the same wrapper classes but has a different header structure. */
+.edit-customer-modal-container:has(.edit-brand-header) {
+  position: relative;
+  inset: auto;
+}
+
+.edit-customer-modal-container:has(.edit-brand-header) .edit-modal-header {
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid #dbe9fb;
+  background: transparent;
+}
+
+.edit-customer-modal-container:has(.edit-brand-header) .edit-brand-header {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.edit-customer-modal-container:has(.edit-brand-header) .edit-brand-text {
+  flex: 1 1 auto;
+}
+
+.edit-customer-modal-container:has(.edit-brand-header) .edit-title {
+  display: block;
+  width: auto;
+  height: auto;
+  text-align: left;
+  font-size: 1.7rem;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.edit-customer-modal-container:has(.edit-brand-header) .edit-close-btn {
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+  color: #ffffff;
+  font-size: 2.2rem;
+  border-radius: 12px;
+}
+
+.edit-customer-modal-container:has(.edit-brand-header) .edit-close-btn:hover {
+  transform: none;
+}
+
+.edit-customer-modal-container:has(.edit-brand-header) .edit-error-message {
+  width: auto;
+  max-width: 980px;
+  margin: 0 28px 16px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1037px) {
+  .edit-customer-modal-container:has(.edit-brand-header) .edit-error-message {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.edit-customer-modal-container:has(.edit-brand-header) .edit-section-title {
+  font-size: 1.4rem;
+}
+
+.edit-customer-modal-container:has(.edit-brand-header) .edit-form-label,
+.edit-customer-modal-container:has(.edit-brand-header) .edit-helper-text {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .edit-modal-content {
+    width: calc(100vw - 16px);
+    height: calc(100dvh - 24px);
+    border-radius: 16px;
+  }
+
+  .edit-customer-modal-container:has(.edit-brand-header) .edit-brand-header {
+    padding: 12px 14px;
+    min-height: 0;
+  }
+
+  .edit-customer-modal-container:has(.edit-brand-header) .edit-title {
+    font-size: 1.4rem;
+  }
+
+  .edit-customer-modal-container:has(.edit-brand-header) .edit-form-wrapper {
+    padding: 0 10px;
+  }
+
+  .edit-customer-modal-container:has(.edit-brand-header) .edit-form-container {
+    padding: 14px 12px 18px;
+  }
+
+  .edit-customer-modal-container:has(.edit-brand-header) .edit-error-message {
+    margin: 0 10px 12px;
+  }
 }

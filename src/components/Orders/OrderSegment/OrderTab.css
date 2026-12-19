@@ -5,7 +5,7 @@ body {
 }
 
 .order_links {
-  font-size: 1.16rem;
+  font-size: 1.4rem;
   font-weight: 700;
   text-transform: none;
   color: #fff;
@@ -56,7 +56,7 @@ body {
   padding: 0 0.5rem;
   background: #ef4444;
   color: #fff;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   line-height: 2rem;
   font-weight: 700;
   text-align: center;
@@ -110,7 +110,7 @@ body {
   border-radius: 999px;
   background: #1b5cb8;
   color: #fff;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 700;
   text-align: center;
 }
@@ -174,7 +174,7 @@ body {
   transition: opacity 0.18s ease, visibility 0.18s ease, transform 0.18s ease;
 }
 .walk-li-dropdown {
-  font-size: 1.06rem;
+  font-size: 1.4rem;
   font-weight: 700;
   text-transform: uppercase;
   background-color: white;
@@ -216,7 +216,7 @@ body {
 .sales-li-dropdown,
 .order_li-dropdown {
   padding: 0.95rem 1rem;
-  font-size: 1.06rem;
+  font-size: 1.4rem;
   font-weight: 700;
   text-transform: uppercase;
   color: #5a6f8e;
@@ -294,7 +294,7 @@ body {
 .online-li-dropdown {
   width: 250px;
   padding: 0.95rem 1rem;
-  font-size: 1.06rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: #5a6f8e;
   text-transform: uppercase;
@@ -342,7 +342,7 @@ body {
 }
 .order-li-dropdown {
   padding: 0.95rem 1rem;
-  font-size: 1.06rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: #5a6f8e;
   border-radius: 12px;
@@ -365,7 +365,7 @@ body {
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
   color: #fff;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 700;
   text-align: center;
   text-transform: none;
@@ -414,7 +414,7 @@ body {
 }
 
 .report_li-dropdown {
-  font-size: 1.06rem;
+  font-size: 1.4rem;
   font-weight: 700;
   text-transform: uppercase;
   background-color: white;
@@ -469,4 +469,52 @@ body {
 /* body */
 .order-container {
   margin: 0rem 2rem;
+}
+
+/* ---- Layout fixes (responsive pass) — hub hero ---- */
+.order-container .order-h1 {
+  line-height: 1;
+  overflow-wrap: normal;
+}
+.order-container .order_sales-content {
+  max-width: 100%;
+  min-width: 0;
+}
+.order-container .order-return-cta,
+.order-container .order-restore-cta {
+  font-size: 1.3rem;
+}
+@media (max-width: 59em) {
+  .order-container .orderTab-image {
+    height: auto;
+    max-height: 40vh;
+    object-fit: contain;
+  }
+  .order-container .content__box {
+    margin: 1rem clamp(0rem, 6vw, 8rem) 0;
+  }
+}
+@media (max-width: 34em) {
+  .order-container {
+    margin: 2rem 1rem;
+  }
+  .order-container .order-h1 {
+    font-size: clamp(5.6rem, 21vw, 8rem);
+  }
+  .order-container .order-txt {
+    text-align: left;
+    word-spacing: normal;
+    font-size: 1.6rem;
+  }
+  .order-container .order-return-cta,
+  .order-container .order-restore-cta {
+    margin-top: 0.8rem;
+  }
+}
+/* Keep the two hero buttons left-aligned with each other when they wrap. */
+.order-container .order-return-cta {
+  margin-right: 10px;
+}
+.order-container .order-restore-cta {
+  margin-left: 0;
 }

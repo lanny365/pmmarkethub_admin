@@ -372,7 +372,7 @@
 //                   style={{ backgroundColor: "#f5f5f5", cursor: "not-allowed" }}
 //                   placeholder="Auto-generated from phone number"
 //                 />
-//                 <small style={{ fontSize: "11px", color: "#0867db", marginTop: "4px", display: "block" }}>
+//                 <small style={{ fontSize: "12px", color: "#0867db", marginTop: "4px", display: "block" }}>
 //                   ℹ️ Auto-generated from phone number
 //                 </small>
 //               </div>
@@ -583,7 +583,7 @@
 //                   disabled={loading}
 //                   placeholder="e.g., 09064668481"
 //                 />
-//                 <small style={{ fontSize: "11px", color: "#28a745", marginTop: "4px", display: "block" }}>
+//                 <small style={{ fontSize: "12px", color: "#28a745", marginTop: "4px", display: "block" }}>
 //                   💡 Account number will be auto-generated from this number (removing leading 0)
 //                 </small>
 //               </div>

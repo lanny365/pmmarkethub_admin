@@ -35,7 +35,7 @@
 .loan-report-brand h1 {
   margin: 0;
   color: #103d73;
-  font-size: clamp(1.15rem, 2.3vw, 1.6rem);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -68,7 +68,7 @@
 .loan-report-toolbar {
   margin-top: 12px;
   display: grid;
-  grid-template-columns: 1fr 220px 220px;
+  grid-template-columns: minmax(0, 1fr) 220px 220px;
   gap: 10px;
 }
 
@@ -102,7 +102,7 @@
 .loan-report-summary h3 {
   margin: 0 0 6px;
   color: #5278a0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -145,7 +145,7 @@
   top: 0;
   background: linear-gradient(180deg, #edf4ff 0%, #e4efff 100%);
   color: #274f7a;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -196,7 +196,7 @@
   }
 
   .loan-report-toolbar {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .loan-report-header {
@@ -206,4 +206,10 @@
   .loan-report-header-actions {
     width: 100%;
   }
+}
+
+/* Base text size for this screen: the app sets html{font-size:62.5%}, so any
+   text without its own size inherited 10px from <body>. */
+.loan-report-shell {
+  font-size: 1.4rem;
 }

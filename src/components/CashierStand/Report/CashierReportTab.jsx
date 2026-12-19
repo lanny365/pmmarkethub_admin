@@ -26,7 +26,7 @@ const CashierReportTab = () => {
           <TfiMenu size='24px' />
         </button>
       </div>
-      <nav className='navbar navbar-expand inventory-nav d-none d-md-block'>
+      <nav className='navbar navbar-expand inventory-nav d-none d-md-block cashier-report-nav'>
         <div className='container-fluid'>
           <Link to='/'>
             <img src={logo} alt='logo' className='hub-logo' />

@@ -425,24 +425,24 @@ const Setup = ({ toggleStockSetup }) => {
       {error && <div className="alert alert-danger" role="alert" style={{ marginBottom: "1rem" }}>{error}</div>}
       {success && <div className="alert alert-success" role="alert" style={{ marginBottom: "1rem" }}>{success}</div>}
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: "4rem", marginBottom: "2rem", alignItems: "start" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.5fr)", gap: "4rem", marginBottom: "2rem", alignItems: "start" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <label style={{ fontSize: "1rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", textTransform: "uppercase", letterSpacing: "0.5px" }}>DATE</label>
+          <label style={{ fontSize: "1.3rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", textTransform: "uppercase", letterSpacing: "0.5px" }}>DATE</label>
           <div style={{ position: "relative", width: "100%" }}>
-            <input type="date" name="date" value={formData.date} onChange={handleChange} required style={{ width: "100%", padding: "1rem 1rem 1rem 3rem", border: `1px solid ${colors.border}`, borderRadius: "8px", fontSize: "1rem", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
+            <input type="date" name="date" value={formData.date} onChange={handleChange} required style={{ width: "100%", padding: "1rem 1rem 1rem 3rem", border: `1px solid ${colors.border}`, borderRadius: "8px", fontSize: "1.3rem", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
             <svg style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", color: colors.textMuted, pointerEvents: "none" }} xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", position: "relative" }}>
-          <button type="button" onClick={handleImportExcel} style={{ alignSelf: "flex-start", marginBottom: "1rem", padding: "0.5rem 1rem", fontSize: "0.85rem", textTransform: "uppercase", border: `1px solid ${colors.primary}`, color: colors.primary, background: colors.white, borderRadius: "6px", display: "flex", alignItems: "center", gap: "0.5rem", cursor: "pointer", fontWeight: 500 }} onMouseEnter={(e) => { e.target.style.background = colors.primary; e.target.style.color = colors.white; }} onMouseLeave={(e) => { e.target.style.background = colors.white; e.target.style.color = colors.primary; }}>
+          <button type="button" onClick={handleImportExcel} style={{ alignSelf: "flex-start", marginBottom: "1rem", padding: "0.5rem 1rem", fontSize: "1.2rem", textTransform: "uppercase", border: `1px solid ${colors.primary}`, color: colors.primary, background: colors.white, borderRadius: "6px", display: "flex", alignItems: "center", gap: "0.5rem", cursor: "pointer", fontWeight: 500 }} onMouseEnter={(e) => { e.target.style.background = colors.primary; e.target.style.color = colors.white; }} onMouseLeave={(e) => { e.target.style.background = colors.white; e.target.style.color = colors.primary; }}>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
             Import from excel
           </button>
 
-          <label style={{ fontSize: "1rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", textTransform: "uppercase", letterSpacing: "0.5px" }}>SUPPLIER ID</label>
+          <label style={{ fontSize: "1.3rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", textTransform: "uppercase", letterSpacing: "0.5px" }}>SUPPLIER ID</label>
           <div style={{ position: "relative", width: "100%" }}>
-            <select name="supplierId" value={formData.supplierId} onChange={handleChange} disabled={loadingSuppliers} style={{ width: "100%", padding: "1rem 3rem 1rem 1rem", border: `1px solid ${colors.border}`, borderRadius: "8px", fontSize: "1rem", fontFamily: "inherit", outline: "none", cursor: loadingSuppliers ? "not-allowed" : "pointer", color: formData.supplierId ? colors.text : colors.textMuted, backgroundColor: colors.white, appearance: "none", boxSizing: "border-box" }}>
+            <select name="supplierId" value={formData.supplierId} onChange={handleChange} disabled={loadingSuppliers} style={{ width: "100%", padding: "1rem 3rem 1rem 1rem", border: `1px solid ${colors.border}`, borderRadius: "8px", fontSize: "1.3rem", fontFamily: "inherit", outline: "none", cursor: loadingSuppliers ? "not-allowed" : "pointer", color: formData.supplierId ? colors.text : colors.textMuted, backgroundColor: colors.white, appearance: "none", boxSizing: "border-box" }}>
               <option value="" style={{ color: colors.textMuted }}>{loadingSuppliers ? "Loading suppliers..." : "Select supplier id"}</option>
               {suppliers.length === 0 && !loadingSuppliers ? (
                 <option value="" disabled>No suppliers found</option>
@@ -461,7 +461,7 @@ const Setup = ({ toggleStockSetup }) => {
           
           {suppliers.length === 0 && !loadingSuppliers && <small style={{ color: colors.danger, display: "block", marginTop: "0.5rem" }}>No suppliers available</small>}
 
-          <button type="button" onClick={handleInsertRecord} style={{ width: "100%", padding: "1rem", marginTop: "1.5rem", textTransform: "uppercase", fontSize: "0.9rem", fontWeight: 600, backgroundColor: colors.primary, color: colors.white, border: "none", borderRadius: "6px", cursor: "pointer", letterSpacing: "0.5px" }} onMouseEnter={(e) => e.target.style.backgroundColor = colors.primaryHover} onMouseLeave={(e) => e.target.style.backgroundColor = colors.primary}>
+          <button type="button" onClick={handleInsertRecord} style={{ width: "100%", padding: "1rem", marginTop: "1.5rem", textTransform: "uppercase", fontSize: "1.3rem", fontWeight: 600, backgroundColor: colors.primary, color: colors.white, border: "none", borderRadius: "6px", cursor: "pointer", letterSpacing: "0.5px" }} onMouseEnter={(e) => e.target.style.backgroundColor = colors.primaryHover} onMouseLeave={(e) => e.target.style.backgroundColor = colors.primary}>
             INSERT RECORD
           </button>
         </div>
@@ -469,7 +469,7 @@ const Setup = ({ toggleStockSetup }) => {
 
       <div style={{ margin: "2rem 0", overflowX: "auto", border: `1px solid ${colors.border}`, borderRadius: "8px", maxHeight: "400px", overflowY: "auto" }}>
         {loadingStocks ? <div style={{ textAlign: "center", padding: "2rem" }}>Loading stocks...</div> : (
-          <table style={{ width: "100%", borderCollapse: "collapse", textTransform: "uppercase", fontSize: "0.85rem", tableLayout: "fixed", minWidth: "1000px" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", textTransform: "uppercase", fontSize: "1.2rem", tableLayout: "fixed", minWidth: "1000px" }}>
             <thead style={{ backgroundColor: colors.primary, color: colors.white, position: "sticky", top: 0, zIndex: 10 }}>
               <tr>
                 <th style={{ padding: "0.8rem 0.5rem", textAlign: "left", fontWeight: 600, border: "1px solid rgba(255,255,255,0.2)",fontSize:'10px', width: "5%" }}>S/N</th>
@@ -510,9 +510,9 @@ const Setup = ({ toggleStockSetup }) => {
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: "2rem", paddingTop: "1.5rem", borderTop: `1px solid ${colors.border}` }}>
         <div style={{ flex: 1, maxWidth: "50%" }}>
-          <label style={{ fontSize: "1rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase", letterSpacing: "0.5px" }}>ENTERED BY</label>
+          <label style={{ fontSize: "1.3rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase", letterSpacing: "0.5px" }}>ENTERED BY</label>
           <div style={{ position: "relative", width: "100%" }}>
-            <select name="enteredBy" value={formData.enteredBy} onChange={handleChange} disabled={loadingUsers} style={{ width: "100%", padding: "1rem 3rem 1rem 1rem", border: `1px solid ${colors.border}`, borderRadius: "8px", fontSize: "1rem", fontFamily: "inherit", textTransform: "uppercase", appearance: "none", backgroundColor: colors.white, outline: "none", cursor: loadingUsers ? "not-allowed" : "pointer", color: formData.enteredBy ? colors.text : colors.textMuted, boxSizing: "border-box" }}>
+            <select name="enteredBy" value={formData.enteredBy} onChange={handleChange} disabled={loadingUsers} style={{ width: "100%", padding: "1rem 3rem 1rem 1rem", border: `1px solid ${colors.border}`, borderRadius: "8px", fontSize: "1.3rem", fontFamily: "inherit", textTransform: "uppercase", appearance: "none", backgroundColor: colors.white, outline: "none", cursor: loadingUsers ? "not-allowed" : "pointer", color: formData.enteredBy ? colors.text : colors.textMuted, boxSizing: "border-box" }}>
               <option value="" style={{ color: colors.textMuted }}>{loadingUsers ? "Loading users..." : "Select User"}</option>
               {users.length === 0 && !loadingUsers ? <option value="" disabled>No users found</option> : users.map((user) => {
                 const userName = user.username || user.name || user.fullName || user.email || `User ${user.id}`;
@@ -524,7 +524,7 @@ const Setup = ({ toggleStockSetup }) => {
         </div>
 
         <div style={{ flex: 1, display: "flex", justifyContent: "flex-end" }}>
-          <button onClick={handleSave} disabled={loading} style={{ padding: "1rem 3rem", fontSize: "1.1rem", fontWeight: 600, textTransform: "uppercase", backgroundColor: colors.primary, color: colors.white, border: "none", borderRadius: "6px", cursor: loading ? "not-allowed" : "pointer", letterSpacing: "0.5px", opacity: loading ? 0.6 : 1 }} onMouseEnter={(e) => !loading && (e.target.style.backgroundColor = colors.primaryHover)} onMouseLeave={(e) => !loading && (e.target.style.backgroundColor = colors.primary)}>
+          <button onClick={handleSave} disabled={loading} style={{ padding: "1rem 3rem", fontSize: "1.4rem", fontWeight: 600, textTransform: "uppercase", backgroundColor: colors.primary, color: colors.white, border: "none", borderRadius: "6px", cursor: loading ? "not-allowed" : "pointer", letterSpacing: "0.5px", opacity: loading ? 0.6 : 1 }} onMouseEnter={(e) => !loading && (e.target.style.backgroundColor = colors.primaryHover)} onMouseLeave={(e) => !loading && (e.target.style.backgroundColor = colors.primary)}>
             {loading ? "Saving..." : "Save"}
           </button>
         </div>
@@ -539,44 +539,44 @@ const Setup = ({ toggleStockSetup }) => {
             </div>
 
             <div style={{ padding: "2rem" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "1.5rem" }}>
                 <div>
-                  <label style={{ fontSize: "0.9rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>PRODUCT *</label>
-                  <select name="productId" value={currentRecord.productId} onChange={handleRecordChange} required style={{ width: "100%", padding: "0.8rem", fontSize: "1rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", backgroundColor: colors.white }}>
+                  <label style={{ fontSize: "1.3rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>PRODUCT *</label>
+                  <select name="productId" value={currentRecord.productId} onChange={handleRecordChange} required style={{ width: "100%", padding: "0.8rem", fontSize: "1.3rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", backgroundColor: colors.white }}>
                     <option value="">Select Product</option>
                     {products.map((product) => <option key={product.id} value={String(product.id)}>{product.productName || product.name || `Product ${product.id}`}</option>)}
                   </select>
                 </div>
 
                 <div>
-                  <label style={{ fontSize: "0.9rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>CATEGORY *</label>
-                  <select name="categoryId" value={currentRecord.categoryId} onChange={handleRecordChange} required style={{ width: "100%", padding: "0.8rem", fontSize: "1rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", backgroundColor: colors.white }}>
+                  <label style={{ fontSize: "1.3rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>CATEGORY *</label>
+                  <select name="categoryId" value={currentRecord.categoryId} onChange={handleRecordChange} required style={{ width: "100%", padding: "0.8rem", fontSize: "1.3rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", backgroundColor: colors.white }}>
                     <option value="">Select Category</option>
                     {categories.map((category) => <option key={category.id} value={String(category.id)}>{category.categoryName || category.name || `Category ${category.id}`}</option>)}
                   </select>
                 </div>
 
                 <div>
-                  <label style={{ fontSize: "0.9rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>SUB-CATEGORY *</label>
-                  <select name="subCategoryId" value={currentRecord.subCategoryId} onChange={handleRecordChange} required disabled={!currentRecord.categoryId} style={{ width: "100%", padding: "0.8rem", fontSize: "1rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", backgroundColor: colors.white, cursor: !currentRecord.categoryId ? "not-allowed" : "pointer", opacity: !currentRecord.categoryId ? 0.6 : 1 }}>
+                  <label style={{ fontSize: "1.3rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>SUB-CATEGORY *</label>
+                  <select name="subCategoryId" value={currentRecord.subCategoryId} onChange={handleRecordChange} required disabled={!currentRecord.categoryId} style={{ width: "100%", padding: "0.8rem", fontSize: "1.3rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", backgroundColor: colors.white, cursor: !currentRecord.categoryId ? "not-allowed" : "pointer", opacity: !currentRecord.categoryId ? 0.6 : 1 }}>
                     <option value="">Select Sub-Category</option>
                     {subCategories.map((subCategory) => <option key={subCategory.id} value={String(subCategory.id)}>{subCategory.subCategoryName || subCategory.name || `Sub-Category ${subCategory.id}`}</option>)}
                   </select>
                 </div>
 
                 <div>
-                  <label style={{ fontSize: "0.9rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>QUANTITY *</label>
-                  <input type="number" name="quantity" value={currentRecord.quantity} onChange={handleRecordChange} min="1" required style={{ width: "100%", padding: "0.8rem", fontSize: "1rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box" }} />
+                  <label style={{ fontSize: "1.3rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>QUANTITY *</label>
+                  <input type="number" name="quantity" value={currentRecord.quantity} onChange={handleRecordChange} min="1" required style={{ width: "100%", padding: "0.8rem", fontSize: "1.3rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box" }} />
                 </div>
 
                 <div>
-                  <label style={{ fontSize: "0.9rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>UNIT PRICE *</label>
-                  <input type="number" name="unitPrice" value={currentRecord.unitPrice} onChange={handleRecordChange} step="0.01" min="0" required style={{ width: "100%", padding: "0.8rem", fontSize: "1rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box" }} />
+                  <label style={{ fontSize: "1.3rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>UNIT PRICE *</label>
+                  <input type="number" name="unitPrice" value={currentRecord.unitPrice} onChange={handleRecordChange} step="0.01" min="0" required style={{ width: "100%", padding: "0.8rem", fontSize: "1.3rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box" }} />
                 </div>
 
                 <div>
-                  <label style={{ fontSize: "0.9rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>ACCOUNT TO CREDIT *</label>
-                  <select name="accountToCredit" value={currentRecord.accountToCredit} onChange={handleRecordChange} required style={{ width: "100%", padding: "0.8rem", fontSize: "1rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", backgroundColor: colors.white }}>
+                  <label style={{ fontSize: "1.3rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>ACCOUNT TO CREDIT *</label>
+                  <select name="accountToCredit" value={currentRecord.accountToCredit} onChange={handleRecordChange} required style={{ width: "100%", padding: "0.8rem", fontSize: "1.3rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", backgroundColor: colors.white }}>
                     <option value="">Select Account</option>
                     <option value="Cash">Cash</option>
                     <option value="Bank">Bank</option>
@@ -586,8 +586,8 @@ const Setup = ({ toggleStockSetup }) => {
                 </div>
 
                 <div>
-                  <label style={{ fontSize: "0.9rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>ACCOUNT TO DEBIT *</label>
-                  <select name="accountToDebit" value={currentRecord.accountToDebit} onChange={handleRecordChange} required style={{ width: "100%", padding: "0.8rem", fontSize: "1rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", backgroundColor: colors.white }}>
+                  <label style={{ fontSize: "1.3rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>ACCOUNT TO DEBIT *</label>
+                  <select name="accountToDebit" value={currentRecord.accountToDebit} onChange={handleRecordChange} required style={{ width: "100%", padding: "0.8rem", fontSize: "1.3rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", backgroundColor: colors.white }}>
                     <option value="">Select Account</option>
                     <option value="Inventory">Inventory</option>
                     <option value="Purchases">Purchases</option>
@@ -597,15 +597,15 @@ const Setup = ({ toggleStockSetup }) => {
                 </div>
 
                 <div style={{ gridColumn: "1 / -1" }}>
-                  <label style={{ fontSize: "0.9rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>DESCRIPTION</label>
-                  <textarea name="description" rows="3" value={currentRecord.description} onChange={handleRecordChange} style={{ width: "100%", padding: "0.8rem", fontSize: "1rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", resize: "vertical", fontFamily: "inherit" }} />
+                  <label style={{ fontSize: "1.3rem", fontWeight: 600, color: colors.text, marginBottom: "0.5rem", display: "block", textTransform: "uppercase" }}>DESCRIPTION</label>
+                  <textarea name="description" rows="3" value={currentRecord.description} onChange={handleRecordChange} style={{ width: "100%", padding: "0.8rem", fontSize: "1.3rem", border: `1px solid ${colors.border}`, borderRadius: "6px", outline: "none", boxSizing: "border-box", resize: "vertical", fontFamily: "inherit" }} />
                 </div>
               </div>
             </div>
 
             <div style={{ display: "flex", justifyContent: "flex-end", gap: "1rem", padding: "1.5rem", borderTop: `1px solid ${colors.border}` }}>
-              <button onClick={() => setShowRecordModal(false)} style={{ padding: "0.8rem 2rem", fontSize: "1rem", fontWeight: 600, textTransform: "uppercase", border: "none", borderRadius: "6px", cursor: "pointer", background: "#6c757d", color: colors.white }}>Cancel</button>
-              <button onClick={handleAddRecordToTable} style={{ padding: "0.8rem 2rem", fontSize: "1rem", fontWeight: 600, textTransform: "uppercase", border: "none", borderRadius: "6px", cursor: "pointer", background: colors.primary, color: colors.white }}>Add to Table</button>
+              <button onClick={() => setShowRecordModal(false)} style={{ padding: "0.8rem 2rem", fontSize: "1.3rem", fontWeight: 600, textTransform: "uppercase", border: "none", borderRadius: "6px", cursor: "pointer", background: "#6c757d", color: colors.white }}>Cancel</button>
+              <button onClick={handleAddRecordToTable} style={{ padding: "0.8rem 2rem", fontSize: "1.3rem", fontWeight: 600, textTransform: "uppercase", border: "none", borderRadius: "6px", cursor: "pointer", background: colors.primary, color: colors.white }}>Add to Table</button>
             </div>
           </div>
         </div>

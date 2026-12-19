@@ -242,7 +242,7 @@ SUCCESSFUL  MODAL FORM STYLING
 .category-standard-eyebrow {
   margin: 0 0 0.5rem;
   color: #0867db;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -251,7 +251,7 @@ SUCCESSFUL  MODAL FORM STYLING
 .category-standard-subtitle {
   margin: 0.7rem 0 0;
   color: #66738a;
-  font-size: 1rem;
+  font-size: 1.3rem;
   line-height: 1.65;
 }
 
@@ -282,7 +282,7 @@ SUCCESSFUL  MODAL FORM STYLING
 }
 
 .category-standard-form label {
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: #193253;
   letter-spacing: 0.05em;
@@ -295,7 +295,7 @@ SUCCESSFUL  MODAL FORM STYLING
   border-radius: 16px;
   background: #fbfdff;
   color: #21324b;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   padding: 1rem 1.1rem;
 }
 
@@ -306,7 +306,7 @@ SUCCESSFUL  MODAL FORM STYLING
 
 .category-standard-error {
   margin-top: 0.75rem;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
 }
 
 .category-standard-submit-wrap {
@@ -321,7 +321,7 @@ SUCCESSFUL  MODAL FORM STYLING
   min-width: 14rem;
   border-radius: 999px;
   padding: 0.95rem 1.5rem;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.05em;
 }

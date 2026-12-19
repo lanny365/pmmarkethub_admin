@@ -369,7 +369,7 @@ const OnlineCus = ({ closeModal }) => {
               border: "1px solid #721c24",
               padding: "4px 12px",
               borderRadius: "4px",
-              fontSize: "1.1rem",
+              fontSize: "1.4rem",
               cursor: "pointer",
               marginLeft: "10px",
             }}
@@ -465,7 +465,7 @@ const OnlineCus = ({ closeModal }) => {
                             alignItems: "center",
                             justifyContent: "center",
                             color: "white",
-                            fontSize: "0.8rem",
+                            fontSize: "1.25rem",
                           }}
                         >
                           <FaCheck />

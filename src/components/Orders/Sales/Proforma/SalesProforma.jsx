@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import "../../../Inventory/Supplier/Proforma/Proforma.css";
 import "../../../Inventory/Supplier/Proforma/ProformaQuery.css";
+import "./SalesProforma.css";
 import BranchBadge from "../../../shared/BranchBadge";
 import { fetchSellableProducts } from "../../../../lib/inventoryApi";
 import {

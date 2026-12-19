@@ -78,7 +78,7 @@
   margin: 14px 16px 0;
   padding: 10px 12px;
   border-radius: 10px;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 600;
 }
 
@@ -109,7 +109,7 @@
   color: #f4f8ff;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-size: 1.08rem;
+  font-size: 1.4rem;
   font-weight: 700;
 }
 
@@ -148,7 +148,7 @@
 
 .csh-field label {
   margin-bottom: 6px;
-  font-size: 0.96rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   color: #5e7ca8;
@@ -191,7 +191,7 @@
 }
 
 .csh-fulfillment-option span {
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: #264a7f;
   text-transform: uppercase;
@@ -235,7 +235,7 @@
 }
 
 .csh-customer-mode-option span {
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: #264a7f;
   text-transform: uppercase;
@@ -250,7 +250,7 @@
   border-radius: 10px;
   background: #fdfefe;
   color: #264a7f;
-  font-size: 1.14rem;
+  font-size: 1.4rem;
   padding: 10px 11px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -294,7 +294,7 @@
   border: 0;
   border-radius: 10px;
   padding: 10px 16px;
-  font-size: 1.16rem;
+  font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   cursor: pointer;
@@ -333,7 +333,7 @@
   width: 100%;
   min-width: 980px;
   border-collapse: collapse;
-  font-size: 1.08rem;
+  font-size: 1.4rem;
 }
 
 .csh-table thead {
@@ -345,7 +345,7 @@
   color: #32598f;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-size: 0.96rem;
+  font-size: 1.3rem;
   font-weight: 700;
   border-bottom: 1px solid #d6e4f8;
   text-align: center;
@@ -356,7 +356,7 @@
   color: #375b8e;
   border-bottom: 1px solid #eef3fb;
   text-align: center;
-  font-size: 1.02rem;
+  font-size: 1.4rem;
 }
 
 .csh-table tbody tr:nth-child(even) {
@@ -408,12 +408,12 @@
   }
 
   .csh-title {
-    font-size: 1rem;
+    font-size: 1.4rem;
   }
 
   .csh-grid-3,
   .csh-grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .csh-header {
@@ -434,5 +434,50 @@
 
   .csh-btn {
     width: 100%;
+  }
+}
+
+/* ---- Layout fixes (responsive pass) — cash + credit sales share .csh-* ---- */
+.csh-modal-wrapper {
+  min-height: 0;
+}
+.csh-modal-wrapper .csh-header {
+  margin-bottom: 1rem;
+}
+.csh-modal-wrapper .csh-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+}
+.csh-modal-wrapper input::placeholder,
+.csh-modal-wrapper textarea::placeholder {
+  font-size: inherit;
+  font-weight: 400;
+}
+/* A global table rule painted the header blue, hiding the dark-blue labels. */
+.csh-modal-wrapper .csh-table thead,
+.csh-modal-wrapper .csh-table thead tr,
+.csh-modal-wrapper .csh-table th {
+  background: #edf5ff;
+  color: #1d4f91;
+}
+.csh-modal-wrapper .csh-table th {
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+.csh-modal-wrapper .csh-table td {
+  font-size: 1.3rem;
+}
+.csh-modal-wrapper .csh-button-container {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  .csh-modal-wrapper .csh-title {
+    font-size: 1.6rem;
+  }
+  .csh-modal-wrapper .csh-fulfillment-toggle,
+  .csh-modal-wrapper .csh-customer-mode-toggle {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

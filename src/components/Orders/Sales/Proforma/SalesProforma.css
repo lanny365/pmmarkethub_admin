@@ -1,0 +1,65 @@
+/* Sales "Generate proforma" modal — scoped overrides on top of the shared
+   Inventory proforma stylesheet (readable type + phone layout). */
+.proforma_modal-content.sales-proforma-modal {
+  width: min(640px, 96vw);
+  max-width: 96vw;
+}
+.sales-proforma-modal .proforma-eyebrow {
+  font-size: 1.2rem;
+}
+.sales-proforma-modal .proforma-subtitle {
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+.sales-proforma-modal .alert {
+  font-size: 1.3rem;
+}
+.sales-proforma-modal label {
+  font-size: 1.2rem;
+}
+.sales-proforma-modal .invoice_input.po-input,
+.sales-proforma-modal .po-qty {
+  font-size: 1.4rem;
+  min-width: 0;
+}
+.sales-proforma-modal input::placeholder {
+  font-size: 1.3rem;
+  font-weight: 400;
+  text-transform: none;
+}
+.sales-proforma-modal .po-add-addon {
+  font-size: 1.2rem;
+}
+.sales-proforma-modal .po-totals span,
+.sales-proforma-modal .po-totals strong {
+  font-size: 1.3rem;
+}
+.sales-proforma-modal .po-totals .po-totals-grand span,
+.sales-proforma-modal .po-totals .po-totals-grand strong {
+  font-size: 1.5rem;
+}
+.sales-proforma-modal .po-line,
+.sales-proforma-modal .po-dropdown li {
+  font-size: 1.3rem;
+}
+.sales-proforma-modal .invoice-enter {
+  font-size: 1.3rem;
+  max-width: 100%;
+  white-space: normal;
+}
+@media (max-width: 576px) {
+  .sales-proforma-modal .po-addon-row {
+    flex-wrap: wrap;
+  }
+  .sales-proforma-modal .po-addon-row > .po-input {
+    flex: 1 1 100%;
+  }
+  .sales-proforma-modal .po-addon-row > .po-input.po-addon-amount {
+    flex: 1 1 110px;
+  }
+  .sales-proforma-modal .invoice-enter {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}

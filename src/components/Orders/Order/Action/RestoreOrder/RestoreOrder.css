@@ -12,7 +12,7 @@
 
 .restore-order-header {
   display: grid;
-  grid-template-columns: 52px 1fr auto;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
   background: #123b72;
@@ -50,7 +50,7 @@
 .restore-order-header p {
   margin: 4px 0 0;
   color: #dbeafe;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
 }
 
 .restore-order-header-actions {
@@ -81,7 +81,7 @@
   padding: 11px 14px;
   margin-bottom: 12px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
 .restore-alert-error {
@@ -123,14 +123,14 @@
 .restore-panel-heading h2 {
   margin: 0;
   color: #123b72;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 800;
 }
 
 .restore-panel-heading span {
   color: #60728a;
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   text-align: right;
 }
 
@@ -142,7 +142,7 @@
 
 .restore-field > span {
   color: #526781;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -205,7 +205,7 @@
 
 .restore-reference-trigger strong {
   color: #1b65b9;
-  font-size: 0.75rem;
+  font-size: 1.2rem;
 }
 
 .restore-reference-menu {
@@ -240,13 +240,13 @@
 
 .restore-reference-menu strong {
   color: #123b72;
-  font-size: 0.88rem;
+  font-size: 1.2rem;
 }
 
 .restore-reference-menu span,
 .restore-reference-menu small {
   color: #60728a;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
@@ -295,7 +295,7 @@
 .restore-order-summary span {
   display: block;
   color: #64748b;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -303,14 +303,14 @@
 .restore-order-summary strong {
   display: block;
   color: #172033;
-  font-size: 0.94rem;
+  font-size: 1.3rem;
   margin-top: 4px;
   overflow-wrap: anywhere;
 }
 
 .restore-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -379,7 +379,7 @@
 .restore-status {
   border-radius: 999px;
   padding: 4px 8px;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   font-style: normal;
   font-weight: 900;
   white-space: nowrap;
@@ -406,11 +406,11 @@
 
 @media (max-width: 991px) {
   .restore-order-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .restore-order-header {
-    grid-template-columns: 48px 1fr;
+    grid-template-columns: 48px minmax(0, 1fr);
   }
 
   .restore-order-header-actions {
@@ -423,7 +423,7 @@
   .restore-form-grid,
   .restore-order-summary,
   .restore-actions {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .restore-panel-heading {
@@ -433,4 +433,15 @@
   .restore-panel-heading span {
     text-align: left;
   }
+}
+
+/* ---- Layout fixes (responsive pass) ---- */
+.restore-order-modal-host input::placeholder,
+.restore-order-modal-host textarea::placeholder {
+  font-size: inherit;
+  font-weight: 400;
+}
+.restore-order-modal-host button,
+.restore-order-modal-host .restore-empty {
+  font-size: 1.3rem;
 }

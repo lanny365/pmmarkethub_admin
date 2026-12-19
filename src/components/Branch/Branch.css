@@ -26,14 +26,14 @@
 
 .branch-brand span {
   display: block;
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 .branch-brand strong {
-  font-size: 1.05rem;
+  font-size: 1.3rem;
 }
 
 .branch-actions {
@@ -78,7 +78,7 @@
 }
 
 .branch-field span {
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #475569;
 }
@@ -89,7 +89,7 @@
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 0 0.7rem;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   background: #fff;
 }
 
@@ -172,7 +172,7 @@
 }
 
 .branch-card-head h2 {
-  font-size: 1.1rem;
+  font-size: 1.3rem;
 }
 
 .branch-card-actions {
@@ -187,7 +187,7 @@
 .branch-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 1.2rem;
 }
 
 .branch-table th,
@@ -216,5 +216,40 @@
   }
   .branch-page {
     background: #fff;
+  }
+}
+
+/* Readable base size: unstyled branch copy inherited Bootstrap's 1rem (10px). */
+.branch-page {
+  font-size: 1.4rem;
+}
+
+.branch-page button,
+.branch-page input,
+.branch-page select {
+  font-size: 1.35rem;
+}
+
+/* Phone: brand copy and the user chips were squeezed onto one row. */
+@media (max-width: 640px) {
+  .branch-topbar {
+    flex-wrap: wrap;
+    gap: 0.8rem 1.2rem;
+    padding: 0.9rem 1.2rem;
+  }
+
+  .branch-brand {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .branch-actions {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .branch-main {
+    padding: 1.2rem;
   }
 }

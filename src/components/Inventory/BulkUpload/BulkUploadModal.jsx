@@ -304,8 +304,8 @@ const BulkUploadModal = ({ mode, isOpen, onClose, onUploaded }) => {
   if (!isOpen) return null;
 
   const previewCols = tpl.columns.filter((c) => c.key && c.preview !== false);
-  const label = { fontSize: "0.8rem", fontWeight: 600, textTransform: "uppercase", color: colors.text, marginBottom: 4, display: "block" };
-  const input = { width: "100%", padding: "0.6rem 0.75rem", border: `1px solid ${colors.border}`, borderRadius: 6, fontSize: "0.95rem", boxSizing: "border-box", background: colors.white };
+  const label = { fontSize: "1.2rem", fontWeight: 600, textTransform: "uppercase", color: colors.text, marginBottom: 4, display: "block" };
+  const input = { width: "100%", padding: "0.6rem 0.75rem", border: `1px solid ${colors.border}`, borderRadius: 6, fontSize: "1.3rem", boxSizing: "border-box", background: colors.white };
   const btn = (primary, disabled) => ({
     padding: "0.6rem 1.1rem",
     borderRadius: 6,
@@ -315,7 +315,7 @@ const BulkUploadModal = ({ mode, isOpen, onClose, onUploaded }) => {
     fontWeight: 600,
     cursor: disabled ? "not-allowed" : "pointer",
     opacity: disabled ? 0.55 : 1,
-    fontSize: "0.9rem",
+    fontSize: "1.3rem",
   });
 
   return (
@@ -326,17 +326,17 @@ const BulkUploadModal = ({ mode, isOpen, onClose, onUploaded }) => {
           ×
         </button>
 
-        <p style={{ margin: 0, color: colors.muted, fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: 1 }}>Inventory Setup</p>
+        <p style={{ margin: 0, color: colors.muted, fontSize: "1.2rem", textTransform: "uppercase", letterSpacing: 1 }}>Inventory Setup</p>
         <h2 style={{ margin: "0.25rem 0 0.25rem", color: colors.primary, textTransform: "uppercase", fontWeight: 700 }}>{tpl.title}</h2>
-        <p style={{ margin: "0 0 0.75rem", color: colors.muted }}>{tpl.subtitle}</p>
+        <p style={{ margin: "0 0 0.75rem", color: colors.muted, fontSize: "1.3rem", lineHeight: 1.5 }}>{tpl.subtitle}</p>
         {mode === "stock" && (
           <div style={{ marginBottom: "0.75rem" }}>
             <BranchBadge />
           </div>
         )}
 
-        {error && <div className="alert alert-danger" style={{ marginBottom: "0.75rem" }}>{error}</div>}
-        {info && !error && <div className="alert alert-info" style={{ marginBottom: "0.75rem" }}>{info}</div>}
+        {error && <div className="alert alert-danger" style={{ marginBottom: "0.75rem", fontSize: "1.3rem" }}>{error}</div>}
+        {info && !error && <div className="alert alert-info" style={{ marginBottom: "0.75rem", fontSize: "1.3rem" }}>{info}</div>}
 
         {/* Step 1 + options */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem", marginBottom: "1rem", padding: "1rem", background: colors.bg, borderRadius: 8 }}>
@@ -374,8 +374,8 @@ const BulkUploadModal = ({ mode, isOpen, onClose, onUploaded }) => {
             </>
           )}
           <div style={{ display: "flex", alignItems: "flex-end" }}>
-            <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: "0.9rem", cursor: "pointer" }}>
-              <input type="checkbox" checked={createMissing} onChange={(e) => setCreateMissing(e.target.checked)} />
+            <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: "1.3rem", cursor: "pointer" }}>
+              <input type="checkbox" checked={createMissing} onChange={(e) => setCreateMissing(e.target.checked)} style={{ width: "auto", flex: "0 0 auto" }} />
               {mode === "stock" ? "Create products / categories that don't exist yet" : "Create categories / sub-categories that don't exist yet"}
             </label>
           </div>
@@ -436,7 +436,7 @@ const BulkUploadModal = ({ mode, isOpen, onClose, onUploaded }) => {
 
         {display.length > 0 && (
           <div style={{ overflowX: "auto", border: `1px solid ${colors.border}`, borderRadius: 8 }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.85rem" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "1.2rem" }}>
               <thead>
                 <tr style={{ background: colors.primary, color: colors.white }}>
                   <th style={{ padding: "0.5rem", textAlign: "left" }}>Row</th>

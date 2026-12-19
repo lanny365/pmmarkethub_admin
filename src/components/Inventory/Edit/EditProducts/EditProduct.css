@@ -28,7 +28,7 @@
 .change-image-btn {
   background-color: #0867db;
   color: white;
-  font-size: 10px;
+  font-size: 12px;
   border: none;
   font-weight: 700;
   padding: 4px 12px;
@@ -344,7 +344,7 @@ body.active-modal {
 .edit-modal-eyebrow {
   margin: 0 0 0.45rem;
   color: #0867db;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -359,7 +359,7 @@ body.active-modal {
 .edit-modal-subtitle {
   margin: 0.7rem 0 0;
   color: #66738a;
-  font-size: 1rem;
+  font-size: 1.3rem;
   line-height: 1.65;
 }
 
@@ -390,7 +390,7 @@ body.active-modal {
 }
 
 .edit-product-form label {
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   color: #15365a;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -455,7 +455,7 @@ body.active-modal {
 
 .edit-product-error {
   color: #d64545;
-  font-size: 0.96rem;
+  font-size: 1.3rem;
   margin-top: 0.4rem;
 }
 
@@ -987,7 +987,7 @@ body.active-modal {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
   color: #dcecff;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1014,7 +1014,7 @@ body.active-modal {
   border: none;
   border-radius: 999px;
   padding: 1rem 1.8rem;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-weight: 700;
   font-family: "Montserrat", sans-serif;
   cursor: pointer;
@@ -1051,14 +1051,14 @@ body.active-modal {
   background: #fff1f3;
   border: 1px solid #f5c6cf;
   color: #c63f56;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 600;
   font-family: "Montserrat", sans-serif;
 }
 
 .edit-product-main {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 300px minmax(0, 1fr);
   gap: 3rem;
   margin-bottom: 2rem;
 }
@@ -1097,7 +1097,7 @@ body.active-modal {
 .edit-product-panel-head p {
   margin: 0;
   color: #667890;
-  font-size: 1.08rem;
+  font-size: 1.4rem;
   line-height: 1.7;
   font-family: "Montserrat", sans-serif;
 }
@@ -1107,7 +1107,7 @@ body.active-modal {
 }
 
 .product-image-label {
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 700;
   text-transform: uppercase;
   font-family: "Montserrat", sans-serif;
@@ -1147,7 +1147,7 @@ body.active-modal {
   padding: 0.75rem 1rem;
   border-radius: 999px;
   background: #edf4ff;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 700;
   font-family: "Montserrat", sans-serif;
   color: #0867db;
@@ -1160,7 +1160,7 @@ body.active-modal {
   border: none;
   padding: 0.95rem 1.5rem;
   border-radius: 16px;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 700;
   text-transform: uppercase;
   font-family: "Montserrat", sans-serif;
@@ -1187,7 +1187,7 @@ body.active-modal {
   border: none;
   padding: 0.95rem 1.4rem;
   border-radius: 999px;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 700;
   text-transform: uppercase;
   font-family: "Montserrat", sans-serif;
@@ -1207,14 +1207,14 @@ body.active-modal {
   border-radius: 999px;
   background: #edf4ff;
   color: #0b56b7;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 700;
   font-family: "Montserrat", sans-serif;
 }
 
 .edit-form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2rem;
   margin-top: 0;
   padding-top: 3.8rem;
@@ -1233,7 +1233,7 @@ body.active-modal {
 }
 
 .edit-field-group label {
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 700;
   text-transform: uppercase;
   font-family: "Montserrat", sans-serif;
@@ -1254,7 +1254,7 @@ body.active-modal {
   padding: 1rem 1.15rem;
   border: 1px solid #ccdbef;
   border-radius: 18px;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-family: "Montserrat", sans-serif;
   text-transform: none;
   color: #35506f;
@@ -1328,7 +1328,7 @@ body.active-modal {
   }
 
   .edit-form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .delete-product-button {
@@ -1565,7 +1565,7 @@ body.active-modal {
 .edit-products-eyebrow {
   margin: 0 0 0.25rem;
   color: rgba(255, 255, 255, 0.85);
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1610,7 +1610,7 @@ body.active-modal {
 .edit-products-hero-badge {
   margin: 0 0 0.45rem;
   color: #0867db;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1646,7 +1646,7 @@ body.active-modal {
 
 .edit-products-image-meta span {
   color: #516882;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -1654,7 +1654,7 @@ body.active-modal {
 .change-image-btn {
   border-radius: 999px;
   padding: 0.6rem 1rem;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
 }
 
 .edit-products-selection-shell {
@@ -1681,11 +1681,11 @@ body.active-modal {
   border: 1px solid #d7e3f3;
   border-radius: 16px 0 0 16px;
   background: #fbfdff;
-  font-size: 1rem;
+  font-size: 1.3rem;
 }
 
 .edit-products-selection-shell .label-product {
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   letter-spacing: 0.05em;
   color: #16375f;
   text-transform: uppercase;
@@ -1740,7 +1740,7 @@ body.active-modal {
 .edit-workspace-eyebrow {
   margin: 0 0 0.45rem;
   color: #0867db;
-  font-size: 0.88rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1770,7 +1770,7 @@ body.active-modal {
 .edit-workspace-summary span {
   display: block;
   color: #6f7d93;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   text-transform: uppercase;
 }
 
@@ -1778,7 +1778,7 @@ body.active-modal {
   display: block;
   margin-top: 0.45rem;
   color: #17375f;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
 }
 
 .edit-workspace-groups {
@@ -1803,14 +1803,14 @@ body.active-modal {
 
 .edit-workspace-group-header h4 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   color: #16375f;
 }
 
 .edit-workspace-group-header p {
   margin: 0.35rem 0 0;
   color: #71809a;
-  font-size: 0.94rem;
+  font-size: 1.3rem;
 }
 
 .edit-workspace-step {
@@ -1870,6 +1870,137 @@ body.active-modal {
   }
 
   .edit-workspace-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Search / save actions of the selection workspace. Declared here so the
+   buttons no longer pick up .btn-save rules written for other screens. */
+.edit-workspace .btn-save {
+  flex: 0 0 auto;
+  min-height: 4.4rem;
+  padding: 0.8rem 2.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0456ba 0%, #0b7df4 100%);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.edit-workspace .btn-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.edit-workspace > div > .products-form {
+  min-width: 0;
+  width: auto;
+}
+
+/* Header stays inside the viewport on narrow screens */
+.edit-products-page .edit-nav--standard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.edit-products-page .edit-products-brand {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.edit-products-page .edit-products-back-btn {
+  flex: 0 0 auto;
+  width: auto;
+  white-space: nowrap;
+}
+
+.edit-products-page .edit-workspace,
+.edit-products-page .edit-workspace-grid > *,
+.edit-products-page .edit-products-selection-shell > * {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .edit-products-page .edit-nav--standard {
+    padding: 1.2rem 1.4rem;
+  }
+
+  .edit-products-page .logo-product {
+    width: 44px;
+    height: 44px;
+  }
+
+  .edit-products-page .edit-txt {
+    font-size: 1.6rem;
+  }
+
+  .edit-products-page .edit-products-back-btn {
+    padding: 0.8rem 1.2rem;
+    font-size: 1.2rem;
+  }
+
+  .edit-workspace > div[style] {
+    flex-wrap: wrap;
+  }
+}
+
+/* === INV-RESPONSIVE-FIX START (scoped layout/readability overrides) === */
+/* Edit product detail header: brand left, log out right, wraps on phones */
+.edit-product-detail-container .edit-nav {
+  padding: 1.4rem clamp(1.6rem, 4vw, 6rem);
+}
+
+.edit-product-detail-container .edit-nav > .d-flex {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 1.2rem !important;
+}
+
+.edit-product-detail-container .edit-nav .cart-icon-nav {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.edit-product-detail-container .edit-nav > .d-flex > .d-flex {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.edit-product-detail-container .edit-nav .Log_Out-btn {
+  width: auto;
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .edit-product-detail-container .edit-nav .edit-txt {
+    font-size: 1.6rem;
+  }
+
+  .edit-product-detail-container .edit-nav .Log_Out-btn {
+    padding: 0.8rem 1.2rem;
+    font-size: 1.2rem;
+  }
+}
+
+/* Edit products workspace: helper copy was rendering at 10px */
+.edit-products-page p:not([class]),
+.edit-products-page .edit-workspace-subtitle {
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.edit-products-page .edit-workspace-step {
+  font-size: 1.2rem;
+}
+/* === INV-RESPONSIVE-FIX END === */

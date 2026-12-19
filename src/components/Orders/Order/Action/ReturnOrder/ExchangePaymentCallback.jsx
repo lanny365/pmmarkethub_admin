@@ -10,7 +10,7 @@ const ExchangePaymentCallback = () => {
   }, []);
 
   return (
-    <div style={{ padding: "2rem", textAlign: "center", fontFamily: "inherit" }}>
+    <div style={{ padding: "2rem", textAlign: "center", fontFamily: "inherit", fontSize: "1.4rem" }}>
       <h2>Payment submitted</h2>
       <p>Returning you to the exchange screen... You can close this window if it stays open.</p>
     </div>

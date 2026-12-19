@@ -269,3 +269,89 @@ body {
 ::-webkit-scrollbar{
   display: none;
 }
+
+/* ---- Client hub hero: the 17rem "CLIENT" headline was wider than its
+   half-width column and got clipped at the right edge. Size it from the
+   viewport so the whole word always fits. ---- */
+.client-box .client-h2 {
+  font-size: clamp(5.6rem, 10.5vw, 15rem);
+  line-height: 1.05;
+  max-width: 100%;
+}
+
+.client-box .content__box {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.client-box .client-image {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 991.98px) {
+  .client-box .client-h2 {
+    font-size: clamp(5.6rem, 17vw, 13rem);
+    text-align: center;
+  }
+
+  .client-box .client-image {
+    width: 100%;
+    max-height: 46vh;
+    object-fit: contain;
+  }
+
+  .client-box .content__box {
+    padding: 0 1.6rem 2.4rem !important;
+  }
+}
+
+/* Desktop: the hero text column ran right up to the card's edge. */
+@media (min-width: 992px) {
+  .client-box .content__box {
+    padding: 0 4rem 0 1.6rem !important;
+  }
+}
+
+/* Desktop menu bar. Scoped to the Client bar via its unique ledger button.
+   - Laptop/desktop: seven items plus the brand block squeezed the pills so
+     every label broke onto two lines ("Mail / / Messenger", "LOG / OUT").
+     Keep labels on one line.
+   - Tablet (768-1199px, where the desktop bar is shown): the row was ~1250px
+     wide inside an ~760px bar, so the right-hand items (Walk in customer,
+     Report, Log out) were cut off. Let the items wrap onto a second row. */
+.module-desktop-nav .module-nav-links:has(.client-ledger-nav-btn) .module-nav-pill {
+  white-space: nowrap;
+}
+
+@media (min-width: 1200px) {
+  .module-desktop-nav .module-nav-links:has(.client-ledger-nav-btn) {
+    flex-wrap: nowrap;
+  }
+
+  /* the 6rem gap before Log out pushed the row past the bar */
+  .module-desktop-nav .module-nav-links:has(.client-ledger-nav-btn) .cl-log-out {
+    margin-left: 1rem;
+  }
+
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .module-desktop-nav .module-nav-links:has(.client-ledger-nav-btn) {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0.6rem !important;
+    column-gap: 0.6rem !important;
+  }
+
+  .module-desktop-nav .module-nav-links:has(.client-ledger-nav-btn) .client_links {
+    margin: 0;
+  }
+
+  .module-desktop-nav .module-nav-links:has(.client-ledger-nav-btn) .cl-log-out {
+    margin-left: 0;
+  }
+}

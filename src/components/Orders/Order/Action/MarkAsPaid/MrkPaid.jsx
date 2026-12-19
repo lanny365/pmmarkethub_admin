@@ -1028,7 +1028,7 @@ export default MrkPaid;
 //       padding: "12px 20px",
 //       margin: "15px 25px",
 //       borderRadius: "8px",
-//       fontSize: "0.9rem",
+//       fontSize: "1.3rem",
 //       fontWeight: "500"
 //     },
 //     alertError: {
@@ -1046,7 +1046,7 @@ export default MrkPaid;
 //     },
 //     label: {
 //       display: "block",
-//       fontSize: "0.85rem",
+//       fontSize: "1.2rem",
 //       fontWeight: "700",
 //       color: "#6c757d",
 //       marginBottom: "8px",
@@ -1058,7 +1058,7 @@ export default MrkPaid;
 //       padding: "12px 15px",
 //       border: "2px solid #e0e0e0",
 //       borderRadius: "8px",
-//       fontSize: "1rem",
+//       fontSize: "1.4rem",
 //       backgroundColor: "white",
 //       cursor: "pointer",
 //       fontFamily: "inherit"
@@ -1066,7 +1066,7 @@ export default MrkPaid;
 //     helperText: {
 //       display: "block",
 //       marginTop: "6px",
-//       fontSize: "0.75rem",
+//       fontSize: "1.2rem",
 //       color: "#666"
 //     },
 //     card: {
@@ -1097,7 +1097,7 @@ export default MrkPaid;
 //     },
 //     detailLabel: {
 //       display: "block",
-//       fontSize: "0.7rem",
+//       fontSize: "1.2rem",
 //       fontWeight: "600",
 //       color: "#666",
 //       textTransform: "uppercase",
@@ -1105,7 +1105,7 @@ export default MrkPaid;
 //     },
 //     detailValue: {
 //       margin: 0,
-//       fontSize: "1rem",
+//       fontSize: "1.4rem",
 //       fontWeight: "500",
 //       color: "#333"
 //     },
@@ -1128,7 +1128,7 @@ export default MrkPaid;
 //       display: "flex",
 //       justifyContent: "space-between",
 //       marginBottom: "8px",
-//       fontSize: "0.85rem",
+//       fontSize: "1.2rem",
 //       fontWeight: "600",
 //       color: "#666"
 //     },
@@ -1148,14 +1148,14 @@ export default MrkPaid;
 //       justifyContent: "flex-end",
 //       paddingRight: "10px",
 //       color: "white",
-//       fontSize: "0.8rem",
+//       fontSize: "1.2rem",
 //       fontWeight: "600"
 //     },
 //     progressStats: {
 //       display: "flex",
 //       justifyContent: "space-between",
 //       marginTop: "8px",
-//       fontSize: "0.8rem",
+//       fontSize: "1.2rem",
 //       color: "#666"
 //     },
 //     viewDetailsBtn: {
@@ -1164,7 +1164,7 @@ export default MrkPaid;
 //       backgroundColor: "#f8f9fa",
 //       border: "1px solid #dee2e6",
 //       borderRadius: "8px",
-//       fontSize: "0.9rem",
+//       fontSize: "1.3rem",
 //       fontWeight: "600",
 //       cursor: "pointer",
 //       marginTop: "10px"
@@ -1199,7 +1199,7 @@ export default MrkPaid;
 //       color: "white",
 //       border: "none",
 //       borderRadius: "6px",
-//       fontSize: "0.9rem",
+//       fontSize: "1.3rem",
 //       fontWeight: "600",
 //       cursor: "pointer",
 //       textTransform: "uppercase"
@@ -1210,7 +1210,7 @@ export default MrkPaid;
 //       color: "white",
 //       border: "none",
 //       borderRadius: "6px",
-//       fontSize: "0.9rem",
+//       fontSize: "1.3rem",
 //       fontWeight: "600",
 //       cursor: "pointer",
 //       textTransform: "uppercase"
@@ -1241,7 +1241,7 @@ export default MrkPaid;
 //       display: "inline-block",
 //       padding: "4px 10px",
 //       borderRadius: "20px",
-//       fontSize: "0.7rem",
+//       fontSize: "1.2rem",
 //       fontWeight: "600"
 //     }
 //   };
@@ -1383,7 +1383,7 @@ export default MrkPaid;
 //               {/* Payment History */}
 //               {showPaymentDetails && paymentDetails && (
 //                 <div>
-//                   <h4 style={{ margin: "15px 0 10px", fontSize: "1rem" }}>PAYMENT HISTORY</h4>
+//                   <h4 style={{ margin: "15px 0 10px", fontSize: "1.4rem" }}>PAYMENT HISTORY</h4>
 //                   {paymentDetails.payments && paymentDetails.payments.length > 0 ? (
 //                     <table style={styles.paymentTable}>
 //                       <thead>

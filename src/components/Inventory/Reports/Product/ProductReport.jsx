@@ -163,7 +163,7 @@ const ProductReport = ({ toggleReportOrModal }) => {
         >
           <label
             htmlFor="product-report-branch"
-            style={{ fontWeight: 700, color: "#274b78", fontSize: "0.9rem" }}
+            style={{ fontWeight: 700, color: "#274b78", fontSize: "1.3rem" }}
           >
             Branch
           </label>
@@ -177,7 +177,7 @@ const ProductReport = ({ toggleReportOrModal }) => {
               padding: "10px 14px",
               border: "1.5px solid #c6daf7",
               borderRadius: "8px",
-              fontSize: "0.95rem",
+              fontSize: "1.3rem",
               background: "white",
               color: "#274b78",
               cursor: "pointer",
@@ -191,7 +191,7 @@ const ProductReport = ({ toggleReportOrModal }) => {
             ))}
           </select>
           {branchesLoading && (
-            <span style={{ color: "#5c7ba6", fontSize: "0.85rem" }}>Loading branches…</span>
+            <span style={{ color: "#5c7ba6", fontSize: "1.2rem" }}>Loading branches…</span>
           )}
         </div>
 

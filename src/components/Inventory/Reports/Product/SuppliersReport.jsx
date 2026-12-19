@@ -192,6 +192,7 @@ const SuppliersReport = ({ toggleReportOrModal }) => {
                 color: "white",
                 border: "none",
                 borderRadius: "5px",
+                fontSize: "1.3rem",
                 cursor: "pointer"
               }}
             >
@@ -205,10 +206,10 @@ const SuppliersReport = ({ toggleReportOrModal }) => {
           <>
             {/* Filter Section */}
             <div className="d-flex justify-content-between align-items-center mb-3">
-              <span style={{ color: "#555", fontSize: "1.1rem" }}>
+              <span style={{ color: "#555", fontSize: "1.4rem" }}>
                 Total Suppliers: <strong>{reportData.totalSuppliers}</strong>
               </span>
-              <div className="d-flex align-items-center" style={{ color: "#555", fontSize: "1.1rem" }}>
+              <div className="d-flex align-items-center" style={{ color: "#555", fontSize: "1.4rem" }}>
                 <span className="me-2">All Suppliers</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" className="bi bi-funnel" viewBox="0 0 16 16" style={{color: "#0d6efd"}}>
                   <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5v-2zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2h-11z"/>
@@ -217,7 +218,7 @@ const SuppliersReport = ({ toggleReportOrModal }) => {
             </div>
 
             {/* Page Info */}
-            <div className="text-end mb-2" style={{ color: "#666", fontSize: "0.9rem" }}>
+            <div className="text-end mb-2" style={{ color: "#666", fontSize: "1.2rem" }}>
               Showing {Math.min((currentPage - 1) * itemsPerPage + 1, reportData.suppliers.length)} - {Math.min(currentPage * itemsPerPage, reportData.suppliers.length)} of {reportData.suppliers.length} suppliers
             </div>
 
@@ -296,7 +297,7 @@ const SuppliersReport = ({ toggleReportOrModal }) => {
                     border: "none",
                     borderRadius: "5px",
                     cursor: currentPage === 1 ? "not-allowed" : "pointer",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     fontWeight: "500"
                   }}
                 >
@@ -319,7 +320,7 @@ const SuppliersReport = ({ toggleReportOrModal }) => {
                           border: currentPage === page ? "none" : "1px solid #0d6efd",
                           borderRadius: "5px",
                           cursor: "pointer",
-                          fontSize: "1rem",
+                          fontSize: "1.4rem",
                           fontWeight: "500",
                           minWidth: "40px"
                         }}
@@ -341,7 +342,7 @@ const SuppliersReport = ({ toggleReportOrModal }) => {
                     border: "none",
                     borderRadius: "5px",
                     cursor: currentPage === totalPages ? "not-allowed" : "pointer",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     fontWeight: "500"
                   }}
                 >

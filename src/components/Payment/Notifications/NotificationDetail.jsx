@@ -8,7 +8,7 @@ const NotificationDetail = () => {
   const { id } = useParams();
 
   return (
-    <div className="bg-white vh-100 d-flex flex-column">
+    <div className="payment-subpage bg-white min-vh-100 d-flex flex-column">
       <div className="px-5 py-3 d-flex justify-content-between align-items-center mb-5">
          <Link to="/payment">
              <img src={logo} alt="pm logo" className="logo-acc" />

@@ -46,7 +46,7 @@
   border-radius: 14px;
   padding: 0.9rem;
   background: transparent;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
 }
 
 .lp-header {
@@ -68,7 +68,7 @@
   background: #0f6fe0;
   color: #fff;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
 .lp-dashboard-link:hover {
@@ -104,12 +104,12 @@
 .lp-title-wrap p {
   margin: 0;
   color: #506680;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
 .lp-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1.1fr 0.8fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, 0.8fr);
   gap: 0.65rem;
   align-items: start;
 }
@@ -123,7 +123,7 @@
 
 .lp-card-title {
   margin: 0 0 0.45rem;
-  font-size: 0.96rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: #163964;
   text-transform: uppercase;
@@ -134,7 +134,7 @@
   margin-bottom: 0.22rem;
   margin-top: 0.35rem;
   color: #4d6280;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-weight: 700;
@@ -144,7 +144,7 @@
 .lp-textarea {
   width: 100%;
   border-radius: 8px;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   padding: 0.5rem 0.58rem;
   border: 1px solid #bfd0e4;
   background: #fdfefe;
@@ -168,7 +168,7 @@
   border: none;
   border-radius: 8px;
   padding: 0.48rem 0.85rem;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -183,7 +183,7 @@
 
 .lp-read-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0.35rem;
   margin-top: 0.45rem;
 }
@@ -197,7 +197,7 @@
   background: linear-gradient(135deg, #0f6fe0, #0a5ab8);
   color: #fff;
   padding: 0.55rem;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 800;
   margin-bottom: 1rem;
 }
@@ -207,7 +207,7 @@
 }
 
 .lp-passport p {
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 700;
   text-transform: uppercase;
   color: #4d6280;
@@ -225,7 +225,7 @@
   align-items: center;
   justify-content: center;
   color: #6b8099;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   font-weight: 600;
 }
 
@@ -252,7 +252,7 @@
   background: #e7f1ff;
   color: #0b4a96;
   padding: 0.25rem 0.55rem;
-  font-size: 0.68rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -261,7 +261,7 @@
 .lp-wallet-head p {
   margin: -0.2rem 0 0;
   color: #506680;
-  font-size: 0.86rem;
+  font-size: 1.2rem;
 }
 
 .lp-wallet-badge {
@@ -270,7 +270,7 @@
   background: #e7f1ff;
   color: #0b4a96;
   padding: 0.34rem 0.55rem;
-  font-size: 0.7rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -283,7 +283,7 @@
   background: #0f6fe0;
   color: #fff;
   padding: 0.58rem 0.85rem;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -310,7 +310,7 @@
   background: #f7fbff;
   color: #52677f;
   padding: 0.5rem 0.65rem;
-  font-size: 0.86rem;
+  font-size: 1.2rem;
 }
 
 .lp-wallet-quick-summary strong {
@@ -352,14 +352,14 @@
   border-radius: 50%;
   background: #0f6fe0;
   color: #fff;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
 .lp-wallet-panel-head h4 {
   margin: 0;
   color: #163964;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -367,7 +367,7 @@
 .lp-wallet-panel-head p {
   margin: 0.1rem 0 0;
   color: #60758c;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
 }
 
 .lp-wallet-search-row {
@@ -392,7 +392,7 @@
   background: #f7fbff;
   padding: 0.55rem;
   color: #52677f;
-  font-size: 0.86rem;
+  font-size: 1.2rem;
 }
 
 .lp-wallet-customer-card strong {
@@ -420,7 +420,7 @@
   color: #294967;
   border-radius: 8px;
   padding: 0.5rem 0.85rem;
-  font-size: 0.84rem;
+  font-size: 1.2rem;
   font-weight: 800;
   cursor: pointer;
   min-width: 128px;
@@ -452,7 +452,7 @@
 .lp-bank-transfer-box h5 {
   margin: 0;
   color: #163964;
-  font-size: 0.86rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -461,7 +461,7 @@
 .lp-bank-transfer-box p {
   margin: 0.2rem 0 0;
   color: #60758c;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   line-height: 1.35;
 }
 
@@ -471,7 +471,7 @@
   background: #fff;
   color: #0b4a96;
   padding: 0.4rem 0.65rem;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
   cursor: pointer;
@@ -516,12 +516,12 @@
 
 .lp-saved-card-option strong {
   color: #163964;
-  font-size: 0.86rem;
+  font-size: 1.2rem;
 }
 
 .lp-saved-card-option small {
   color: #60758c;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
 }
 
 .lp-no-card-box {
@@ -533,7 +533,7 @@
   background: #fff;
   padding: 0.65rem;
   color: #60758c;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
 }
 
 .lp-no-card-box strong {
@@ -557,7 +557,7 @@
 .lp-paystack-secure-fields span {
   display: block;
   color: #60758c;
-  font-size: 0.7rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -566,7 +566,7 @@
 .lp-paystack-secure-fields strong {
   display: block;
   color: #163964;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   margin-top: 0.2rem;
 }
 
@@ -603,7 +603,7 @@
 
 .lp-wallet-summary-head span {
   color: #60758c;
-  font-size: 0.74rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -611,7 +611,7 @@
 
 .lp-wallet-summary-head strong {
   color: #0b4a96;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   text-transform: uppercase;
 }
 
@@ -640,7 +640,7 @@
   background: #fff;
   color: #52677f;
   padding: 0.55rem;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   line-height: 1.45;
 }
 
@@ -699,7 +699,7 @@
 .lp-method-modal-head h3 {
   margin: 0.25rem 0 0;
   color: #163964;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -730,7 +730,7 @@
   border: none;
   border-radius: 8px;
   padding: 0.6rem 0.95rem;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -753,7 +753,7 @@
 
 @media (max-width: 72em) {
   .lp-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -764,16 +764,16 @@
   }
 
   .lp-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .lp-read-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .lp-wallet-head,
   .lp-wallet-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .lp-wallet-head {
@@ -793,7 +793,7 @@
   .lp-wallet-field-grid,
   .lp-card-register-form,
   .lp-paystack-secure-fields {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .lp-wallet-summary {
@@ -816,4 +816,49 @@
   .lp-secondary-btn {
     width: 100%;
   }
+}
+
+/* ---- Layout fixes (responsive pass) ---- */
+/* The shared .adjust-cancel-btn rule pushes this button 75em off-screen. */
+.lp-topbar .lp-close-btn {
+  position: static;
+  left: auto;
+  top: auto;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+.lp-topbar .cashier-back-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.lp-container input::placeholder,
+.lp-container textarea::placeholder {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+/* Paystack callback pages render the same shell as a full page (not inside the
+   modal): centre the result card instead of leaving it in the top-left corner. */
+.lp-shell:not(.loan-payment-content *) {
+  min-height: 100vh;
+  border-radius: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(1.6rem, 8vh, 8rem) 1.2rem 2rem;
+}
+.lp-shell:not(.loan-payment-content *) > .lp-container {
+  width: min(640px, 100%);
+}
+.lp-shell:not(.loan-payment-content *) .lp-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lp-shell:not(.loan-payment-content *) .alert {
+  font-size: 1.4rem;
 }

@@ -815,7 +815,7 @@
 //                           onMouseLeave={(e) => e.target.style.background = "white"}
 //                         >
 //                           <div style={{ fontWeight: 500 }}>{product.productName || product.name}</div>
-//                           <div style={{ fontSize: "11px", color: "#666", marginTop: "2px" }}>
+//                           <div style={{ fontSize: "12px", color: "#666", marginTop: "2px" }}>
 //                             ID: {product.id} • ₦{product.sellingPrice || product.price}
 //                           </div>
 //                         </div>
@@ -970,7 +970,7 @@
 //                             onMouseLeave={(e) => e.target.style.background = "white"}
 //                           >
 //                             <div style={{ fontWeight: 500 }}>{name}</div>
-//                             <div style={{ fontSize: "11px", color: "#666", marginTop: "2px" }}>
+//                             <div style={{ fontSize: "12px", color: "#666", marginTop: "2px" }}>
 //                               Acct: {customer.accountNumber || "N/A"} • {customer.phoneNumber || "No phone"}
 //                             </div>
 //                           </div>
@@ -2328,7 +2328,7 @@ Reference: ${paidReference || formData.productInfo.referenceNo}
                           onMouseLeave={(e) => e.target.style.background = "white"}
                         >
                           <div style={{ fontWeight: 500 }}>{product.productName || product.name}</div>
-                          <div style={{ fontSize: "11px", color: "#666", marginTop: "2px" }}>
+                          <div style={{ fontSize: "12px", color: "#666", marginTop: "2px" }}>
                             Code: {product.productCode || product.id} • ₦{product.sellingPrice || product.price}
                           </div>
                         </div>
@@ -2496,7 +2496,7 @@ Reference: ${paidReference || formData.productInfo.referenceNo}
                             onMouseLeave={(e) => e.target.style.background = "white"}
                           >
                             <div style={{ fontWeight: 500 }}>{name}</div>
-                            <div style={{ fontSize: "11px", color: "#666", marginTop: "2px" }}>
+                            <div style={{ fontSize: "12px", color: "#666", marginTop: "2px" }}>
                               Acct: {customer.accountNumber || "N/A"} • {customer.phoneNumber || "No phone"}
                             </div>
                           </div>
@@ -2709,7 +2709,7 @@ Reference: ${paidReference || formData.productInfo.referenceNo}
                     step="0.01"
                     readOnly
                   />
-                  <small style={{ fontSize: "10px", color: "#666" }}>Auto-calculated from product price × quantity</small>
+                  <small style={{ fontSize: "12px", color: "#666" }}>Auto-calculated from product price × quantity</small>
                 </div>
 
                 <div className="csh-field csh-payment-option-field">
@@ -2725,7 +2725,7 @@ Reference: ${paidReference || formData.productInfo.referenceNo}
                     ))}
                   </select>
                   {selectedPaymentOption && (
-                    <small style={{ fontSize: "10px", color: "#666" }}>
+                    <small style={{ fontSize: "12px", color: "#666" }}>
                       {describePaymentOption(selectedPaymentOption)}
                     </small>
                   )}

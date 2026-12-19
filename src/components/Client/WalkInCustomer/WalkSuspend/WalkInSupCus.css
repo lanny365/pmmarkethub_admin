@@ -168,7 +168,7 @@
    ============================================ */
 .walkin-suspend-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 180px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 180px;
   gap: 25px;
   margin-bottom: 30px;
 }
@@ -191,7 +191,7 @@
    FORM LABELS
    ============================================ */
 .walkin-suspend-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: #5a6c7d;
   text-transform: uppercase;
@@ -306,7 +306,7 @@
   }
 
   .walkin-suspend-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .walkin-suspend-tabs {
@@ -369,7 +369,7 @@
   border-bottom: 3px solid transparent;
   color: #53709b;
   font-weight: 800;
-  font-size: 0.8rem;
+  font-size: 1.25rem;
 }
 
 .walkin-suspend-tab.active {
@@ -391,7 +391,7 @@
 .walkin-suspend-textarea {
   border-radius: 10px;
   border-color: #c3d8f3;
-  font-size: 0.93rem;
+  font-size: 1.3rem;
 }
 
 .walkin-suspend-passport {
@@ -459,7 +459,7 @@
 .walkin-suspend-brand-name {
   margin: 0;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 0.8rem;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -468,7 +468,7 @@
 .walkin-suspend-brand-title {
   margin: 2px 0 0;
   color: #fff;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-size: clamp(1.4rem, 1.5vw, 1.7rem);
   font-weight: 800;
   letter-spacing: 0.03em;
 }
@@ -482,7 +482,7 @@
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.15);
   color: #fff;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-weight: 700;
 }
 
@@ -537,7 +537,7 @@
 
 .walkin-suspend-hint {
   margin: 0 0 14px;
-  font-size: 0.84rem;
+  font-size: 1.25rem;
   color: #5a6f8f;
   font-style: italic;
 }
@@ -551,7 +551,7 @@
 
 .walkin-suspend-label {
   color: #49688f;
-  font-size: 0.68rem;
+  font-size: 1.2rem;
 }
 
 .walkin-suspend-input,
@@ -610,4 +610,33 @@
   .walkin-suspend-form {
     padding: 18px 14px;
   }
+}
+
+/* Phone: the two 190px-min action buttons sat side by side and the Cancel
+   button was clipped off the left edge of the card. Stack them instead. */
+@media (max-width: 640px) {
+  .walkin-suspend-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .walkin-suspend-actions .walkin-suspend-btn,
+  .walkin-suspend-actions .walkin-suspend-btn-cancel {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Keep the title clear of the absolutely-positioned close button (on phones
+   "FORM" ran underneath it), and make the photo placeholder text readable. */
+.walkin-sup-modal-content .walkin-suspend-brand-header {
+  padding-right: 64px;
+}
+
+.walkin-sup-modal-content .walkin-suspend-brand-left {
+  min-width: 0;
+}
+
+.walkin-sup-modal-content .walkin-suspend-passport span {
+  font-size: 1.3rem;
 }

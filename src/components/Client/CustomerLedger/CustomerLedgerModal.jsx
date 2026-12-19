@@ -16,7 +16,7 @@ const CustomerLedgerModal = ({ isOpen, toggleCustomerLedgerModal }) => {
         onClick={toggleCustomerLedgerModal}
       />
       <div
-        className="Csh_modal_content"
+        className="Csh_modal_content client-ledger-modal"
         style={{
           maxWidth: "min(1200px, 96vw)",
           width: "100%",

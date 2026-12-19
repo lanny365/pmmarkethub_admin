@@ -371,7 +371,7 @@ const OnCreditSales = ({ toggleOcsModal }) => {
     closeBtn: {
       background: "transparent",
       border: "none",
-      fontSize: "1.08rem",
+      fontSize: "1.4rem",
       cursor: "pointer",
       color: "#e8f2ff",
       width: "28px",
@@ -412,7 +412,7 @@ const OnCreditSales = ({ toggleOcsModal }) => {
     },
     label: {
       display: "block",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontWeight: "700",
       color: "#5e7ca8",
       textTransform: "uppercase",
@@ -424,7 +424,7 @@ const OnCreditSales = ({ toggleOcsModal }) => {
       padding: "11px 12px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1.12rem",
+      fontSize: "1.4rem",
       fontFamily: "inherit",
       transition: "border-color 0.2s ease",
       outline: "none",
@@ -435,7 +435,7 @@ const OnCreditSales = ({ toggleOcsModal }) => {
       padding: "11px 12px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1.12rem",
+      fontSize: "1.4rem",
       fontFamily: "inherit",
       backgroundColor: "#fff",
       cursor: "pointer"
@@ -445,7 +445,7 @@ const OnCreditSales = ({ toggleOcsModal }) => {
       padding: "11px 12px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1.12rem",
+      fontSize: "1.4rem",
       fontFamily: "inherit",
       resize: "vertical",
       minHeight: "80px"
@@ -455,7 +455,7 @@ const OnCreditSales = ({ toggleOcsModal }) => {
       padding: "11px 12px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1.12rem",
+      fontSize: "1.4rem",
       backgroundColor: "#f4f7fb",
       color: "#486892"
     },
@@ -480,7 +480,7 @@ const OnCreditSales = ({ toggleOcsModal }) => {
       padding: "12px 16px",
       borderRadius: "10px",
       marginBottom: "20px",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontWeight: "600",
       textAlign: "center"
     },
@@ -498,7 +498,7 @@ const OnCreditSales = ({ toggleOcsModal }) => {
       textAlign: "center",
       padding: "20px",
       color: "#486892",
-      fontSize: "1.02rem"
+      fontSize: "1.4rem"
     },
     spinner: {
       border: "3px solid #f3f4f6",
@@ -522,12 +522,12 @@ const OnCreditSales = ({ toggleOcsModal }) => {
       borderBottom: "1px solid #e5e7eb"
     },
     calculationLabel: {
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontWeight: "500",
       color: "#6b7280"
     },
     calculationValue: {
-      fontSize: "1.08rem",
+      fontSize: "1.4rem",
       fontWeight: "600",
       color: "#0867db"
     }
@@ -596,7 +596,7 @@ const OnCreditSales = ({ toggleOcsModal }) => {
                 </option>
               ))}
             </select>
-            <small style={{ fontSize: "0.95rem", color: "#5f7ca6", marginTop: "6px", display: "block" }}>
+            <small style={{ fontSize: "1.3rem", color: "#5f7ca6", marginTop: "6px", display: "block" }}>
               Showing orders at least 50% paid and eligible for credit-sale finalisation.
             </small>
           </div>
@@ -791,7 +791,7 @@ const OnCreditSales = ({ toggleOcsModal }) => {
                 </div>
                 <div style={{ ...styles.calculationRow, borderBottom: "none", marginTop: "10px", paddingTop: "10px", borderTop: "2px solid #0867db" }}>
                   <span style={{ ...styles.calculationLabel, fontWeight: "bold", color: "#0867db" }}>TOTAL AMOUNT</span>
-                  <span style={{ ...styles.calculationValue, fontSize: "1.1rem", fontWeight: "bold", color: "#10b981" }}>
+                  <span style={{ ...styles.calculationValue, fontSize: "1.4rem", fontWeight: "bold", color: "#10b981" }}>
                     {formatCurrency(totalAmount)}
                   </span>
                 </div>

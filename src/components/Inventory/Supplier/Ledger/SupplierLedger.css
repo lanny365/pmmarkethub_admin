@@ -37,7 +37,7 @@
   margin: 1rem 2rem 0;
   padding: 0.75rem 1rem;
   border-radius: 6px;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
 .sl-alert-danger { background: #fde8e8; color: #c0392b; border: 1px solid #f5c6cb; }
@@ -65,7 +65,7 @@
 .sl-field-wide { flex: 1; }
 
 .sl-field label {
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: #555;
   text-transform: uppercase;
@@ -76,7 +76,7 @@
   padding: 0.5rem 0.75rem;
   border: 1px solid #ccc;
   border-radius: 6px;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   outline: none;
 }
 
@@ -89,7 +89,7 @@
   border: none;
   border-radius: 6px;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   cursor: pointer;
   letter-spacing: 0.5px;
 }
@@ -113,7 +113,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: #666;
   border-bottom: 3px solid transparent;
@@ -133,7 +133,7 @@
 }
 
 .sl-add-form h3 {
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 600;
   color: #003580;
   margin: 0 0 0.5rem;
@@ -157,7 +157,7 @@
   padding: 0.75rem 1rem;
   border-radius: 6px;
   margin-bottom: 1rem;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   color: #333;
 }
 
@@ -176,7 +176,7 @@
 .sl-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 1.2rem;
 }
 
 .sl-table th {
@@ -185,7 +185,7 @@
   padding: 0.65rem 0.75rem;
   text-align: left;
   font-weight: 600;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   white-space: nowrap;
 }
 
@@ -205,7 +205,7 @@
   display: inline-block;
   padding: 2px 8px;
   border-radius: 12px;
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -215,7 +215,7 @@
 .sl-type-advance { background: #fff3e0; color: #e67e22; }
 .sl-type-adjustment { background: #f0f4fa; color: #003580; }
 
-.sl-totals-row td { background: #f0f4fa; font-size: 0.9rem; border-top: 2px solid #003580; }
+.sl-totals-row td { background: #f0f4fa; font-size: 1.3rem; border-top: 2px solid #003580; }
 
 .sl-no-data {
   text-align: center;
@@ -230,3 +230,27 @@
   margin-top: 1rem;
   flex-wrap: wrap;
 }
+
+/* === INV-RESPONSIVE-FIX START (scoped layout/readability overrides) === */
+.supplier-ledger-container .sl-field {
+  min-width: 17rem;
+}
+
+.supplier-ledger-container .sl-input,
+.supplier-ledger-container .sl-select {
+  width: 100%;
+  min-height: 3.8rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 575.98px) {
+  .supplier-ledger-container .sl-field {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .supplier-ledger-container .sl-controls {
+    padding: 1.2rem 1.4rem;
+  }
+}
+/* === INV-RESPONSIVE-FIX END === */

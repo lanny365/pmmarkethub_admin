@@ -822,7 +822,7 @@
 // //               className="px-5 py-3 btn btn-primary btn-lg"
 // //               disabled={loading || fetching}
 // //               style={{ 
-// //                 fontSize: "1.1rem",
+// //                 fontSize: "1.4rem",
 // //                 fontWeight: "bold",
 // //                 minWidth: "200px",
 // //                 backgroundColor: "#0867db",
@@ -1656,7 +1656,7 @@
 //               className="px-5 py-3 btn btn-primary btn-lg"
 //               disabled={loading || fetching}
 //               style={{ 
-//                 fontSize: "1.1rem",
+//                 fontSize: "1.4rem",
 //                 fontWeight: "bold",
 //                 minWidth: "200px",
 //                 backgroundColor: "#0867db",
@@ -2016,7 +2016,7 @@ const OnOneSales = ({ toggleOosModal }) => {
     },
     label: {
       display: "block",
-      fontSize: "0.75rem",
+      fontSize: "1.2rem",
       fontWeight: "600",
       color: "#6b7280",
       textTransform: "uppercase",
@@ -2028,7 +2028,7 @@ const OnOneSales = ({ toggleOosModal }) => {
       padding: "10px 12px",
       border: "1px solid #e5e7eb",
       borderRadius: "8px",
-      fontSize: "0.875rem",
+      fontSize: "1.2rem",
       fontFamily: "inherit",
       transition: "border-color 0.2s ease",
       outline: "none",
@@ -2039,7 +2039,7 @@ const OnOneSales = ({ toggleOosModal }) => {
       padding: "10px 12px",
       border: "1px solid #e5e7eb",
       borderRadius: "8px",
-      fontSize: "0.875rem",
+      fontSize: "1.2rem",
       fontFamily: "inherit",
       backgroundColor: "#fff",
       cursor: "pointer"
@@ -2049,7 +2049,7 @@ const OnOneSales = ({ toggleOosModal }) => {
       padding: "10px 12px",
       border: "1px solid #e5e7eb",
       borderRadius: "8px",
-      fontSize: "0.875rem",
+      fontSize: "1.2rem",
       fontFamily: "inherit",
       resize: "vertical",
       minHeight: "80px"
@@ -2059,7 +2059,7 @@ const OnOneSales = ({ toggleOosModal }) => {
       padding: "10px 12px",
       border: "1px solid #e5e7eb",
       borderRadius: "8px",
-      fontSize: "0.875rem",
+      fontSize: "1.2rem",
       backgroundColor: "#f9fafb",
       color: "#6b7280"
     },
@@ -2070,7 +2070,7 @@ const OnOneSales = ({ toggleOosModal }) => {
       color: "white",
       border: "none",
       borderRadius: "10px",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontWeight: "600",
       cursor: "pointer",
       transition: "all 0.2s ease",
@@ -2084,7 +2084,7 @@ const OnOneSales = ({ toggleOosModal }) => {
       padding: "12px 16px",
       borderRadius: "10px",
       marginBottom: "20px",
-      fontSize: "0.875rem",
+      fontSize: "1.2rem",
       fontWeight: "500",
       textAlign: "center"
     },
@@ -2125,12 +2125,12 @@ const OnOneSales = ({ toggleOosModal }) => {
       borderBottom: "1px solid #e5e7eb"
     },
     calculationLabel: {
-      fontSize: "0.8rem",
+      fontSize: "1.2rem",
       fontWeight: "500",
       color: "#6b7280"
     },
     calculationValue: {
-      fontSize: "0.9rem",
+      fontSize: "1.3rem",
       fontWeight: "600",
       color: "#0867db"
     }
@@ -2346,7 +2346,7 @@ const OnOneSales = ({ toggleOosModal }) => {
                 </div>
                 <div style={{ ...styles.calculationRow, borderBottom: "none", marginTop: "10px", paddingTop: "10px", borderTop: "2px solid #0867db" }}>
                   <span style={{ ...styles.calculationLabel, fontWeight: "bold", color: "#0867db" }}>TOTAL AMOUNT</span>
-                  <span style={{ ...styles.calculationValue, fontSize: "1.1rem", fontWeight: "bold", color: "#10b981" }}>
+                  <span style={{ ...styles.calculationValue, fontSize: "1.4rem", fontWeight: "bold", color: "#10b981" }}>
                     {formatCurrency(totalAmount)}
                   </span>
                 </div>

@@ -162,16 +162,16 @@
 }
 
 /* Form Group */
-.form-group {
+.mrk-paid-modal-content .form-group {
   padding: 2rem 2rem 1rem 2rem;
 }
 
-.form-group label {
+.mrk-paid-modal-content .form-group label {
   display: block;
   font-weight: 600;
   color: #333;
   margin-bottom: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -181,7 +181,7 @@
   padding: 0.8rem 1rem;
   border: 2px solid #e0e0e0;
   border-radius: 8px;
-  font-size: 1rem;
+  font-size: 1.4rem;
   background-color: white;
   cursor: pointer;
   transition: border-color 0.3s;
@@ -195,7 +195,7 @@
 .helper-text {
   display: block;
   margin-top: 0.5rem;
-  font-size: 0.83rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #1b5cb8;
 }
@@ -231,7 +231,7 @@
 
 .order-details-header p {
   margin: 0 0 1rem;
-  font-size: 0.88rem;
+  font-size: 1.2rem;
   color: #5f7598;
   font-weight: 500;
 }
@@ -249,7 +249,7 @@
   gap: 0.3rem;
   padding: 0.35rem 0.9rem;
   border-radius: 20px;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -257,7 +257,7 @@
 
 .customer-type-badge.small {
   padding: 0.2rem 0.6rem;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
 }
 
 .customer-type-badge.online {
@@ -295,13 +295,13 @@
 .order-summary-box strong {
   display: block;
   color: #12335e;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .summary-label {
   display: block;
   margin-bottom: 2px;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: #6c88b1;
@@ -338,7 +338,7 @@
 
 .detail-item label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: #666;
   text-transform: uppercase;
@@ -348,7 +348,7 @@
 
 .detail-item p {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.4rem;
   font-weight: 500;
   color: #333;
   word-break: break-word;
@@ -357,7 +357,7 @@
 .detail-item .amount {
   color: #1b5cb8;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
 }
 
 .detail-item .amount.paid {
@@ -383,7 +383,7 @@
   padding: 0.6rem 1.5rem;
   border: none;
   border-radius: 8px;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s;
@@ -403,7 +403,7 @@
   display: inline-block;
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   font-weight: 600;
   background-color: #f0f0f0;
 }
@@ -440,7 +440,7 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 0.5rem;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: #666;
 }
@@ -459,7 +459,7 @@
   margin-bottom: 0.5rem;
 }
 
-.progress-bar {
+.mrk-paid-modal-content .progress-bar {
   height: 100%;
   background: linear-gradient(90deg, #0867db, #0a7bff);
   transition: width 0.5s ease;
@@ -468,14 +468,14 @@
   justify-content: flex-end;
   padding-right: 10px;
   color: white;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 
 .progress-stats {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   color: #666;
 }
 
@@ -486,7 +486,7 @@
   background-color: #f8f9fa;
   border: 1px solid #dee2e6;
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
@@ -508,13 +508,13 @@
 .payment-history h4 {
   margin: 0 0 1rem 0;
   color: #333;
-  font-size: 1rem;
+  font-size: 1.4rem;
 }
 
 .payment-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
 }
 
 .payment-table th,
@@ -529,7 +529,7 @@
   font-weight: 600;
   color: #666;
   text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 1.2rem;
   letter-spacing: 0.5px;
 }
 
@@ -541,7 +541,7 @@
   display: inline-block;
   padding: 0.2rem 0.5rem;
   border-radius: 12px;
-  font-size: 0.7rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 
@@ -561,20 +561,20 @@
 }
 
 /* Alerts */
-.alert {
+.mrk-paid-modal-content .alert {
   margin: 1rem 2rem;
   padding: 1rem;
   border-radius: 8px;
   animation: slideDown 0.3s ease-out;
 }
 
-.alert-error {
+.mrk-paid-modal-content .alert-error {
   background-color: #fff4e5;
   color: #8a5b12;
   border: 1px solid #ffd9a8;
 }
 
-.alert-success {
+.mrk-paid-modal-content .alert-success {
   background-color: #e7f3ff;
   color: #1b5cb8;
   border: 1px solid #c9dcf8;
@@ -630,7 +630,7 @@
   padding: 0.75rem 2rem;
   border: none;
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
@@ -678,7 +678,7 @@ button:disabled {
   }
   
   .details-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   
   .action-buttons {
@@ -691,7 +691,7 @@ button:disabled {
   }
   
   .payment-table {
-    font-size: 0.75rem;
+    font-size: 1.2rem;
   }
   
   .payment-table th,
@@ -700,7 +700,7 @@ button:disabled {
   }
 
   .order-summary-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* Standardized PM style overrides */
@@ -763,7 +763,7 @@ button:disabled {
 
 .mrk-paid-header-standard .close-btn {
   color: #e8f2ff;
-  font-size: 1rem;
+  font-size: 1.4rem;
   width: 30px;
   height: 30px;
   border-radius: 8px;
@@ -774,7 +774,7 @@ button:disabled {
   color: #ffffff;
 }
 
-.form-group,
+.mrk-paid-modal-content .form-group,
 .order-details-card,
 .info-message,
 .action-buttons {
@@ -782,22 +782,22 @@ button:disabled {
   margin-right: 12px;
 }
 
-.form-group {
+.mrk-paid-modal-content .form-group {
   background: #ffffff;
   border: 1px solid #cdddf3;
   border-radius: 12px;
   padding: 14px;
 }
 
-.form-group label {
+.mrk-paid-modal-content .form-group label {
   color: #5e7ca8;
-  font-size: 1rem;
+  font-size: 1.4rem;
 }
 
 .order-select {
   border: 1px solid #c8daf1;
   border-radius: 10px;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 /* Orderlist As Paid - Standard redesign layer */
@@ -813,7 +813,7 @@ button:disabled {
   overflow-y: auto;
 }
 
-.form-group,
+.mrk-paid-modal-content .form-group,
 .order-details-card,
 .info-message,
 .action-buttons {
@@ -845,12 +845,12 @@ button:disabled {
 }
 
 .detail-item label {
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   color: #6584ae;
 }
 
 .detail-item p {
-  font-size: 1.02rem;
+  font-size: 1.4rem;
   color: #1f3658;
 }
 
@@ -881,7 +881,7 @@ button:disabled {
 
 .payment-history h4 {
   color: #103b7a;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .payment-table {
@@ -922,5 +922,38 @@ button:disabled {
   min-width: 180px;
   padding: 0.85rem 1.6rem;
   border-radius: 10px;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
+}
+
+/* ---- Layout fixes (responsive pass) ---- */
+.mrk-paid-header-standard {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.mrk-paid-header-standard h2 {
+  flex: 1 1 12rem;
+  min-width: 0;
+  text-align: center;
+}
+.mrk-paid-header-standard .mrk-paid-header-right {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+.mrk-paid-modal-content input::placeholder {
+  font-size: inherit;
+  font-weight: 400;
+}
+@media (max-width: 576px) {
+  .mrk-paid-header-standard h2 {
+    font-size: 1.5rem !important;
+    text-align: left;
+  }
+}
+.mrk-paid-modal-content .alert,
+.mrk-paid-modal-content .info-message,
+.mrk-paid-modal-content .info-message p {
+  font-size: 1.3rem;
+}
+.mrk-paid-modal-content {
+  font-size: 1.3rem;
 }

@@ -213,7 +213,7 @@ SUCCESSFUL  MODAL FORM STYLING
 
 .proforma-eyebrow {
   margin: 0 0 0.35rem;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -231,13 +231,13 @@ SUCCESSFUL  MODAL FORM STYLING
 .proforma-subtitle {
   margin: 0.5rem 0 0;
   color: rgba(255,255,255,0.9);
-  font-size: 0.98rem;
+  font-size: 1.3rem;
   line-height: 1.6;
   max-width: 40rem;
 }
 
 .proforma-container label {
-  font-size: 0.84rem;
+  font-size: 1.2rem;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: 0.08em;
@@ -249,7 +249,7 @@ SUCCESSFUL  MODAL FORM STYLING
   min-height: 3.2rem;
   border-radius: 1rem;
   border: 1px solid rgba(255,255,255,0.22);
-  font-size: 1rem;
+  font-size: 1.3rem;
   padding: 0.9rem 1rem;
 }
 
@@ -260,7 +260,7 @@ SUCCESSFUL  MODAL FORM STYLING
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  font-size: 0.96rem;
+  font-size: 1.3rem;
   padding: 0.85rem 1.4rem;
   font-weight: 800;
   background: #eef4fd;
@@ -300,7 +300,7 @@ SUCCESSFUL  MODAL FORM STYLING
   justify-content: space-between;
   gap: 12px;
   padding: 0.6rem 1rem;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   line-height: 1.3;
   color: #202124;
   cursor: pointer;
@@ -312,7 +312,7 @@ SUCCESSFUL  MODAL FORM STYLING
 
 .po-dropdown li span {
   color: #5f6368;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
 }
 
 .po-dropdown .po-dropdown-empty {
@@ -323,7 +323,7 @@ SUCCESSFUL  MODAL FORM STYLING
 .po-selected {
   display: block;
   margin-top: 5px;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   color: #c8f7d4;
 }
 
@@ -363,7 +363,7 @@ SUCCESSFUL  MODAL FORM STYLING
 
 .po-line-info span {
   overflow: hidden;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   color: #5f6368;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -374,14 +374,14 @@ SUCCESSFUL  MODAL FORM STYLING
   padding: 0.45rem 0.6rem;
   border: 1px solid #ced4da;
   border-radius: 0.5rem;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
 }
 
 .po-remove {
   border: none;
   background: none;
   color: #d93025;
-  font-size: 1rem;
+  font-size: 1.3rem;
   cursor: pointer;
 }
 
@@ -412,7 +412,7 @@ SUCCESSFUL  MODAL FORM STYLING
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.15);
   color: #fff;
-  font-size: 0.88rem;
+  font-size: 1.2rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -431,14 +431,14 @@ SUCCESSFUL  MODAL FORM STYLING
 .po-totals > div {
   display: flex;
   justify-content: space-between;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
 }
 
 .po-totals .po-totals-grand {
   margin-top: 4px;
   padding-top: 6px;
   border-top: 1px solid #dadce0;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   color: #155dc8;
 }
 
@@ -456,3 +456,95 @@ SUCCESSFUL  MODAL FORM STYLING
   max-height: 94vh;
   overflow-y: auto;
 }
+
+/* === INV-RESPONSIVE-FIX START (scoped layout/readability overrides) === */
+.proforma_modal .proforma_modal-content:not(.sales-proforma-modal) {
+  top: 50%;
+  width: min(76rem, calc(100vw - 2.4rem));
+  max-height: calc(100vh - 2.4rem);
+  line-height: 1.5;
+  border-radius: 1.6rem;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .proforma-container {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .proforma-eyebrow {
+  font-size: 1.2rem;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .proforma-subtitle {
+  font-size: 1.4rem;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .proforma-container label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .proforma-container .alert {
+  font-size: 1.3rem;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .invoice_input {
+  min-height: 4.4rem;
+  font-size: 1.4rem;
+  box-sizing: border-box;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .invoice_input::placeholder {
+  font-size: 1.4rem;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .invoice-enter {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 4.2rem;
+  margin: 1.6rem 0 0 auto;
+  font-size: 1.3rem;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .po-dropdown li {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .po-dropdown li span,
+.proforma_modal-content:not(.sales-proforma-modal) .po-selected,
+.proforma_modal-content:not(.sales-proforma-modal) .po-line-info span {
+  font-size: 1.2rem;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .po-line,
+.proforma_modal-content:not(.sales-proforma-modal) .po-qty,
+.proforma_modal-content:not(.sales-proforma-modal) .po-add-addon,
+.proforma_modal-content:not(.sales-proforma-modal) .po-totals > div {
+  font-size: 1.3rem;
+}
+
+.proforma_modal-content:not(.sales-proforma-modal) .po-totals .po-totals-grand {
+  font-size: 1.5rem;
+}
+
+@media (max-width: 575.98px) {
+  .proforma_modal .proforma_modal-content:not(.sales-proforma-modal) {
+    width: calc(100vw - 1.6rem);
+    max-height: calc(100vh - 1.6rem);
+  }
+
+  .proforma_modal-content:not(.sales-proforma-modal) .proforma-container {
+    padding: 1.2rem;
+  }
+
+  .proforma_modal-content:not(.sales-proforma-modal) .invoice-enter {
+    width: 100%;
+  }
+}
+/* === INV-RESPONSIVE-FIX END === */

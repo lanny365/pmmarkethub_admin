@@ -1,7 +1,7 @@
 .mail-hub {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 136px 28px 40px;
+  padding: 28px 28px 40px;
 }
 
 .mail-hub-hero {
@@ -66,7 +66,7 @@
   border-radius: 16px;
   border: none;
   text-decoration: none;
-  font-size: 0.96rem;
+  font-size: 1.2rem;
   font-weight: 800;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -106,7 +106,7 @@
 .mail-hub-summary-item span {
   display: block;
   margin-bottom: 7px;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -115,7 +115,7 @@
 
 .mail-hub-summary-item strong {
   color: #17355d;
-  font-size: 1.08rem;
+  font-size: 1.3rem;
 }
 
 .mail-hub-grid {
@@ -172,7 +172,7 @@
 
 .mail-hub-card-copy strong {
   display: block;
-  font-size: 1rem;
+  font-size: 1.3rem;
   color: #16345d;
 }
 
@@ -195,7 +195,7 @@
 }
 
 .mail-hub-side .mail-hub-card {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: flex-start;
 }
 
@@ -221,13 +221,13 @@
 @media (max-width: 1100px) {
   .mail-hub-hero,
   .mail-hub-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 760px) {
   .mail-hub {
-    padding: 120px 16px 28px;
+    padding: 20px 16px 28px;
   }
 
   .mail-hub-hero-card,
@@ -237,7 +237,7 @@
   }
 
   .mail-hub-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
   }
 }

@@ -45,7 +45,7 @@ const ProInvoiceModal = ({ isOpen, toggleProInvoice, invoiceData }) => {
         </div>
 
         {/* Info Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: '20px', marginBottom: '30px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)', gap: '20px', marginBottom: '30px' }}>
           <div>
             <h6 style={{ fontSize: '11px', color: '#888', marginBottom: '8px' }}>BILLED TO</h6>
             <p style={{ fontSize: '14px', margin: 0 }}><strong>{invoiceData.customerName}</strong></p>

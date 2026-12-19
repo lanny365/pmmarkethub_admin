@@ -409,7 +409,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
   const renderFieldError = (fieldName) => {
     if (fieldErrors[fieldName]) {
       return (
-        <div style={{ color: colors.danger, fontSize: "0.8rem", marginTop: "0.3rem" }}>
+        <div style={{ color: colors.danger, fontSize: "1.25rem", marginTop: "0.3rem" }}>
           ⚠️ {fieldErrors[fieldName]}
         </div>
       );
@@ -482,7 +482,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
           padding: "0.5rem 1rem",
           fontWeight: 600,
           cursor: "pointer",
-          fontSize: "0.9rem",
+          fontSize: "1.3rem",
           zIndex: 10
         }}
       >
@@ -527,7 +527,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
         textAlign: "center",
         color: colors.primary,
         fontWeight: 600,
-        fontSize: "1rem",
+        fontSize: "1.3rem",
         marginBottom: "2rem",
         letterSpacing: "0.5px"
       }}>
@@ -589,7 +589,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
         {/* Main Grid */}
         <div style={{
           display: "grid",
-          gridTemplateColumns: "1fr 1fr",
+          gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
           gap: "3rem",
           marginBottom: "2rem"
         }}>
@@ -598,7 +598,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Surname */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -618,7 +618,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${fieldErrors.surName ? colors.danger : colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box",
@@ -631,7 +631,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Other Names */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -651,7 +651,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${fieldErrors.otherName ? colors.danger : colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box"
@@ -663,7 +663,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Contact Address */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -683,7 +683,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box",
@@ -696,7 +696,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Office Address */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -716,7 +716,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box",
@@ -729,7 +729,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Gender */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -749,7 +749,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                     padding: "0.9rem 3rem 0.9rem 1rem",
                     border: `1px solid ${fieldErrors.gender ? colors.danger : colors.border}`,
                     borderRadius: "6px",
-                    fontSize: "1rem",
+                    fontSize: "1.3rem",
                     fontFamily: "inherit",
                     outline: "none",
                     boxSizing: "border-box",
@@ -791,7 +791,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Mode of Transport */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -811,7 +811,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                     padding: "0.9rem 3rem 0.9rem 1rem",
                     border: `1px solid ${fieldErrors.modeOfTransport ? colors.danger : colors.border}`,
                     borderRadius: "6px",
-                    fontSize: "1rem",
+                    fontSize: "1.3rem",
                     fontFamily: "inherit",
                     outline: "none",
                     boxSizing: "border-box",
@@ -857,7 +857,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* DOB */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -877,7 +877,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${fieldErrors.dob ? colors.danger : colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box"
@@ -889,7 +889,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Email */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -909,7 +909,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${fieldErrors.email ? colors.danger : colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box"
@@ -921,7 +921,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Telephone */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -941,7 +941,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${fieldErrors.phoneNumber ? colors.danger : colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box"
@@ -956,7 +956,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Nationality */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -976,7 +976,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box"
@@ -987,7 +987,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* NIN */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -1007,7 +1007,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${fieldErrors.nin ? colors.danger : colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box"
@@ -1019,7 +1019,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* BVN */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -1039,7 +1039,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${fieldErrors.bvn ? colors.danger : colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box"
@@ -1051,7 +1051,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Next of Kin */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -1071,7 +1071,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${fieldErrors.nextOfKin ? colors.danger : colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box"
@@ -1083,7 +1083,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Next of Kin Address */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -1103,7 +1103,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   padding: "0.9rem 1rem",
                   border: `1px solid ${fieldErrors.nextOfKinAddress ? colors.danger : colors.border}`,
                   borderRadius: "6px",
-                  fontSize: "1rem",
+                  fontSize: "1.3rem",
                   fontFamily: "inherit",
                   outline: "none",
                   boxSizing: "border-box",
@@ -1117,7 +1117,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Upload Passport */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -1163,15 +1163,15 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   <line x1="12" y1="3" x2="12" y2="15"></line>
                 </svg>
                 {files.passport ? (
-                  <p style={{ margin: "0.5rem 0 0", fontSize: "0.85rem", color: colors.success }}>
+                  <p style={{ margin: "0.5rem 0 0", fontSize: "1.25rem", color: colors.success }}>
                     ✓ {files.passport.name}
                   </p>
                 ) : existingFiles.passport ? (
-                  <p style={{ margin: "0.5rem 0 0", fontSize: "0.85rem", color: colors.textMuted }}>
+                  <p style={{ margin: "0.5rem 0 0", fontSize: "1.25rem", color: colors.textMuted }}>
                     On record - click to replace
                   </p>
                 ) : (
-                  <p style={{ margin: "0.5rem 0 0", fontSize: "0.85rem", color: colors.textMuted }}>
+                  <p style={{ margin: "0.5rem 0 0", fontSize: "1.25rem", color: colors.textMuted }}>
                     Click to select passport image
                   </p>
                 )}
@@ -1182,7 +1182,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Upload Licence */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -1228,15 +1228,15 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   <line x1="12" y1="3" x2="12" y2="15"></line>
                 </svg>
                 {files.licences ? (
-                  <p style={{ margin: "0.5rem 0 0", fontSize: "0.85rem", color: colors.success }}>
+                  <p style={{ margin: "0.5rem 0 0", fontSize: "1.25rem", color: colors.success }}>
                     ✓ {files.licences.name}
                   </p>
                 ) : existingFiles.licences ? (
-                  <p style={{ margin: "0.5rem 0 0", fontSize: "0.85rem", color: colors.textMuted }}>
+                  <p style={{ margin: "0.5rem 0 0", fontSize: "1.25rem", color: colors.textMuted }}>
                     On record - click to replace
                   </p>
                 ) : (
-                  <p style={{ margin: "0.5rem 0 0", fontSize: "0.85rem", color: colors.textMuted }}>
+                  <p style={{ margin: "0.5rem 0 0", fontSize: "1.25rem", color: colors.textMuted }}>
                     Click to select licence file
                   </p>
                 )}
@@ -1247,7 +1247,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             {/* Scan Signature */}
             <div style={{ marginBottom: "1.2rem" }}>
               <label style={{
-                fontSize: "0.85rem",
+                fontSize: "1.25rem",
                 fontWeight: 600,
                 color: colors.textMuted,
                 marginBottom: "0.4rem",
@@ -1293,15 +1293,15 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
                   <line x1="12" y1="3" x2="12" y2="15"></line>
                 </svg>
                 {files.signature ? (
-                  <p style={{ margin: "0.5rem 0 0", fontSize: "0.85rem", color: colors.success }}>
+                  <p style={{ margin: "0.5rem 0 0", fontSize: "1.25rem", color: colors.success }}>
                     ✓ {files.signature.name}
                   </p>
                 ) : existingFiles.signature ? (
-                  <p style={{ margin: "0.5rem 0 0", fontSize: "0.85rem", color: colors.textMuted }}>
+                  <p style={{ margin: "0.5rem 0 0", fontSize: "1.25rem", color: colors.textMuted }}>
                     On record - click to replace
                   </p>
                 ) : (
-                  <p style={{ margin: "0.5rem 0 0", fontSize: "0.85rem", color: colors.textMuted }}>
+                  <p style={{ margin: "0.5rem 0 0", fontSize: "1.25rem", color: colors.textMuted }}>
                     Click to select signature image
                   </p>
                 )}
@@ -1318,7 +1318,7 @@ const RiderInfo = ({ toggleInfoModal, riderId = null, onSaved }) => {
             disabled={loading}
             style={{
               padding: "0.9rem 4rem",
-              fontSize: "0.9rem",
+              fontSize: "1.3rem",
               fontWeight: 600,
               textTransform: "uppercase",
               backgroundColor: colors.primary,

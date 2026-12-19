@@ -1,49 +1,154 @@
 @import url("https://fonts.googleapis.com/css2?family=Armata&family=Encode+Sans:wght@200&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:wght@300;400;500;700;900&display=swap");
 
-.box-logo {
-  background-color: #0867db;
-}
-.a-logo {
-  width: 340px;
-  height: 340px;
+/* Landing dashboard: brand panel on the left, module tiles on the right.
+   Everything is scoped to .admin-home because every stylesheet in the app is
+   loaded at once and other screens reuse names like .dashboard-section. */
+.admin-home {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #f6faff;
 }
 
-/**************************/
-/* ADMIN SECTION BOXES */
-/**************************/
-.dashboard-section {
+.admin-home .box-logo {
+  flex: 0 0 33.333%;
+  max-width: 64rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: #0867db;
+}
+
+.admin-home .a-logo {
+  display: block;
+  width: min(34rem, 100%);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.admin-home .dashboard-section {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: clamp(2rem, 4vh, 4rem) clamp(1.6rem, 4vw, 6rem);
+  border: 0;
   background-color: #f6faff;
-  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-.management-row {
+
+.admin-home .management-row {
   display: grid;
-  /* Make total box (content + padding) equal to viewport height */
-  height: calc(100vh - 9rem); /* 2rem top + 7rem bottom padding */
-  padding: 2rem 6rem 7rem;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 5rem;
-  row-gap: 7rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(9rem, 14rem);
+  gap: clamp(1.6rem, 3.5vh, 4rem) clamp(1.6rem, 3vw, 5rem);
+  width: 100%;
+  max-width: 120rem;
+  margin: 0 auto;
 }
-.management-box {
-  height: 14rem;
+
+.admin-home .management-row > a {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+.admin-home .management-box {
+  height: 100%;
+  min-height: 9rem;
   background-color: #ffffff;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2rem;
-  padding: 0 1rem;
+  text-align: center;
+  font-size: clamp(1.4rem, 1.55vw, 2rem);
+  line-height: 1.25;
+  padding: 1rem 1.2rem;
   font-weight: 600;
   color: #0867db;
   font-family: "Montserrat", sans-serif;
   box-shadow: rgba(8, 103, 219, 0.1) 0px 10px 15px -3px,
     rgba(8, 103, 219, 0.2) 0px 4px 6px -2px;
-
-  transition: all 0.4s;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
 }
-.management-box:hover {
+
+.admin-home .management-box p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-home .management-box:hover {
   background-color: #0867db;
   color: #fff;
   cursor: pointer;
-  transform: translateY(-1.2rem);
+  transform: translateY(-0.6rem);
+}
+
+.admin-home .assigned-modules {
+  width: 100%;
+  max-width: 120rem;
+  margin: 1.8rem auto 0;
+  color: #5f748d;
+  font-weight: 600;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+/* Landscape tablet / small laptop */
+@media (max-width: 75em) {
+  .admin-home .box-logo {
+    flex-basis: 28%;
+  }
+  .admin-home .management-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(9rem, 12rem);
+  }
+  .admin-home .management-box {
+    font-size: clamp(1.4rem, 2vw, 1.9rem);
+  }
+}
+
+/* Tablet portrait and below: brand panel becomes a top bar */
+@media (max-width: 48em) {
+  .admin-home {
+    flex-direction: column;
+  }
+  .admin-home .box-logo {
+    position: static;
+    flex: 0 0 auto;
+    max-width: none;
+    width: 100%;
+    height: auto;
+    padding: 1.2rem;
+  }
+  .admin-home .a-logo {
+    width: 7.2rem;
+  }
+  .admin-home .dashboard-section {
+    min-height: 0;
+    justify-content: flex-start;
+  }
+  .admin-home .management-row {
+    grid-auto-rows: minmax(9rem, auto);
+  }
+  .admin-home .management-box {
+    font-size: 1.5rem;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 22.5em) {
+  .admin-home .management-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -7,7 +7,7 @@
 }
 
 .tb{
-  margin-top: 130px;
+  margin-top: 24px;
   width: 100%;
   min-width: 1400px;
   display: flex;
@@ -21,7 +21,7 @@
   justify-content: space-between;
   background-color: var(--primary-blue);
   padding: 18px 5px;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
 }
 
 .tr-body{
@@ -67,4 +67,68 @@
   width: 100%;
   margin-top: 30px;
   padding: 0 20px;
+}
+/* Credit sales approval: the flex-based pseudo table squeezed all 12
+   headings into the middle of the page; lay it out as a real table. */
+.legacy-credit-approval .tb-cont {
+  align-items: stretch;
+}
+
+.legacy-credit-approval .tb {
+  display: table;
+  width: 100%;
+  min-width: 118rem;
+  margin-top: 0.4rem;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.legacy-credit-approval .tb .tr-head,
+.legacy-credit-approval .tb .tr-body,
+.legacy-credit-approval .tb .tr-body1 {
+  display: table-row;
+  width: auto;
+  padding: 0;
+}
+
+.legacy-credit-approval .tb .tr-head th {
+  padding: 1.4rem 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: left;
+  white-space: nowrap;
+  background-color: var(--primary-blue);
+  color: #ffffff;
+}
+
+.legacy-credit-approval .tb .tr-head th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.legacy-credit-approval .tb .tr-head th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.legacy-credit-approval .tb td {
+  height: 4.6rem;
+  padding: 0.9rem 1rem;
+  font-size: 1.35rem;
+  color: #1c2c44;
+  vertical-align: middle;
+  border-bottom: 1px solid #e6eef9;
+}
+
+.legacy-credit-approval .tb .tr-body td {
+  background-color: #ffffff;
+}
+
+.legacy-credit-approval .tb .tr-body1 td {
+  background-color: #f6faff;
+}
+
+.legacy-credit-approval .tb .btn1,
+.legacy-credit-approval .tb .btn2 {
+  font-size: 1.2rem;
+  white-space: nowrap;
 }

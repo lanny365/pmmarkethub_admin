@@ -156,7 +156,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
         style={{
           backgroundColor: "white",
           minHeight: "100vh",
-          padding: "30px 50px",
+          padding: "clamp(16px, 3.6vw, 30px) clamp(14px, 3.6vw, 50px)",
         }}
       >
         {/* Header Section */}
@@ -189,7 +189,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
               <p
                 style={{
                   color: "#999",
-                  fontSize: "0.9rem",
+                  fontSize: "1.2rem",
                   margin: "5px 0 0 0",
                 }}
               >
@@ -198,7 +198,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
               <p
                 style={{
                   color: "#999",
-                  fontSize: "0.9rem",
+                  fontSize: "1.2rem",
                   margin: "2px 0 0 0",
                 }}
               >
@@ -288,7 +288,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
           style={{
             border: "2px solid #0d6efd",
             borderRadius: "12px",
-            padding: "50px 60px",
+            padding: "clamp(20px, 4.5vw, 50px) clamp(16px, 4.5vw, 60px)",
             maxWidth: "900px",
             margin: "0 auto",
           }}
@@ -297,8 +297,8 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "40px",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+              gap: "clamp(16px, 3vw, 40px)",
               marginBottom: "35px",
             }}
           >
@@ -307,7 +307,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
                 style={{
                   display: "block",
                   color: "#666",
-                  fontSize: "0.85rem",
+                  fontSize: "1.2rem",
                   marginBottom: "10px",
                   fontWeight: "600",
                   textTransform: "uppercase",
@@ -326,7 +326,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
                     padding: "12px 15px",
                     border: "1.5px solid #ddd",
                     borderRadius: "8px",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     outline: "none",
                     color: "#666",
                   }}
@@ -338,7 +338,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
                 style={{
                   display: "block",
                   color: "#666",
-                  fontSize: "0.85rem",
+                  fontSize: "1.2rem",
                   marginBottom: "10px",
                   fontWeight: "600",
                   textTransform: "uppercase",
@@ -357,7 +357,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
                     padding: "12px 15px",
                     border: "1.5px solid #ddd",
                     borderRadius: "8px",
-                    fontSize: "1rem",
+                    fontSize: "1.4rem",
                     outline: "none",
                     color: "#666",
                   }}
@@ -370,8 +370,8 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "40px",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+              gap: "clamp(16px, 3vw, 40px)",
               marginBottom: "45px",
             }}
           >
@@ -380,7 +380,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
                 style={{
                   display: "block",
                   color: "#666",
-                  fontSize: "0.85rem",
+                  fontSize: "1.2rem",
                   marginBottom: "10px",
                   fontWeight: "600",
                   textTransform: "uppercase",
@@ -410,7 +410,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
                   padding: "12px 15px",
                   border: "1.5px solid #ddd",
                   borderRadius: "8px",
-                  fontSize: "1rem",
+                  fontSize: "1.4rem",
                   outline: "none",
                   backgroundColor: "white",
                   cursor: "pointer",
@@ -438,7 +438,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
                 style={{
                   display: "block",
                   color: "#666",
-                  fontSize: "0.85rem",
+                  fontSize: "1.2rem",
                   marginBottom: "10px",
                   fontWeight: "600",
                   textTransform: "uppercase",
@@ -457,7 +457,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
                   padding: "12px 15px",
                   border: "1.5px solid #ddd",
                   borderRadius: "8px",
-                  fontSize: "1rem",
+                  fontSize: "1.4rem",
                   outline: "none",
                   backgroundColor: "#f8f9fa",
                   color: "#666",
@@ -472,7 +472,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
               style={{
                 display: "block",
                 color: "#666",
-                fontSize: "0.85rem",
+                fontSize: "1.2rem",
                 marginBottom: "10px",
                 fontWeight: "600",
                 textTransform: "uppercase",
@@ -490,7 +490,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
                 padding: "12px 15px",
                 border: "1.5px solid #ddd",
                 borderRadius: "8px",
-                fontSize: "1rem",
+                fontSize: "1.4rem",
                 outline: "none",
                 backgroundColor: "white",
                 cursor: "pointer",
@@ -522,7 +522,7 @@ const GoodsSuppliedDisplay = ({ toggleDisplay }) => {
                 border: "none",
                 borderRadius: "8px",
                 padding: "14px 60px",
-                fontSize: "1rem",
+                fontSize: "1.4rem",
                 fontWeight: "600",
                 cursor: loading ? "not-allowed" : "pointer",
                 letterSpacing: "1px",
@@ -587,7 +587,7 @@ const GoodsSuppliedReport = ({
         backgroundColor: "white",
         zIndex: 10000,
         overflowY: "auto",
-        padding: "30px 50px",
+        padding: "clamp(16px, 3.6vw, 30px) clamp(14px, 3.6vw, 50px)",
       }}
     >
       {/* Header */}
@@ -617,7 +617,7 @@ const GoodsSuppliedReport = ({
               PM MARKET HUB
             </h3>
             <p
-              style={{ color: "#999", fontSize: "0.9rem", margin: "5px 0 0 0" }}
+              style={{ color: "#999", fontSize: "1.2rem", margin: "5px 0 0 0" }}
             >
               64 OCUI ROAD ENUGU-STATE
             </p>
@@ -643,7 +643,7 @@ const GoodsSuppliedReport = ({
               borderRadius: "5px",
               padding: "8px 15px",
               color: "#0d6efd",
-              fontSize: "0.9rem",
+              fontSize: "1.2rem",
               fontWeight: "600",
               cursor: "pointer",
             }}
@@ -658,7 +658,7 @@ const GoodsSuppliedReport = ({
               border: "none",
               borderRadius: "5px",
               padding: "8px 15px",
-              fontSize: "0.9rem",
+              fontSize: "1.2rem",
               fontWeight: "600",
               cursor: "pointer",
             }}
@@ -673,7 +673,7 @@ const GoodsSuppliedReport = ({
               border: "none",
               borderRadius: "5px",
               padding: "8px 15px",
-              fontSize: "0.9rem",
+              fontSize: "1.2rem",
               fontWeight: "600",
               cursor: "pointer",
             }}
@@ -717,7 +717,7 @@ const GoodsSuppliedReport = ({
         <div style={{ display: "flex", gap: "30px", flexWrap: "wrap" }}>
           <div>
             <span
-              style={{ color: "#666", fontSize: "0.9rem", fontWeight: "600" }}
+              style={{ color: "#666", fontSize: "1.2rem", fontWeight: "600" }}
             >
               DATE RANGE:{" "}
             </span>
@@ -728,7 +728,7 @@ const GoodsSuppliedReport = ({
           </div>
           <div>
             <span
-              style={{ color: "#666", fontSize: "0.9rem", fontWeight: "600" }}
+              style={{ color: "#666", fontSize: "1.2rem", fontWeight: "600" }}
             >
               SUPPLIER:{" "}
             </span>
@@ -738,7 +738,7 @@ const GoodsSuppliedReport = ({
           </div>
           <div>
             <span
-              style={{ color: "#666", fontSize: "0.9rem", fontWeight: "600" }}
+              style={{ color: "#666", fontSize: "1.2rem", fontWeight: "600" }}
             >
               TOTAL RECORDS:{" "}
             </span>
@@ -749,7 +749,7 @@ const GoodsSuppliedReport = ({
           {totalValue > 0 && (
             <div>
               <span
-                style={{ color: "#666", fontSize: "0.9rem", fontWeight: "600" }}
+                style={{ color: "#666", fontSize: "1.2rem", fontWeight: "600" }}
               >
                 TOTAL VALUE:{" "}
               </span>
@@ -760,7 +760,7 @@ const GoodsSuppliedReport = ({
           )}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <span style={{ color: "#666", fontWeight: "600", fontSize: "1rem" }}>
+          <span style={{ color: "#666", fontWeight: "600", fontSize: "1.4rem" }}>
             {supplierName || "All Suppliers"}
           </span>
           <svg
@@ -878,7 +878,7 @@ const GoodsSuppliedReport = ({
                     <p
                       style={{
                         color: "#999",
-                        fontSize: "1rem",
+                        fontSize: "1.4rem",
                         maxWidth: "400px",
                       }}
                     >
@@ -893,7 +893,7 @@ const GoodsSuppliedReport = ({
                         border: "none",
                         borderRadius: "5px",
                         padding: "10px 25px",
-                        fontSize: "1rem",
+                        fontSize: "1.4rem",
                         fontWeight: "600",
                         cursor: "pointer",
                         marginTop: "10px",
@@ -1002,7 +1002,7 @@ const GoodsSuppliedReport = ({
               background: "transparent",
               border: "none",
               color: "#0d6efd",
-              fontSize: "1.1rem",
+              fontSize: "1.4rem",
               fontWeight: "600",
               cursor: "pointer",
             }}
@@ -1014,7 +1014,7 @@ const GoodsSuppliedReport = ({
               background: "transparent",
               border: "none",
               color: "#0d6efd",
-              fontSize: "1.1rem",
+              fontSize: "1.4rem",
               fontWeight: "600",
               cursor: "pointer",
             }}

@@ -145,7 +145,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
         backgroundColor: "white",
         zIndex: 10000,
         overflowY: "auto",
-        padding: "30px 50px",
+        padding: "clamp(16px, 3.6vw, 30px) clamp(14px, 3.6vw, 50px)",
       }}
     >
       {/* Header */}
@@ -201,7 +201,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
       >
         <label
           htmlFor="opening-stock-branch"
-          style={{ fontWeight: 700, color: "#274b78", fontSize: "0.9rem" }}
+          style={{ fontWeight: 700, color: "#274b78", fontSize: "1.2rem" }}
         >
           Branch
         </label>
@@ -215,7 +215,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
             padding: "10px 14px",
             border: "1.5px solid #c6daf7",
             borderRadius: "8px",
-            fontSize: "0.95rem",
+            fontSize: "1.3rem",
             background: "white",
             color: "#274b78",
             cursor: "pointer",
@@ -229,7 +229,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
           ))}
         </select>
         {branchesLoading && (
-          <span style={{ color: "#5c7ba6", fontSize: "0.85rem" }}>Loading branches…</span>
+          <span style={{ color: "#5c7ba6", fontSize: "1.2rem" }}>Loading branches…</span>
         )}
       </div>
 
@@ -237,7 +237,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
       {loading && (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "60vh", gap: "20px" }}>
           <div style={{ width: "50px", height: "50px", border: "4px solid #e9ecef", borderTop: "4px solid #0d6efd", borderRadius: "50%", animation: "spin 1s linear infinite" }}></div>
-          <p style={{ color: "#0d6efd", fontSize: "1.1rem", fontWeight: "500" }}>
+          <p style={{ color: "#0d6efd", fontSize: "1.4rem", fontWeight: "500" }}>
             Loading opening stock data...
           </p>
           <style>{`
@@ -268,7 +268,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
               border: "none",
               borderRadius: "6px",
               cursor: "pointer",
-              fontSize: "1rem",
+              fontSize: "1.4rem",
               fontWeight: "600"
             }}
           >
@@ -300,13 +300,13 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
                 <tr style={{ backgroundColor: "#0d6efd", color: "white" }}>
-                  <th style={{ padding: "15px 20px", textAlign: "left", fontWeight: "600", fontSize: "0.95rem" }}>S/N</th>
-                  <th style={{ padding: "15px 20px", textAlign: "left", fontWeight: "600", fontSize: "0.95rem" }}>Product</th>
-                  <th style={{ padding: "15px 20px", textAlign: "left", fontWeight: "600", fontSize: "0.95rem" }}>Product description</th>
-                  <th style={{ padding: "15px 20px", textAlign: "center", fontWeight: "600", fontSize: "0.95rem" }}>Price</th>
-                  <th style={{ padding: "15px 20px", textAlign: "center", fontWeight: "600", fontSize: "0.95rem" }}>Quantity</th>
-                  <th style={{ padding: "15px 20px", textAlign: "left", fontWeight: "600", fontSize: "0.95rem" }}>Category</th>
-                  <th style={{ padding: "15px 20px", textAlign: "left", fontWeight: "600", fontSize: "0.95rem" }}>Sub-category</th>
+                  <th style={{ padding: "15px 20px", textAlign: "left", fontWeight: "600", fontSize: "1.3rem" }}>S/N</th>
+                  <th style={{ padding: "15px 20px", textAlign: "left", fontWeight: "600", fontSize: "1.3rem" }}>Product</th>
+                  <th style={{ padding: "15px 20px", textAlign: "left", fontWeight: "600", fontSize: "1.3rem" }}>Product description</th>
+                  <th style={{ padding: "15px 20px", textAlign: "center", fontWeight: "600", fontSize: "1.3rem" }}>Price</th>
+                  <th style={{ padding: "15px 20px", textAlign: "center", fontWeight: "600", fontSize: "1.3rem" }}>Quantity</th>
+                  <th style={{ padding: "15px 20px", textAlign: "left", fontWeight: "600", fontSize: "1.3rem" }}>Category</th>
+                  <th style={{ padding: "15px 20px", textAlign: "left", fontWeight: "600", fontSize: "1.3rem" }}>Sub-category</th>
                 </tr>
               </thead>
               <tbody>
@@ -321,7 +321,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
                         <h3 style={{ color: "#666", fontSize: "1.5rem", margin: 0 }}>
                           No Opening Stock Found
                         </h3>
-                        <p style={{ color: "#999", fontSize: "1rem", maxWidth: "400px", margin: 0 }}>
+                        <p style={{ color: "#999", fontSize: "1.4rem", maxWidth: "400px", margin: 0 }}>
                           There are no opening stock records available in the system.
                         </p>
                       </div>
@@ -384,7 +384,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
                   border: "none",
                   borderRadius: "6px",
                   cursor: currentPage === 1 ? "not-allowed" : "pointer",
-                  fontSize: "1rem",
+                  fontSize: "1.4rem",
                   fontWeight: "600"
                 }}
               >
@@ -406,7 +406,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
                         border: currentPage === page ? "none" : "2px solid #0d6efd",
                         borderRadius: "6px",
                         cursor: "pointer",
-                        fontSize: "1rem",
+                        fontSize: "1.4rem",
                         fontWeight: "600",
                         minWidth: "45px"
                       }}
@@ -427,7 +427,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
                   border: "none",
                   borderRadius: "6px",
                   cursor: currentPage === totalPages ? "not-allowed" : "pointer",
-                  fontSize: "1rem",
+                  fontSize: "1.4rem",
                   fontWeight: "600"
                 }}
               >
@@ -444,7 +444,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
                   background: "transparent",
                   border: "none",
                   color: "#0d6efd",
-                  fontSize: "1.1rem",
+                  fontSize: "1.4rem",
                   fontWeight: "600",
                   cursor: "not-allowed",
                   opacity: 0.5
@@ -458,7 +458,7 @@ const OpeningStockReport = ({ toggleReportOrModal }) => {
                   background: "transparent",
                   border: "none",
                   color: "#0d6efd",
-                  fontSize: "1.1rem",
+                  fontSize: "1.4rem",
                   fontWeight: "600",
                   cursor: "not-allowed",
                   opacity: 0.5

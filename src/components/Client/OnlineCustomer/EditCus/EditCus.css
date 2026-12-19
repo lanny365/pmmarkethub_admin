@@ -78,7 +78,7 @@ body.product_active-modal {
 
 .edit-cus-box_grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   background-color: white;
   gap: 6rem;
 }
@@ -106,7 +106,7 @@ body.product_active-modal {
 .cus-upload {
   border: 1px dashed #0867db;
   text-align: center;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .cus-edit-save {

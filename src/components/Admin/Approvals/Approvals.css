@@ -81,7 +81,7 @@
   border: 1px solid #b9d6ff;
   background: #ffffff;
   box-shadow: 0 12px 28px rgba(8, 47, 105, 0.06);
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: #17355d;
 }
@@ -105,7 +105,7 @@
 .admin-approval-category-title {
   margin: 0 0 0.9rem;
   color: #17355d;
-  font-size: 1.05rem;
+  font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -129,7 +129,7 @@
   border: 1px solid #f6c453;
   background: #fff8e6;
   color: #7a5300;
-  font-size: 0.88rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 
@@ -141,7 +141,7 @@
   padding: 0.45rem 0.9rem;
   border-radius: 10px;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   cursor: pointer;
 }
 
@@ -187,7 +187,7 @@
 
 @media (max-width: 560px) {
   .admin-approvals-page .admin-approval-live-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

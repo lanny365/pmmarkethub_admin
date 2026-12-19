@@ -100,7 +100,7 @@
 .queue-meta {
   margin: 0;
   color: #57749f;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
 .queue-summary {
@@ -128,11 +128,11 @@
 
 .summary-card strong {
   display: block;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .summary-card span {
-  font-size: 0.78rem;
+  font-size: 1.25rem;
   text-transform: uppercase;
   color: #5e7fae;
 }
@@ -150,7 +150,7 @@
 
 .queue-row {
   display: grid;
-  grid-template-columns: 70px 1fr 200px 120px;
+  grid-template-columns: 70px minmax(0, 1fr) 200px 120px;
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
@@ -179,7 +179,7 @@
 
 .queue-main h4 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.3rem;
   color: #1a4276;
 }
 
@@ -275,7 +275,7 @@
 
 @media (max-width: 860px) {
   .queue-row {
-    grid-template-columns: 60px 1fr;
+    grid-template-columns: 60px minmax(0, 1fr);
   }
 
   .queue-time {
@@ -286,4 +286,92 @@
     width: 100%;
     grid-column: span 2;
   }
+}
+
+/* ---- /queues and /chat top bar (NavQueues / NavChat) ----
+   .nav-bar-que had no rules at all, so the white title and log-out button
+   sat on the page background and were invisible. */
+.nav-bar-que {
+  background: linear-gradient(135deg, #0a56b5 0%, #0867db 52%, #2d8dff 100%);
+  width: min(96%, 1380px);
+  margin: 1.4rem auto 0;
+  padding: 0.9rem 1.5rem;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 20px 46px rgba(8, 47, 105, 0.2);
+}
+
+.nav-bar-que > div > .d-flex {
+  gap: 1.2rem;
+}
+
+.nav-bar-que h1 {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  text-align: center;
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.nav-bar-que .care-logo {
+  width: 52px;
+  height: 52px;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+.nav-bar-que .logout-btn-size {
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .nav-bar-que {
+    width: calc(100% - 20px);
+    margin-top: 10px;
+    padding: 0.7rem 1rem;
+    border-radius: 18px;
+  }
+
+  .nav-bar-que .care-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav-bar-que .logout-btn-size {
+    font-size: 1.3rem;
+    padding: 0.8rem 1.1rem;
+    border-radius: 12px;
+  }
+}
+
+/* Base text size for this screen: the app sets html{font-size:62.5%}, so any
+   text without its own size inherited 10px from <body>. */
+.queue-page {
+  font-size: 1.4rem;
+}
+
+/* Summary tiles had a 180px minimum each, which pushed the second tile out of
+   the card on phones. */
+.queue-summary {
+  grid-template-columns: repeat(2, minmax(0, 240px));
+}
+
+.queue-summary .summary-card {
+  min-width: 0;
+}
+
+.queue-header-left {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.queue-header {
+  flex-wrap: wrap;
+}
+
+.queue-header h2 {
+  font-size: 1.6rem;
 }

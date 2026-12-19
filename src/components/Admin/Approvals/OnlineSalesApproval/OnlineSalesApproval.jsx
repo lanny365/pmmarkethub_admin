@@ -113,7 +113,7 @@ const OnlineSalesApproval = () => {
   };
 
   return (
-    <div className="admin-container">
+    <div className="admin-container legacy-approval-page">
       <AdminNav />
       <div className="tb-cont">
         {error && (

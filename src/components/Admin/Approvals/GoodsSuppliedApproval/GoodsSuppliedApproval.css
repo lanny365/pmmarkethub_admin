@@ -85,7 +85,7 @@
 
 .goods-supplied-table-header {
   display: grid;
-  grid-template-columns: 0.5fr 1fr 1.5fr 1fr 1fr 1.5fr;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
   background-color: #0867db;
   color: white;
   font-weight: 700;
@@ -112,7 +112,7 @@
 
 .goods-supplied-table-row {
   display: grid;
-  grid-template-columns: 0.5fr 1fr 1.5fr 1fr 1fr 1.5fr;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
   border-bottom: 1px solid #e0e0e0;
   transition: background-color 0.2s;
 }
@@ -214,7 +214,7 @@
   
   .goods-supplied-table-header,
   .goods-supplied-table-row {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     min-width: 800px;
   }
   

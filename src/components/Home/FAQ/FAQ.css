@@ -71,7 +71,7 @@
 }
 
 .faq-answer p {
-  font-size: 1rem;
+  font-size: 1.3rem;
   line-height: 1.6;
   color: #666666;
   font-family: "Montserrat", sans-serif;
@@ -90,7 +90,7 @@
   
   .faq-question {
     padding: 20px;
-    font-size: 1.1rem;
+    font-size: 1.3rem;
   }
   
   .faq-item.open .faq-answer {

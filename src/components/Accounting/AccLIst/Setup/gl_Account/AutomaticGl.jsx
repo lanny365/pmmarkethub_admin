@@ -234,7 +234,7 @@ const AutomaticGl = () => {
           </div>
 
           <div className="chart-account-select-table-box account-details-table-box">
-            <table className="chart-acc-select-table account-details-table">
+            <table className="chart-acc-select-table account-details-table automatic-gl-table">
               <thead>
                 <tr>
                   <th>S/N</th>

@@ -51,3 +51,115 @@
     border-radius: 8px;
   }
 }
+
+/* ---- Client Bootstrap-form modals (Credit threshold, Customer credit report,
+   One-off report, Loan recovery report). With html{font-size:62.5%} the
+   Bootstrap controls rendered at 10px with ~26px-high inputs. Scoped to the
+   .client-bs-modal wrapper added on those four modals only. ---- */
+.client-bs-modal {
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: #1f3350;
+}
+
+.client-bs-modal h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0b3d7a;
+}
+
+.client-bs-modal h5 {
+  font-size: 1.6rem;
+}
+
+.client-bs-modal h6 {
+  font-size: 1.6rem;
+}
+
+.client-bs-modal .form-label {
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.client-bs-modal .form-control,
+.client-bs-modal .form-select {
+  min-height: 42px;
+  padding: 0.7rem 1.1rem;
+  font-size: 1.4rem;
+  border-radius: 8px;
+}
+
+.client-bs-modal .form-select {
+  padding-right: 3.2rem;
+}
+
+.client-bs-modal .btn {
+  min-height: 42px;
+  padding: 0.7rem 1.4rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.client-bs-modal .btn.btn-sm {
+  min-height: 34px;
+  padding: 0.5rem 1.1rem;
+  font-size: 1.3rem;
+}
+
+.client-bs-modal .btn-close {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.client-bs-modal .alert,
+.client-bs-modal .card,
+.client-bs-modal .list-group-item,
+.client-bs-modal .form-check-label {
+  font-size: 1.4rem;
+}
+
+.client-bs-modal small,
+.client-bs-modal .small,
+.client-bs-modal .form-text {
+  font-size: 1.25rem;
+}
+
+.client-bs-modal .table {
+  font-size: 1.3rem;
+}
+
+.client-bs-modal .table th,
+.client-bs-modal .table td {
+  padding: 0.8rem 1rem;
+  vertical-align: middle;
+}
+
+.client-bs-modal .table-responsive,
+.client-bs-modal .table-wrap {
+  overflow-x: auto;
+}
+
+@media (max-width: 575.98px) {
+  .client-bs-modal > div {
+    padding: 1.2rem !important;
+  }
+
+  .client-bs-modal .p-3 {
+    padding: 0.6rem !important;
+  }
+}
+
+/* ---- Customer ledger modal: the embedded Balance Enquiry container is
+   capped at 1120px but this modal is 1200px wide, which left a dead strip
+   down the right-hand side. Let it fill the modal. ---- */
+.client-ledger-modal .be-shell {
+  border-radius: inherit;
+}
+
+.client-ledger-modal .be-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}

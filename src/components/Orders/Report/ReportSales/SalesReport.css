@@ -109,7 +109,7 @@
 
 .filter-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem;
   margin-bottom: 2rem;
 }
@@ -227,7 +227,7 @@
 
 .radio-options {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
   margin-bottom: 2.5rem;
 }
@@ -255,7 +255,7 @@
 
 .radio-label span {
   text-transform: uppercase;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   letter-spacing: 0.2px;
 }
 
@@ -375,7 +375,7 @@
   padding: 1.2rem 1rem;
   text-align: center;
   font-weight: 700;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: #ffffff;
   border-right: 1px solid rgba(255, 255, 255, 0.2);
@@ -422,11 +422,11 @@
 /* Responsive Design */
 @media (max-width: 1200px) {
   .filter-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .radio-options {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -442,11 +442,11 @@
   }
 
   .filter-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .radio-options {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .results-actions {
@@ -861,7 +861,7 @@
 }
 
 .results-table td {
-  font-size: 1rem;
+  font-size: 1.4rem;
   padding: 0.85rem 0.7rem;
 }
 
@@ -917,7 +917,7 @@
 
 .sales-report-container .filter-group label {
   color: #3f628f;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
@@ -969,21 +969,79 @@
 
 .sales-report-container .date-input,
 .sales-report-container .select-input {
-  font-size: 1rem;
+  font-size: 1.4rem;
   padding-top: 0.8rem;
   padding-bottom: 0.8rem;
 }
 
 .sales-report-container .all-checkbox label {
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .sales-report-container .display-btn {
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   padding: 1rem 1.2rem;
 }
 
 .sales-report-container .radio-label:has(input:checked) {
   border-color: #0f6fe0;
   box-shadow: 0 0 0 2px rgba(15, 111, 224, 0.12);
+}
+
+/* ---- Layout fixes (responsive pass) — sales report generator ---- */
+/* "Cal" is a text stand-in for an icon and collided with the typed date. */
+.sales-report-container .calendar-icon {
+  display: none;
+}
+.sales-report-container .date-input {
+  padding-left: 1.2rem;
+}
+.sales-report-container input::placeholder {
+  font-size: inherit;
+  font-weight: 400;
+}
+.sales-report-container .filter-group label {
+  font-size: 1.2rem;
+}
+.sales-report-container .display-options-title {
+  white-space: nowrap;
+  font-size: clamp(1.4rem, 1.6vw, 1.8rem);
+}
+.sales-report-container .sales-report-header {
+  gap: 1rem;
+}
+.sales-report-container .sales-report-header h1 {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+@media (max-width: 576px) {
+  /* keep title, branch chip and close button on one tidy block */
+  .sales-report-container .sales-report-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 1.2rem 1.4rem;
+    text-align: left;
+  }
+  .sales-report-container .sales-report-header h1 {
+    font-size: 1.6rem;
+    flex: 1 1 60%;
+    order: 1;
+  }
+  .sales-report-container .sales-report-header .header-icons {
+    width: auto;
+    order: 2;
+    margin-left: auto;
+  }
+  .sales-report-container .sales-report-header > div:not(.header-icons) {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+  }
+  .sales-report-container .filter-section {
+    margin: 1rem;
+    padding: 1.2rem;
+  }
 }

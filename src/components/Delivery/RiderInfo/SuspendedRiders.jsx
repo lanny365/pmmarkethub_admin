@@ -61,7 +61,7 @@ const UnsuspendModal = ({ isOpen, onClose, onConfirm, riderName }) => {
         </h3>
         
         <p style={{
-          fontSize: "1rem",
+          fontSize: "1.3rem",
           color: "#666",
           marginBottom: "20px",
         }}>
@@ -71,7 +71,7 @@ const UnsuspendModal = ({ isOpen, onClose, onConfirm, riderName }) => {
         <div style={{ marginBottom: "20px" }}>
           <label style={{
             display: "block",
-            fontSize: "0.9rem",
+            fontSize: "1.3rem",
             fontWeight: 600,
             color: "#495057",
             marginBottom: "8px",
@@ -91,7 +91,7 @@ const UnsuspendModal = ({ isOpen, onClose, onConfirm, riderName }) => {
               padding: "12px",
               border: `1px solid ${error ? "#dc3545" : "#ced4da"}`,
               borderRadius: "6px",
-              fontSize: "0.95rem",
+              fontSize: "1.3rem",
               fontFamily: "inherit",
               resize: "vertical",
               outline: "none",
@@ -100,7 +100,7 @@ const UnsuspendModal = ({ isOpen, onClose, onConfirm, riderName }) => {
           {error && (
             <p style={{
               color: "#dc3545",
-              fontSize: "0.85rem",
+              fontSize: "1.25rem",
               marginTop: "5px",
             }}>
               {error}
@@ -121,7 +121,7 @@ const UnsuspendModal = ({ isOpen, onClose, onConfirm, riderName }) => {
               color: "white",
               border: "none",
               borderRadius: "6px",
-              fontSize: "0.95rem",
+              fontSize: "1.3rem",
               fontWeight: 500,
               cursor: "pointer",
             }}
@@ -137,7 +137,7 @@ const UnsuspendModal = ({ isOpen, onClose, onConfirm, riderName }) => {
               color: "white",
               border: "none",
               borderRadius: "6px",
-              fontSize: "0.95rem",
+              fontSize: "1.3rem",
               fontWeight: 500,
               cursor: loading ? "not-allowed" : "pointer",
               opacity: loading ? 0.7 : 1,

@@ -512,7 +512,7 @@ const LoanPayment = ({ toggleLPayModal, selectedAccountNumber = "" }) => {
                                 <div style={{ fontWeight: "600", color: "#2c3e50" }}>
                                   {customer?.accountNumber || customer?.accountNo}
                                 </div>
-                                <div style={{ fontSize: "0.9rem", color: "#666" }}>
+                                <div style={{ fontSize: "1.3rem", color: "#666" }}>
                                   {customer?.customerName || customer?.accountName}
                                 </div>
                               </div>
@@ -524,7 +524,7 @@ const LoanPayment = ({ toggleLPayModal, selectedAccountNumber = "" }) => {
                   ) : (
                     <div className='lp-customer-selected-card'>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-                        <h5 style={{ margin: 0, fontSize: "1rem", fontWeight: "600", color: "#2c3e50" }}>
+                        <h5 style={{ margin: 0, fontSize: "1.4rem", fontWeight: "600", color: "#2c3e50" }}>
                           ✓ Customer Selected
                         </h5>
                         <button
@@ -532,7 +532,7 @@ const LoanPayment = ({ toggleLPayModal, selectedAccountNumber = "" }) => {
                           onClick={handleClearCustomer}
                           style={{
                             padding: "6px 12px",
-                            fontSize: "0.85rem",
+                            fontSize: "1.2rem",
                             border: "1px solid #007bff",
                             backgroundColor: "transparent",
                             color: "#007bff",
@@ -552,9 +552,9 @@ const LoanPayment = ({ toggleLPayModal, selectedAccountNumber = "" }) => {
                           padding: "12px",
                         }}
                       >
-                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "12px" }}>
                           <div>
-                            <div style={{ fontSize: "0.85rem", color: "#666", marginBottom: "4px" }}>
+                            <div style={{ fontSize: "1.2rem", color: "#666", marginBottom: "4px" }}>
                               Account Number
                             </div>
                             <div style={{ fontWeight: "600", color: "#2c3e50" }}>
@@ -562,7 +562,7 @@ const LoanPayment = ({ toggleLPayModal, selectedAccountNumber = "" }) => {
                             </div>
                           </div>
                           <div>
-                            <div style={{ fontSize: "0.85rem", color: "#666", marginBottom: "4px" }}>
+                            <div style={{ fontSize: "1.2rem", color: "#666", marginBottom: "4px" }}>
                               Customer Name
                             </div>
                             <div style={{ fontWeight: "600", color: "#2c3e50" }}>
@@ -571,7 +571,7 @@ const LoanPayment = ({ toggleLPayModal, selectedAccountNumber = "" }) => {
                           </div>
                           {walletCustomerEmail && (
                             <div>
-                              <div style={{ fontSize: "0.85rem", color: "#666", marginBottom: "4px" }}>
+                              <div style={{ fontSize: "1.2rem", color: "#666", marginBottom: "4px" }}>
                                 Email
                               </div>
                               <div style={{ fontWeight: "500", color: "#555" }}>

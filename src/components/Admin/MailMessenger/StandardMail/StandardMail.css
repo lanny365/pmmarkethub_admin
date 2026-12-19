@@ -8,7 +8,7 @@
   min-height: 80vh;
   padding: 20px 60px;
   gap: 20px;
-  margin-top: 90px;
+  margin-top: 24px;
   font-family: "Montserrat", sans-serif;
 }
 
@@ -205,4 +205,39 @@
   background-color: #ccc;
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+/* Fluid gutters so the card keeps its shape from phone to wide desktop */
+.standard-mail-parent {
+  padding: 20px clamp(12px, 4vw, 60px);
+}
+
+.standard-mail-card-full {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .standard-mail-form,
+  .standard-mail-options-container,
+  .standard-mail-detail {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .standard-mail-parent .standard-attachment-controls {
+    flex-wrap: wrap;
+  }
+
+  .standard-mail-parent .standard-attachment-box {
+    width: 100%;
+  }
+
+  .standard-mail-parent .standard-send-btn {
+    width: 100%;
+    padding: 14px 20px;
+  }
 }

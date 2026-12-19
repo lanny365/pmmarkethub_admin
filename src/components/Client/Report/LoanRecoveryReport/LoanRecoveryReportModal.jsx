@@ -9,7 +9,7 @@ const LoanRecoveryReportModal = ({ isOpen, toggleModal }) => {
     <div className="Csh_modal">
       <div className="Csh_modal_overlay" onClick={toggleModal} />
       <div
-        className="Csh_modal_content"
+        className="Csh_modal_content client-bs-modal"
         style={{
           maxWidth: "min(1200px, 96vw)",
           width: "100%",

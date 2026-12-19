@@ -59,13 +59,13 @@
 
 .agreement-item {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 280px minmax(0, 1fr);
   gap: 2rem;
   align-items: center;
 }
 
 .agreement-label {
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 500;
   color: #555;
   text-transform: uppercase;
@@ -73,7 +73,7 @@
 }
 
 .agreement-value {
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 600;
   color: #666;
   text-transform: uppercase;
@@ -89,7 +89,7 @@
 
 .agreement-close-button {
   padding: 0.8rem 3.5rem;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 600;
   text-transform: uppercase;
   background-color: #0867db;
@@ -152,16 +152,16 @@
   }
 
   .agreement-item {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
   }
 
   .agreement-label {
-    font-size: 0.8rem;
+    font-size: 1.2rem;
   }
 
   .agreement-value {
-    font-size: 0.9rem;
+    font-size: 1.3rem;
   }
 
   .agreement-title {

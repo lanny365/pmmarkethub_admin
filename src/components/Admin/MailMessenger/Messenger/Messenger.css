@@ -8,7 +8,7 @@
 .messenger-shell {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 136px 28px 36px;
+  padding: 28px 28px 36px;
 }
 
 .messenger-shell.standalone {
@@ -55,7 +55,7 @@
   border-radius: 16px;
   border: none;
   text-decoration: none;
-  font-size: 0.94rem;
+  font-size: 1.2rem;
   font-weight: 800;
   cursor: pointer;
   transition: transform 0.2s ease, opacity 0.2s ease;
@@ -117,7 +117,7 @@
 }
 
 .messenger-picker-label {
-  font-size: 0.79rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -141,7 +141,7 @@
 
 .messenger-section-title {
   margin: 0 0 12px;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -195,7 +195,7 @@
 
 .messenger-contact-preview {
   margin-top: 6px;
-  font-size: 0.9rem;
+  font-size: 1.2rem;
   line-height: 1.5;
 }
 
@@ -229,7 +229,7 @@
   border-radius: 16px;
   background: #eef4ff;
   color: #1f63cf;
-  font-size: 0.84rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
@@ -267,13 +267,13 @@
 .messenger-bubble p {
   margin: 0;
   line-height: 1.55;
-  font-size: 0.94rem;
+  font-size: 1.2rem;
 }
 
 .messenger-bubble time {
   display: block;
   margin-top: 7px;
-  font-size: 0.74rem;
+  font-size: 1.2rem;
   opacity: 0.82;
 }
 
@@ -315,7 +315,7 @@
 
 @media (max-width: 1120px) {
   .messenger-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .messenger-main {
@@ -325,7 +325,7 @@
 
 @media (max-width: 760px) {
   .messenger-shell {
-    padding: 120px 16px 24px;
+    padding: 20px 16px 24px;
   }
 
   .messenger-shell.standalone {
@@ -356,4 +356,11 @@
   .messenger-bubble {
     max-width: 100%;
   }
+}
+
+.messenger-page .messenger-empty,
+.messenger-page .messenger-sidebar p,
+.messenger-page .messenger-main-header p,
+.messenger-page .messenger-topbar-copy p {
+  line-height: 1.45;
 }

@@ -27,52 +27,52 @@
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
   margin-bottom: 1.5rem;
 }
 
-.form-group {
+.stock-detail-container .form-group {
   display: flex;
   flex-direction: column;
 }
 
-.form-group.full-width {
+.stock-detail-container .form-group.full-width {
   grid-column: 1 / -1;
 }
 
-.form-group label {
+.stock-detail-container .form-group label {
   margin-bottom: 0.5rem;
   font-weight: 500;
   color: #333;
   text-transform: capitalize;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
+.stock-detail-container .form-group input,
+.stock-detail-container .form-group select,
+.stock-detail-container .form-group textarea {
   padding: 0.75rem;
   border: 1px solid #ddd;
   border-radius: 4px;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-family: inherit;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+.stock-detail-container .form-group input:focus,
+.stock-detail-container .form-group select:focus,
+.stock-detail-container .form-group textarea:focus {
   outline: none;
   border-color: #0867db;
   box-shadow: 0 0 0 2px rgba(8, 103, 219, 0.1);
 }
 
-.form-group input:disabled,
-.form-group select:disabled {
+.stock-detail-container .form-group input:disabled,
+.stock-detail-container .form-group select:disabled {
   background-color: #f5f5f5;
   cursor: not-allowed;
 }
 
-.form-group textarea {
+.stock-detail-container .form-group textarea {
   resize: vertical;
   min-height: 100px;
 }
@@ -89,7 +89,7 @@
   padding: 0.75rem 2rem;
   border: none;
   border-radius: 4px;
-  font-size: 1rem;
+  font-size: 1.3rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -122,26 +122,26 @@
 .error-message {
   text-align: center;
   padding: 3rem;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
 }
 
 .error-message {
   color: #dc3545;
 }
 
-.alert {
+.stock-detail-container .alert {
   padding: 1rem;
   border-radius: 4px;
   margin-bottom: 1rem;
 }
 
-.alert-danger {
+.stock-detail-container .alert-danger {
   background-color: #f8d7da;
   color: #721c24;
   border: 1px solid #f5c6cb;
 }
 
-.alert-success {
+.stock-detail-container .alert-success {
   background-color: #d4edda;
   color: #155724;
   border: 1px solid #c3e6cb;
@@ -174,7 +174,7 @@
 }
 
 /* Adjust Quantity Modal */
-.modal-overlay {
+.stock-detail-container .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -187,7 +187,7 @@
   z-index: 1000;
 }
 
-.modal-content {
+.stock-detail-container .modal-content {
   background: white;
   border-radius: 8px;
   padding: 0;
@@ -197,7 +197,7 @@
   overflow-y: auto;
 }
 
-.modal-header {
+.stock-detail-container .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -205,12 +205,12 @@
   border-bottom: 1px solid #ddd;
 }
 
-.modal-header h3 {
+.stock-detail-container .modal-header h3 {
   margin: 0;
   font-size: 1.5rem;
 }
 
-.modal-close {
+.stock-detail-container .modal-close {
   background: none;
   border: none;
   font-size: 2rem;
@@ -222,24 +222,24 @@
   height: 30px;
 }
 
-.modal-close:hover {
+.stock-detail-container .modal-close:hover {
   color: #000;
 }
 
-.modal-body {
+.stock-detail-container .modal-body {
   padding: 1.5rem;
 }
 
-.modal-body p {
+.stock-detail-container .modal-body p {
   margin-bottom: 1rem;
 }
 
-.modal-body .text-muted {
+.stock-detail-container .modal-body .text-muted {
   color: #666;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
-.modal-footer {
+.stock-detail-container .modal-footer {
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
@@ -247,20 +247,20 @@
   border-top: 1px solid #ddd;
 }
 
-.modal-footer button {
+.stock-detail-container .modal-footer button {
   padding: 0.5rem 1.5rem;
   border: none;
   border-radius: 4px;
-  font-size: 1rem;
+  font-size: 1.3rem;
   cursor: pointer;
 }
 
-.modal-footer .btn-secondary {
+.stock-detail-container .modal-footer .btn-secondary {
   background-color: #6c757d;
   color: white;
 }
 
-.modal-footer .btn-secondary:hover {
+.stock-detail-container .modal-footer .btn-secondary:hover {
   background-color: #5a6268;
 }
 
@@ -276,7 +276,7 @@
   }
 
   .form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .form-actions {
@@ -287,8 +287,13 @@
     width: 100%;
   }
 
-  .modal-content {
+  .stock-detail-container .modal-content {
     width: 95%;
   }
 }
 
+/* === INV-RESPONSIVE-FIX START (scoped layout/readability overrides) === */
+.stock-detail-container .btn {
+  font-size: 1.3rem;
+}
+/* === INV-RESPONSIVE-FIX END === */

@@ -79,7 +79,7 @@
   /* WHY COMPONENT */
   /**************************/
   .grid-cols {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   /**************************/
@@ -147,7 +147,7 @@
   /* WHY COMPONENT */
   /**************************/
   .grid-cols {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /**************************/
@@ -235,7 +235,7 @@
   /**************************/
   .download-box {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .img-download__box {
     width: 100%;

@@ -485,7 +485,7 @@ const InstallOrder = ({ toggleInstallOrdModal }) => {
       background: "transparent",
       color: "#e8f2ff",
       border: "none",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       cursor: "pointer",
       width: "30px",
       height: "30px",
@@ -496,7 +496,7 @@ const InstallOrder = ({ toggleInstallOrdModal }) => {
       transition: "all 0.3s"
     },
     sectionTitle: {
-      fontSize: "1.18rem",
+      fontSize: "1.4rem",
       fontWeight: "700",
       color: "#103b7a",
       margin: "18px 0 12px 0",
@@ -524,7 +524,7 @@ const InstallOrder = ({ toggleInstallOrdModal }) => {
     },
     label: {
       display: "block",
-      fontSize: "0.84rem",
+      fontSize: "1.2rem",
       fontWeight: "700",
       color: "#5e7ca8",
       textTransform: "uppercase",
@@ -536,7 +536,7 @@ const InstallOrder = ({ toggleInstallOrdModal }) => {
       padding: "12px 14px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontFamily: "inherit",
       transition: "border-color 0.2s ease",
       outline: "none",
@@ -547,7 +547,7 @@ const InstallOrder = ({ toggleInstallOrdModal }) => {
       padding: "12px 14px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontFamily: "inherit",
       backgroundColor: "#fff",
       cursor: "pointer"
@@ -557,7 +557,7 @@ const InstallOrder = ({ toggleInstallOrdModal }) => {
       padding: "12px 14px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontFamily: "inherit",
       resize: "vertical",
       minHeight: "80px"
@@ -567,7 +567,7 @@ const InstallOrder = ({ toggleInstallOrdModal }) => {
       padding: "12px 14px",
       border: "1px solid #c8daf1",
       borderRadius: "10px",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       backgroundColor: "#eef5ff",
       color: "#22426f"
     },
@@ -578,7 +578,7 @@ const InstallOrder = ({ toggleInstallOrdModal }) => {
       color: "white",
       border: "none",
       borderRadius: "8px",
-      fontSize: "1rem",
+      fontSize: "1.4rem",
       fontWeight: "700",
       cursor: "pointer",
       transition: "all 0.2s ease",
@@ -594,7 +594,7 @@ const InstallOrder = ({ toggleInstallOrdModal }) => {
       padding: "12px 20px",
       borderRadius: "8px",
       marginBottom: "12px",
-      fontSize: "0.9rem",
+      fontSize: "1.3rem",
       fontWeight: "500",
       textAlign: "center"
     },
@@ -636,12 +636,12 @@ const InstallOrder = ({ toggleInstallOrdModal }) => {
       borderBottom: "1px solid #e5e7eb"
     },
     calculationLabel: {
-      fontSize: "0.8rem",
+      fontSize: "1.2rem",
       fontWeight: "500",
       color: "#6b7280"
     },
     calculationValue: {
-      fontSize: "0.95rem",
+      fontSize: "1.3rem",
       fontWeight: "700",
       color: "#1b5cb8"
     }

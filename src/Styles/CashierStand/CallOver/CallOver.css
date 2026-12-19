@@ -52,7 +52,7 @@ body.product_active-modal {
   border-radius: 18px;
   padding: 2rem;
   background: transparent;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .co-header {
@@ -74,7 +74,7 @@ body.product_active-modal {
   background: #0f6fe0;
   color: #fff;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 1.4rem;
 }
 
 .co-dashboard-link:hover {
@@ -110,7 +110,7 @@ body.product_active-modal {
 .co-subtitle {
   margin: 0;
   color: #506680;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .co-total-chip {
@@ -146,7 +146,7 @@ body.product_active-modal {
   display: inline-block;
   margin-bottom: 0.45rem;
   color: #4d6280;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-weight: 700;
@@ -156,7 +156,7 @@ body.product_active-modal {
 .product-box-inputs {
   width: 100%;
   border-radius: 10px;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   padding: 0.85rem 0.7rem;
   border: 1px solid #bfd0e4;
   background: #fdfefe;
@@ -180,7 +180,7 @@ body.product_active-modal {
   border: none;
   border-radius: 10px;
   padding: 0.8rem 1.2rem;
-  font-size: 0.95rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -212,7 +212,7 @@ body.product_active-modal {
 
 .callOver-table table th {
   text-transform: uppercase;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   letter-spacing: 0.04em;
   color: #5a6e89;
   background: #eef4fb;
@@ -223,7 +223,7 @@ body.product_active-modal {
 .callOver-table td {
   padding: 0.6rem;
   border-bottom: 1px solid #edf2f7;
-  font-size: 1rem;
+  font-size: 1.4rem;
 }
 
 .co-empty-cell {
@@ -242,7 +242,7 @@ body.product_active-modal {
   }
 
   .product-box_grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .co-actions {
@@ -252,4 +252,26 @@ body.product_active-modal {
   .co-fetch-btn {
     width: 100%;
   }
+}
+
+/* ---- Layout fixes (responsive pass) ---- */
+/* The shared .adjust-cancel-btn rule pushes this button 75em off-screen. */
+.co-topbar .call-over-cancel {
+  position: static;
+  left: auto;
+  top: auto;
+  flex: 0 0 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+.co-topbar .cashier-back-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.CO-container input::placeholder {
+  font-size: inherit;
+  font-weight: 400;
 }

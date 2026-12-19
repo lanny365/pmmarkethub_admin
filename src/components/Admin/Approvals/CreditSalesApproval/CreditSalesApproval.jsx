@@ -110,7 +110,7 @@ const CreditSalesApproval = () => {
   };
 
   return (
-    <div className="admin-container">
+    <div className="admin-container legacy-approval-page legacy-credit-approval">
       <AdminNav />
       <div className="tb-cont">
         {error && (

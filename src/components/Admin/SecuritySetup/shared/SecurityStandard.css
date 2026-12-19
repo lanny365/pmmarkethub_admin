@@ -4,16 +4,19 @@
   overflow-y: auto !important;
 }
 
+/* The page scrolls on <html>. The body must not become its own scroll box
+   (overflow other than visible/clip), or the sticky admin top bar sticks to
+   the body instead of the window and scrolls away with the page. */
 body.security-scroll-unlocked {
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
 }
 
 .security-page {
   min-height: 100vh;
   height: auto;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow-x: clip;
+  overflow-y: visible;
   background:
     radial-gradient(circle at top left, rgba(20, 114, 245, 0.16), transparent 26%),
     linear-gradient(180deg, #f4f8ff 0%, #ecf2fa 100%);
@@ -22,7 +25,7 @@ body.security-scroll-unlocked {
 .security-page-main {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 136px 28px 160px;
+  padding: 28px 28px 160px;
 }
 
 .security-hero {
@@ -72,7 +75,7 @@ body.security-scroll-unlocked {
 .security-hero-stat span {
   display: block;
   margin-bottom: 8px;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -217,7 +220,7 @@ body.security-scroll-unlocked {
   align-items: center;
   background: #eef5ff;
   color: #075fc8;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -225,14 +228,14 @@ body.security-scroll-unlocked {
 .security-tool-copy h2 {
   margin: 0;
   color: #14325b;
-  font-size: 1.12rem;
+  font-size: 1.3rem;
   font-weight: 900;
 }
 
 .security-tool-copy p {
   margin: 10px 0 0;
   color: #647890;
-  font-size: 0.9rem;
+  font-size: 1.2rem;
   font-weight: 650;
   line-height: 1.55;
 }
@@ -245,7 +248,7 @@ body.security-scroll-unlocked {
 
 .security-tool-footer span {
   color: #60728a;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 850;
   text-transform: uppercase;
 }
@@ -258,7 +261,7 @@ body.security-scroll-unlocked {
   align-items: center;
   background: #0867db;
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 900;
 }
 
@@ -311,7 +314,7 @@ body.security-scroll-unlocked {
 
 .branch-setup-card .security-field span {
   color: #526781;
-  font-size: 0.73rem;
+  font-size: 1.2rem;
   font-weight: 900;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -332,7 +335,7 @@ body.security-scroll-unlocked {
 
 .branch-form-strip span {
   color: #60728a;
-  font-size: 0.75rem;
+  font-size: 1.2rem;
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -340,7 +343,7 @@ body.security-scroll-unlocked {
 .branch-form-strip strong {
   min-width: 0;
   color: #123b72;
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   font-weight: 900;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -377,7 +380,7 @@ body.security-scroll-unlocked {
   border-radius: 999px;
   background: #edf4ff;
   color: #1f63cf;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
@@ -395,7 +398,7 @@ body.security-scroll-unlocked {
   padding: 14px 16px;
   background: #eef4ff;
   text-align: left;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -453,14 +456,14 @@ body.security-scroll-unlocked {
 .branch-directory-main strong,
 .branch-directory-contact strong {
   color: #17345d;
-  font-size: 0.94rem;
+  font-size: 1.2rem;
   font-weight: 900;
 }
 
 .branch-directory-main span,
 .branch-directory-contact span {
   color: #647890;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.45;
 }
@@ -473,7 +476,7 @@ body.security-scroll-unlocked {
   min-height: 30px;
   border-radius: 999px;
   padding: 0 11px;
-  font-size: 0.76rem;
+  font-size: 1.2rem;
   font-weight: 900;
 }
 
@@ -503,7 +506,7 @@ body.security-scroll-unlocked {
   min-height: 30px;
   border-radius: 999px;
   padding: 0 11px;
-  font-size: 0.74rem;
+  font-size: 1.2rem;
   font-weight: 900;
   text-transform: capitalize;
 }
@@ -538,7 +541,7 @@ body.security-scroll-unlocked {
   border-radius: 12px;
   background: #f2f6ff;
   color: #3554d1;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 600;
   padding: 7px 10px;
   cursor: pointer;
@@ -581,7 +584,7 @@ body.security-scroll-unlocked {
   align-items: center;
   padding: 6px 10px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
@@ -633,7 +636,7 @@ body.security-scroll-unlocked {
   align-items: center;
   gap: 9px;
   padding: 10px 12px;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 800;
   cursor: pointer;
 }
@@ -669,7 +672,7 @@ body.security-scroll-unlocked {
 }
 
 .security-field label {
-  font-size: 0.79rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -678,7 +681,7 @@ body.security-scroll-unlocked {
 
 .security-field-help {
   color: #6f8097;
-  font-size: 0.78rem;
+  font-size: 1.2rem;
   font-weight: 700;
 }
 
@@ -710,7 +713,7 @@ body.security-scroll-unlocked {
   border: none;
   border-radius: 16px;
   padding: 13px 18px;
-  font-size: 0.94rem;
+  font-size: 1.2rem;
   font-weight: 800;
   cursor: pointer;
   transition: transform 0.2s ease, opacity 0.2s ease;
@@ -762,7 +765,7 @@ body.security-scroll-unlocked {
 .security-kv-item span {
   display: block;
   margin-bottom: 8px;
-  font-size: 0.77rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -771,7 +774,7 @@ body.security-scroll-unlocked {
 
 .security-kv-item strong {
   color: #17355d;
-  font-size: 0.98rem;
+  font-size: 1.2rem;
   word-break: break-word;
 }
 
@@ -870,13 +873,13 @@ body.security-scroll-unlocked {
 @media (max-width: 1180px) {
   .security-grid-2,
   .security-grid-3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 760px) {
   .security-page-main {
-    padding: 120px 16px 140px;
+    padding: 20px 16px 140px;
   }
 
   .security-hero {
@@ -885,10 +888,98 @@ body.security-scroll-unlocked {
   }
 
   .security-form-grid.two {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .security-form-grid.three {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Readability pass: card headings matched their 12px helper copy, form
+   controls inherited Bootstrap's 10px, and empty-state rows were cut off
+   when the table scrolled sideways on phones.
+   ------------------------------------------------------------------ */
+.security-hero p {
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+
+.security-card-header h2,
+.security-card-header h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.security-card-header p {
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.security-page .security-input,
+.security-page .security-select,
+.security-page .security-textarea,
+.security-page select,
+.security-page textarea,
+.security-page input:not([type="checkbox"]):not([type="radio"]) {
+  font-size: 1.4rem;
+}
+
+.security-page input::placeholder,
+.security-page textarea::placeholder {
+  font-size: 1.4rem;
+}
+
+.security-page button {
+  font-size: 1.3rem;
+}
+
+.security-note,
+.security-empty,
+.security-table td {
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.security-table td > .security-empty {
+  position: sticky;
+  left: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  .security-table td > .security-empty {
+    width: calc(100vw - 9.6rem);
+    padding: 32px 8px;
+  }
+}
+
+/* Grid/flex children default to min-width:auto, so a card holding a wide
+   table (720px floor) pushed past the viewport instead of scrolling. */
+.security-layout > *,
+.security-page .security-card {
+  min-width: 0;
+}
+
+.security-page .security-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.security-page-main > .security-layout + .security-layout {
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .branch-permission-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .branch-permission-pill {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }

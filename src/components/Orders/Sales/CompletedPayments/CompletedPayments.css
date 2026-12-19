@@ -107,7 +107,7 @@
   background: none;
   border: none;
   color: #e8f2ff;
-  font-size: 1rem;
+  font-size: 1.4rem;
   width: 30px;
   height: 30px;
   display: flex;
@@ -149,7 +149,7 @@
   font-weight: 700;
   color: #5e7ca8;
   margin-bottom: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -159,7 +159,7 @@
   padding: 0.8rem 1rem;
   border: 1px solid #c8daf1;
   border-radius: 10px;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   background-color: white;
   cursor: pointer;
   font-family: inherit;
@@ -173,7 +173,7 @@
 .cmp-pay-body .helper-text {
   display: block;
   margin-top: 0.5rem;
-  font-size: 0.83rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #1b5cb8;
 }
@@ -196,7 +196,7 @@
 
 .cmp-pay-body .order-details-header p {
   margin: 0 0 1rem;
-  font-size: 0.88rem;
+  font-size: 1.2rem;
   color: #5f7598;
   font-weight: 500;
 }
@@ -225,7 +225,7 @@
   gap: 0.3rem;
   padding: 0.35rem 0.9rem;
   border-radius: 20px;
-  font-size: 0.8rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -233,7 +233,7 @@
 
 .cmp-pay-body .customer-type-badge.small {
   padding: 0.2rem 0.6rem;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
 }
 
 .cmp-pay-body .customer-type-badge.online {
@@ -271,13 +271,13 @@
 .cmp-pay-body .order-summary-box strong {
   display: block;
   color: #12335e;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .cmp-pay-body .summary-label {
   display: block;
   margin-bottom: 2px;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: #6c88b1;
@@ -317,7 +317,7 @@
 
 .cmp-pay-body .detail-item label {
   display: block;
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: #6584ae;
   text-transform: uppercase;
@@ -327,7 +327,7 @@
 
 .cmp-pay-body .detail-item p {
   margin: 0;
-  font-size: 1.02rem;
+  font-size: 1.4rem;
   font-weight: 500;
   color: #1f3658;
   word-break: break-word;
@@ -336,7 +336,7 @@
 .cmp-pay-body .detail-item .amount {
   color: #1b5cb8;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
 }
 
 .cmp-pay-body .detail-item .amount.paid {
@@ -347,7 +347,7 @@
   display: inline-block;
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 
@@ -370,7 +370,7 @@
   background-color: #f5f9ff;
   border: 1px solid #c9daf2;
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
   font-weight: 600;
   color: #1b5cb8;
   cursor: pointer;
@@ -390,13 +390,13 @@
 .cmp-pay-body .payment-history h4 {
   margin: 0 0 1rem 0;
   color: #103b7a;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
 }
 
 .cmp-pay-body .payment-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: 1.2rem;
   border: 1px solid #cfdef4;
   border-radius: 10px;
   overflow: hidden;
@@ -414,7 +414,7 @@
   color: #5378ab;
   font-weight: 600;
   text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 1.2rem;
   letter-spacing: 0.5px;
 }
 
@@ -430,7 +430,7 @@
   display: inline-block;
   padding: 0.2rem 0.5rem;
   border-radius: 12px;
-  font-size: 0.7rem;
+  font-size: 1.2rem;
   font-weight: 600;
   background-color: #e7f3ff;
   color: #1b5cb8;
@@ -479,7 +479,7 @@
   padding: 0.85rem 1.6rem;
   border: none;
   border-radius: 10px;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   font-weight: 600;
   cursor: pointer;
   background-color: #1b5cb8;
@@ -499,7 +499,7 @@
   padding: 0.85rem 1.6rem;
   border: none;
   border-radius: 10px;
-  font-size: 0.92rem;
+  font-size: 1.3rem;
   font-weight: 600;
   cursor: pointer;
   background-color: #1a9d5c;
@@ -528,7 +528,7 @@
   background: #eef5ff;
   color: #1f4f8f;
   border: 1px solid #cfe0f7;
-  font-size: 0.82rem;
+  font-size: 1.2rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -556,11 +556,11 @@
 
 @media (max-width: 768px) {
   .cmp-pay-body .details-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cmp-pay-body .order-summary-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cmp-pay-body .action-buttons {
@@ -570,4 +570,37 @@
   .cmp-pay-body .btn-mark-paid {
     width: 100%;
   }
+}
+
+/* ---- Layout fixes (responsive pass) — completed payments + completed orders ---- */
+.cmp-pay-header-standard {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.cmp-pay-header-standard h2 {
+  flex: 1 1 12rem;
+  min-width: 0;
+  text-align: center;
+}
+.cmp-pay-header-standard .cmp-pay-header-right {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+.cmp-pay-modal-content input::placeholder {
+  font-size: inherit;
+  font-weight: 400;
+}
+@media (max-width: 576px) {
+  .cmp-pay-header-standard h2 {
+    font-size: 1.5rem !important;
+    text-align: left;
+  }
+}
+.cmp-pay-modal-content .alert,
+.cmp-pay-body .info-message,
+.cmp-pay-body .info-message p {
+  font-size: 1.3rem;
+}
+.cmp-pay-modal-content {
+  font-size: 1.3rem;
 }
