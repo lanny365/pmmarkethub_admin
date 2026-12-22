@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./WalkInSupCus.css";
 import { FaTimes, FaChevronLeft, FaChevronRight, FaFileExcel, FaCheck } from "react-icons/fa";
 import { IoGridOutline } from "react-icons/io5";
-import { apiRequest } from "../../../../../lib/config"; // Adjust path as needed
+import { exportCustomerReport, fetchCustomerPage } from "../../customerReport";
 
 const WalkInSupCus = ({ closeModal }) => {
   const [customers, setCustomers] = useState([]);
@@ -19,258 +19,70 @@ const WalkInSupCus = ({ closeModal }) => {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [showDateFilters, setShowDateFilters] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  // The dates the table is showing: typed dates count only once Apply is pressed.
+  const [appliedDates, setAppliedDates] = useState({ startDate: "", endDate: "" });
 
-  // Fetch suspended walk-in customers from API
-  const fetchSuspendedWalkInCustomers = async (page = 0) => {
+  const fetchSuspendedWalkInCustomers = async (page = 0, dates = appliedDates) => {
     try {
       setLoading(true);
       setApiError("");
-      
-      console.log("═══════════════════════════════════════════════════════════");
-      console.log("🚫 SUSPENDED WALK-IN CUSTOMER REPORT: FETCHING DATA");
-      console.log("═══════════════════════════════════════════════════════════");
-      console.log("API Endpoint: /admin/customers/walk-in/suspended/report");
-      console.log("Page:", page);
-      console.log("Page Size:", pageSize);
-      
-      // Build query parameters
-      const params = new URLSearchParams({
-        page: page,
-        size: pageSize,
-      });
-      
-      // Add optional date filters if provided
-      if (startDate) {
-        params.append("startDate", startDate);
-        console.log("📅 Start Date filter:", startDate);
-      }
-      if (endDate) {
-        params.append("endDate", endDate);
-        console.log("📅 End Date filter:", endDate);
-      }
-      
-      const endpoint = `/admin/customers/walk-in/suspended/report?${params.toString()}`;
-      console.log("📡 Full API Request:", endpoint);
-      
-      const response = await apiRequest(endpoint, "GET");
-      console.log("📦 API Response received:", response);
-      
-      let customersList = [];
-      let totalCount = 0;
-      
-      // Debug: Log the full response structure
-      console.log("🔍 Response structure analysis:");
-      console.log("- Type of response:", typeof response);
-      console.log("- Is array?", Array.isArray(response));
-      console.log("- Response keys:", Object.keys(response || {}));
-      
-      // Handle your API response format (same as other reports)
-      if (response && response.response && response.response.content && Array.isArray(response.response.content)) {
-        console.log("✅ Found customers in response.response.content");
-        customersList = response.response.content;
-        totalCount = response.response.totalElements || customersList.length;
-        console.log("📊 Pagination info - totalElements:", response.response.totalElements);
-        console.log("📊 Pagination info - totalPages:", response.response.totalPages);
-        console.log("📊 Pagination info - number of customers:", customersList.length);
-      } 
-      // Alternative structure: direct content property
-      else if (response && response.content && Array.isArray(response.content)) {
-        console.log("✅ Found customers in response.content");
-        customersList = response.content;
-        totalCount = response.totalElements || customersList.length;
-      }
-      // Alternative structure: direct array response
-      else if (Array.isArray(response)) {
-        console.log("✅ Direct array response");
-        customersList = response;
-        totalCount = response.length;
-      }
-      // Alternative structure: data property
-      else if (response && response.data && Array.isArray(response.data)) {
-        console.log("✅ Found customers in response.data");
-        customersList = response.data;
-        totalCount = response.total || customersList.length;
-      }
-      // Check if response is empty or has no customers
-      else if (response && typeof response === 'object') {
-        console.log("🔍 Checking for empty response...");
-        
-        // Check if response indicates empty data
-        if (response.message && response.message.toLowerCase().includes("no customer") || 
-            response.status === "SUCCESS" && (!response.response || !response.response.content)) {
-          console.log("✅ Empty response - no suspended walk-in customers found");
-          customersList = [];
-          totalCount = 0;
-        } else {
-          console.log("⚠️ Unknown response format but appears to be an object");
-          console.log("Response details:", JSON.stringify(response, null, 2));
-          customersList = [];
-          totalCount = 0;
-        }
-      }
-      else {
-        console.log("⚠️ Unknown or empty response");
-        customersList = [];
-        totalCount = 0;
-      }
-      
-      console.log("✅ Total suspended walk-in customers loaded:", customersList.length);
-      console.log("✅ Total count from API:", totalCount);
-      
-      if (customersList.length > 0) {
-        console.log("📋 Sample suspended walk-in customer data (first item):");
-        const sample = customersList[0];
-        console.log("- ID:", sample.id);
-        console.log("- First Name:", sample.firstName);
-        console.log("- Surname:", sample.surname);
-        console.log("- Email:", sample.email);
-        console.log("- Account Number:", sample.accountNumber);
-        console.log("- Gender:", sample.gender);
-        console.log("- Suspended:", sample.suspended);
-        console.log("- Reason for Suspension:", sample.reasonForSuspension);
-        console.log("- Customer Type:", sample.customerType);
-        console.log("- Full object keys:", Object.keys(sample));
-      } else {
-        console.log("📭 No suspended walk-in customers found in the response");
-      }
-      
-      // Format the data for consistent display
-      const formattedCustomers = customersList.map((customer, index) => ({
-        id: customer.id || customer.customerId || `temp-${index}`,
-        sn: index + 1,
-        firstName: customer.firstName || customer.firstname || '',
-        surname: customer.surname || customer.lastName || customer.lastname || '',
-        email: customer.email || customer.emailAddress || '',
-        gender: customer.gender || '',
-        accountNumber: customer.accountNumber || customer.accountNo || customer.account || '',
-        reason: customer.reasonForSuspension || customer.suspensionReason || customer.reason || 'Suspended',
-        suspended: customer.suspended || true,
-        customerType: customer.customerType || 'WALK_IN',
-        dateCreated: customer.createdAt || customer.createdDate || '',
-        dateSuspended: customer.updatedAt || customer.suspendedDate || customer.dateCreated || '',
-        phoneNumber: customer.phoneNumber || '',
-        dob: customer.dob || ''
-      }));
-      
-      setCustomers(formattedCustomers);
-      setTotalItems(totalCount);
-      setTotalPages(Math.ceil(totalCount / pageSize) || 1);
+      const result = await fetchCustomerPage("suspended-walk-in", { page, size: pageSize, ...dates });
+      setCustomers(result.customers);
+      setTotalItems(result.total);
+      setTotalPages(Math.ceil(result.total / pageSize) || 1);
       setCurrentPage(page);
-      setLoading(false);
-      
-      console.log("✅ Final state updated:");
-      console.log("   - Customers count:", formattedCustomers.length);
-      console.log("   - Total items:", totalCount);
-      console.log("   - Total pages:", Math.ceil(totalCount / pageSize) || 1);
-      console.log("   - Current page:", page);
-      
     } catch (error) {
-      console.error("═══════════════════════════════════════════════════════════");
-      console.error("❌ ERROR FETCHING SUSPENDED WALK-IN CUSTOMER REPORT");
-      console.error("═══════════════════════════════════════════════════════════");
-      console.error("Error:", error);
-      console.error("Message:", error?.message);
-      console.error("Stack:", error?.stack);
-      
-      // User-friendly error messages
-      if (error.message && error.message.includes("Network Error")) {
-        setApiError("Network error. Please check your internet connection.");
-      } else if (error.message && error.message.includes("401")) {
-        setApiError("Authentication failed. Please log in again.");
-      } else if (error.message && error.message.includes("403")) {
-        setApiError("You don't have permission to access suspended customer data.");
-      } else if (error.message && error.message.includes("404")) {
-        setApiError("Suspended walk-in customer report endpoint not found.");
-      } else if (error.message && error.message.includes("500")) {
-        setApiError("Server error. Please try again later.");
-      } else {
-        setApiError("Failed to load suspended walk-in customers report. Please try again.");
-      }
-      
+      setApiError(error?.message || "Could not load the suspended walk-in customers.");
       setCustomers([]);
       setTotalItems(0);
       setTotalPages(1);
+    } finally {
       setLoading(false);
     }
   };
 
-  // Initial fetch
   useEffect(() => {
     fetchSuspendedWalkInCustomers(0);
   }, []);
 
-  // Handle date filter changes
-  const handleDateFilterApply = () => {
-    console.log("📅 Applying date filters:");
-    console.log("- Start Date:", startDate);
-    console.log("- End Date:", endDate);
-    fetchSuspendedWalkInCustomers(0);
+  const applyDates = (dates) => {
+    setAppliedDates(dates);
+    fetchSuspendedWalkInCustomers(0, dates);
   };
 
-  // Handle clear date filters
+  const handleDateFilterApply = () => applyDates({ startDate, endDate });
+
   const handleClearDateFilters = () => {
     setStartDate("");
     setEndDate("");
-    console.log("🧹 Date filters cleared");
-    fetchSuspendedWalkInCustomers(0);
+    applyDates({ startDate: "", endDate: "" });
   };
 
-  // Handle page change
   const handlePageChange = (newPage) => {
     if (newPage >= 0 && newPage < totalPages) {
-      setCurrentPage(newPage);
       fetchSuspendedWalkInCustomers(newPage);
     }
   };
 
-  // Handle export to Excel
   const handleExportExcel = async () => {
     try {
-      console.log("═══════════════════════════════════════════════════════════");
-      console.log("📊 EXPORT TO EXCEL: INITIATING");
-      console.log("═══════════════════════════════════════════════════════════");
-      
-      // Build export URL with current filters
-      const params = new URLSearchParams({
-        page: currentPage,
-        size: pageSize,
-      });
-      
-      if (startDate) params.append("startDate", startDate);
-      if (endDate) params.append("endDate", endDate);
-      
-      // Note: You would need to implement the Excel export endpoint
-      // This is a placeholder - adjust to your actual export endpoint
-      const exportUrl = `/admin/customers/walk-in/suspended/export?${params.toString()}`;
-      console.log("📤 Export URL:", exportUrl);
-      
-      // For now, simulate export
-      if (customers.length === 0) {
-        alert("No suspended walk-in customers to export.");
-        return;
-      }
-      
-      alert(`Excel export would download ${customers.length} suspended walk-in customers.\n\nExport URL: ${exportUrl}`);
-      
-      // In production, you would do:
-      // const response = await apiRequest(exportUrl, "GET");
-      // if (response && response.url) {
-      //   window.open(response.url, '_blank');
-      // }
-      
+      setExporting(true);
+      setApiError("");
+      const count = await exportCustomerReport("suspended-walk-in", appliedDates);
+      if (count === 0) setApiError("No suspended walk-in customers to export.");
     } catch (error) {
-      console.error("Error exporting to Excel:", error);
-      alert("Failed to export to Excel. Please try again.");
+      setApiError(error?.message || "Could not export the suspended walk-in customers.");
+    } finally {
+      setExporting(false);
     }
   };
 
   // Calculate display page (0-based to 1-based)
   const displayPage = currentPage + 1;
 
-  // Calculate displayed customers based on pagination
+  // The server already returns one page, so `customers` is what the table shows.
   const startIndex = currentPage * pageSize;
-  const endIndex = Math.min(startIndex + pageSize, customers.length);
-  const displayedCustomers = customers.slice(startIndex, endIndex);
 
   // Function to format date for display
   const formatDateForDisplay = (dateString) => {
@@ -436,7 +248,7 @@ const WalkInSupCus = ({ closeModal }) => {
         <div>
           <button
             onClick={handleExportExcel}
-            disabled={loading || customers.length === 0}
+            disabled={loading || exporting || customers.length === 0}
             style={{
               backgroundColor: customers.length === 0 ? '#e9ecef' : 'transparent',
               color: customers.length === 0 ? '#999' : '#28a745',
@@ -467,8 +279,8 @@ const WalkInSupCus = ({ closeModal }) => {
             }}
           >
             <FaFileExcel size={18} />
-            Export to Excel
-            {customers.length > 0 && ` (${customers.length})`}
+            {exporting ? "Exporting..." : "Export to Excel"}
+            {!exporting && totalItems > 0 && ` (${totalItems})`}
           </button>
         </div>
       </div>
@@ -555,7 +367,7 @@ const WalkInSupCus = ({ closeModal }) => {
             </div>
           ) : (
             <>
-              {displayedCustomers.map((customer, index) => {
+              {customers.map((customer, index) => {
                 const fullName = `${customer.firstName || ''} ${customer.surname || ''}`.trim();
                 const displayIndex = startIndex + index + 1;
                 // Use dateSuspended if available, otherwise use dateCreated

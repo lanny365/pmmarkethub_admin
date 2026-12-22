@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./WalkInCus.css";
 import { FaTimes, FaChevronLeft, FaChevronRight, FaFileExcel, FaCheck } from "react-icons/fa";
 import { IoGridOutline } from "react-icons/io5";
-import { apiRequest } from "../../../../../lib/config";
-import * as XLSX from "xlsx";
+import { exportCustomerReport, fetchCustomerPage, matchesSearch } from "../../customerReport";
 
 const WalkInCus = ({ closeModal }) => {
   const [customers, setCustomers] = useState([]);
@@ -17,66 +16,21 @@ const WalkInCus = ({ closeModal }) => {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [showDateFilters, setShowDateFilters] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  // The dates the table is showing: typed dates count only once Apply is pressed.
+  const [appliedDates, setAppliedDates] = useState({ startDate: "", endDate: "" });
 
-  const fetchWalkInCustomers = async (page = 0, appliedStartDate = startDate, appliedEndDate = endDate) => {
+  const fetchWalkInCustomers = async (page = 0, dates = appliedDates) => {
     try {
       setLoading(true);
       setApiError("");
-
-      const params = new URLSearchParams({
-        page: String(page),
-        size: String(pageSize),
-      });
-
-      if (appliedStartDate) params.append("startDate", appliedStartDate);
-      if (appliedEndDate) params.append("endDate", appliedEndDate);
-
-      const endpoint = `/admin/customers/walk-in/report?${params.toString()}`;
-      const response = await apiRequest(endpoint, "GET", null, true);
-
-      let customersList = [];
-      let totalCount = 0;
-
-      if (response?.response?.content && Array.isArray(response.response.content)) {
-        customersList = response.response.content;
-        totalCount = response.response.totalElements || customersList.length;
-      } else if (response?.content && Array.isArray(response.content)) {
-        customersList = response.content;
-        totalCount = response.totalElements || response.total || customersList.length;
-      } else if (Array.isArray(response)) {
-        customersList = response;
-        totalCount = response.length;
-      } else if (response?.data && Array.isArray(response.data)) {
-        customersList = response.data;
-        totalCount = response.total || customersList.length;
-      }
-
-      const formattedCustomers = customersList.map((customer, index) => ({
-        id: customer.id || customer.customerId || `walkin-${index}`,
-        firstName: customer.firstName || customer.firstname || customer.givenName || "",
-        surname: customer.surname || customer.lastName || customer.lastname || customer.familyName || "",
-        email: customer.email || customer.emailAddress || "",
-        gender: customer.gender || customer.sex || "",
-        accountNumber: customer.accountNumber || customer.accountNo || customer.account || "",
-        status: customer.status || (customer.suspended ? "Suspended" : "Verified") || "Verified",
-        customerType: customer.customerType || "WALKIN",
-        branchName:
-          customer.branchName ||
-          customer.branch?.branchName ||
-          customer.branch?.name ||
-          customer.branchCode ||
-          customer.branch?.branchCode ||
-          "",
-        dateCreated: customer.dateCreated || customer.createdAt || customer.registrationDate || "",
-      }));
-
-      setCustomers(formattedCustomers);
-      setTotalItems(totalCount);
-      setTotalPages(Math.ceil(totalCount / pageSize) || 1);
+      const result = await fetchCustomerPage("walk-in", { page, size: pageSize, ...dates });
+      setCustomers(result.customers);
+      setTotalItems(result.total);
+      setTotalPages(Math.ceil(result.total / pageSize) || 1);
       setCurrentPage(page);
     } catch (error) {
-      console.error("Error fetching walk-in customer report:", error);
-      setApiError("Failed to load walk-in customers report. Please try again.");
+      setApiError(error?.message || "Could not load the walk-in customers.");
       setCustomers([]);
       setTotalItems(0);
       setTotalPages(1);
@@ -89,30 +43,21 @@ const WalkInCus = ({ closeModal }) => {
     fetchWalkInCustomers(0);
   }, []);
 
-  const handleDateFilterApply = () => {
-    fetchWalkInCustomers(0, startDate, endDate);
+  const applyDates = (dates) => {
+    setAppliedDates(dates);
+    fetchWalkInCustomers(0, dates);
   };
+
+  const handleDateFilterApply = () => applyDates({ startDate, endDate });
 
   const handleClearDateFilters = () => {
     setStartDate("");
     setEndDate("");
-    fetchWalkInCustomers(0, "", "");
+    applyDates({ startDate: "", endDate: "" });
   };
 
-  const filteredCustomers = customers.filter((customer) => {
-    if (!searchTerm.trim()) return true;
-
-    const searchLower = searchTerm.toLowerCase();
-    const fullName = `${customer.firstName || ""} ${customer.surname || ""}`.toLowerCase();
-    const email = customer.email?.toLowerCase() || "";
-    const accountNumber = customer.accountNumber?.toString() || "";
-
-    return (
-      fullName.includes(searchLower) ||
-      email.includes(searchLower) ||
-      accountNumber.includes(searchTerm)
-    );
-  });
+  // The server returns one page at a time; the search narrows the page on screen.
+  const filteredCustomers = customers.filter((customer) => matchesSearch(customer, searchTerm));
 
   const getStatusBadgeColor = (status) => {
     if (status?.toLowerCase() === "verified") return "#0867db";
@@ -123,67 +68,26 @@ const WalkInCus = ({ closeModal }) => {
 
   const handlePageChange = (newPage) => {
     if (newPage >= 0 && newPage < totalPages) {
-      fetchWalkInCustomers(newPage, startDate, endDate);
+      fetchWalkInCustomers(newPage);
     }
   };
 
-  const handleExportExcel = () => {
+  // Covers every page, with the applied dates and the search text.
+  const handleExportExcel = async () => {
     try {
-      if (filteredCustomers.length === 0) {
-        setApiError("No walk-in customers to export.");
-        return;
-      }
-
+      setExporting(true);
       setApiError("");
-
-      const rows = filteredCustomers.map((customer, index) => ({
-        sn: index + 1,
-        name: `${customer.firstName || ""} ${customer.surname || ""}`.trim() || "N/A",
-        email: customer.email || "N/A",
-        branch: customer.branchName || "N/A",
-        gender: customer.gender
-          ? customer.gender === "MALE"
-            ? "M"
-            : customer.gender === "FEMALE"
-              ? "F"
-              : customer.gender.charAt(0).toUpperCase()
-          : "N/A",
-        accountNumber: customer.accountNumber || "N/A",
-        status: customer.status || "N/A",
-      }));
-
-      const worksheet = XLSX.utils.aoa_to_sheet([
-        ["Walk-In Customers Information Report"],
-        ["Generated At", new Date().toLocaleString()],
-        ["Start Date", startDate || "N/A"],
-        ["End Date", endDate || "N/A"],
-        [],
-      ]);
-
-      XLSX.utils.sheet_add_json(worksheet, rows, { origin: "A6", skipHeader: false });
-      worksheet["!cols"] = [
-        { wch: 8 },
-        { wch: 28 },
-        { wch: 30 },
-        { wch: 20 },
-        { wch: 10 },
-        { wch: 20 },
-        { wch: 16 },
-      ];
-      worksheet["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 6 } }];
-
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, "Walk-In Customers");
-      XLSX.writeFile(workbook, `walkin-customers-${new Date().toISOString().slice(0, 10)}.xlsx`);
+      const count = await exportCustomerReport("walk-in", { ...appliedDates, searchTerm });
+      if (count === 0) setApiError("No walk-in customers to export.");
     } catch (error) {
-      console.error("Error exporting walk-in customers:", error);
-      setApiError("Failed to export walk-in customers.");
+      setApiError(error?.message || "Could not export the walk-in customers.");
+    } finally {
+      setExporting(false);
     }
   };
 
   const displayPage = currentPage + 1;
   const startIndex = currentPage * pageSize;
-  const displayedCustomers = filteredCustomers.slice(startIndex, startIndex + pageSize);
 
   return (
     <div className="walkin-report-standard">
@@ -298,23 +202,23 @@ const WalkInCus = ({ closeModal }) => {
 
         <button
           onClick={handleExportExcel}
-          disabled={loading || filteredCustomers.length === 0}
+          disabled={loading || exporting || customers.length === 0}
           style={{
             display: "inline-flex",
             alignItems: "center",
             gap: "8px",
             borderRadius: "10px",
-            border: `1px solid ${filteredCustomers.length === 0 ? "#cfd9e5" : "#1f9d55"}`,
-            background: filteredCustomers.length === 0 ? "#eef2f6" : "#ffffff",
-            color: filteredCustomers.length === 0 ? "#8ea0b5" : "#1f9d55",
+            border: `1px solid ${customers.length === 0 ? "#cfd9e5" : "#1f9d55"}`,
+            background: customers.length === 0 ? "#eef2f6" : "#ffffff",
+            color: customers.length === 0 ? "#8ea0b5" : "#1f9d55",
             padding: "10px 14px",
             fontSize: "1.3rem",
             fontWeight: "700",
-            cursor: filteredCustomers.length === 0 ? "not-allowed" : "pointer",
+            cursor: customers.length === 0 ? "not-allowed" : "pointer",
           }}
         >
           <FaFileExcel />
-          Export to Excel
+          {exporting ? "Exporting..." : "Export to Excel"}
         </button>
       </div>
 
@@ -374,7 +278,7 @@ const WalkInCus = ({ closeModal }) => {
               No walk-in customers match the current search.
             </div>
           ) : (
-            displayedCustomers.map((customer, index) => {
+            filteredCustomers.map((customer, index) => {
               const fullName = `${customer.firstName || ""} ${customer.surname || ""}`.trim();
               const displayIndex = startIndex + index + 1;
               const statusColor = getStatusBadgeColor(customer.status);

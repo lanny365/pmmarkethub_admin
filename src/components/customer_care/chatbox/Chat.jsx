@@ -6,6 +6,10 @@ import { IoIosArrowBack } from "react-icons/io";
 import { FaPaperPlane, FaSyncAlt } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { careApi } from "../../../lib/careApi";
+import SupportAttachment from "../SupportAttachment";
+
+const ATTACHMENT_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024;
 
 const extractArray = (payload) => {
   if (!payload) return [];
@@ -55,6 +59,7 @@ const normalizeChat = (chat) => {
 const normalizeMessage = (message, index = 0) => ({
   id: message.id || message.messageId || `msg-${Date.now()}-${index}`,
   message: message.message || message.content || "",
+  attachmentUrl: message.attachmentUrl || "",
   sender: message.sender || message.senderType || message.from || "",
   timestamp: message.timestamp || message.createdAt || message.sentAt || new Date().toISOString(),
 });
@@ -70,6 +75,12 @@ const Chat = () => {
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
   const [sendingMessage, setSendingMessage] = useState(false);
+  // { file, url } - url is set once uploaded, so a failed send can be retried without
+  // storing the file twice.
+  const [attachment, setAttachment] = useState(null);
+  const fileInputRef = useRef(null);
+  const activeChatIdRef = useRef(null);
+  activeChatIdRef.current = activeChat?.id ?? null;
 
   const messagesEndRef = useRef(null);
 
@@ -138,6 +149,7 @@ const Chat = () => {
   };
 
   const handleUserClick = (chat) => {
+    if (chat.id !== activeChat?.id) setAttachment(null);
     setActiveChat(chat);
     fetchMessages(chat.id);
   };
@@ -152,6 +164,7 @@ const Chat = () => {
       if (created?.id) {
         setActiveChat(created);
         setMessages([]);
+        setAttachment(null);
         toast.success("Chat started successfully");
       }
     } catch (err) {
@@ -159,24 +172,53 @@ const Chat = () => {
     }
   };
 
+  const handleFilePicked = (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = ""; // lets the same file be picked again after removing it
+    if (!file) return;
+    if (!ATTACHMENT_TYPES.includes(file.type)) {
+      toast.error("Attach a JPG, PNG, WEBP or PDF file.");
+      return;
+    }
+    if (file.size > MAX_ATTACHMENT_BYTES) {
+      toast.error("The file must be 5 MB or less.");
+      return;
+    }
+    setAttachment({ file, url: "" });
+  };
+
   const sendMessage = async () => {
-    if (!newMessage.trim() || !activeChat || sendingMessage) return;
+    if ((!newMessage.trim() && !attachment) || !activeChat || sendingMessage) return;
     try {
       setSendingMessage(true);
-      const payload = { message: newMessage.trim(), attachment: null };
+      let attachmentUrl = attachment?.url || null;
+      if (attachment && !attachmentUrl) {
+        const uploaded = await careApi.uploadAttachment(attachment.file, activeChat.userId);
+        attachmentUrl = uploaded?.url;
+        if (!attachmentUrl) throw new Error("The file could not be uploaded.");
+        setAttachment((current) =>
+          current?.file === attachment.file ? { ...current, url: attachmentUrl } : current
+        );
+      }
+
+      const payload = { message: newMessage.trim(), attachmentUrl };
       const response = await careApi.sendChatMessage(activeChat.id, payload);
+
+      setNewMessage("");
+      // Another conversation was opened while this one was sending.
+      if (activeChatIdRef.current !== activeChat.id) return;
 
       setMessages((prev) => [
         ...prev,
         normalizeMessage(
           response?.response || {
-            message: newMessage.trim(),
+            ...payload,
             sender: "support",
             timestamp: new Date().toISOString(),
           }
         ),
       ]);
-      setNewMessage("");
+      setAttachment(null);
       fetchUnreadCounts();
       setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" }), 80);
     } catch (err) {
@@ -292,7 +334,10 @@ const Chat = () => {
                       <React.Fragment key={message.id}>
                         {showDate && <div className="date-divider">{formatDate(message.timestamp)}</div>}
                         <div className={`bubble ${isSupport ? "support" : "customer"}`}>
-                          <span>{message.message}</span>
+                          {message.attachmentUrl && (
+                            <SupportAttachment url={message.attachmentUrl} preview />
+                          )}
+                          {message.message && <span>{message.message}</span>}
                           <small>{formatTime(message.timestamp)}</small>
                         </div>
                       </React.Fragment>
@@ -303,6 +348,19 @@ const Chat = () => {
               </section>
 
               <footer className="chat-composer">
+                {attachment && (
+                  <div className="composer-attachment">
+                    <CgAttachment />
+                    <span>{attachment.file.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => setAttachment(null)}
+                      disabled={sendingMessage}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                )}
                 <textarea
                   className="composer-input"
                   placeholder="Type your message..."
@@ -316,14 +374,27 @@ const Chat = () => {
                   }}
                   disabled={sendingMessage}
                 />
-                <button type="button" className="attach-btn" title="Attachment">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept={ATTACHMENT_TYPES.join(",")}
+                  hidden
+                  onChange={handleFilePicked}
+                />
+                <button
+                  type="button"
+                  className="attach-btn"
+                  title="Attach a file"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={sendingMessage}
+                >
                   <CgAttachment />
                 </button>
                 <button
                   type="button"
                   className="send-btn"
                   onClick={sendMessage}
-                  disabled={sendingMessage || !newMessage.trim()}
+                  disabled={sendingMessage || (!newMessage.trim() && !attachment)}
                 >
                   <FaPaperPlane />
                   {sendingMessage ? "Sending..." : "Send"}

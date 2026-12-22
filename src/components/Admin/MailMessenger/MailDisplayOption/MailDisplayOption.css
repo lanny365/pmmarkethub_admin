@@ -69,6 +69,11 @@
   border-color: #0867db;
 }
 
+.mail-display-option-card.selected {
+  border-color: #0867db;
+  color: #0867db;
+}
+
 .mail-display-option-card:active {
   transform: translateY(0);
 }

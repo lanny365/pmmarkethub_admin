@@ -1,53 +1,113 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import AdminNav from "../../Navigation/AdminNav";
 import "../shared/SecurityStandard.css";
 import { apiRequest } from "../../../../lib/config";
 
+const POLL_INTERVAL_MS = 10000;
+
+const formatDateTime = (value) => {
+  const date = value ? new Date(value) : null;
+  if (!date || Number.isNaN(date.getTime())) return "-";
+  return date.toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" });
+};
+
+// The backend sends the whole user record.
+const personName = (person) => {
+  if (!person) return "-";
+  if (typeof person !== "object") return String(person);
+  return [person.firstName, person.lastName].filter(Boolean).join(" ") || person.email || "-";
+};
+
 const DatabaseBackup = () => {
-  const [databaseVersion, setDatabaseVersion] = useState("MYSQL");
-  const [fileNamingType, setFileNamingType] = useState("REPLACEMENT FILE");
-  const [backupLocation, setBackupLocation] = useState("");
+  const [fileNamingType, setFileNamingType] = useState("REPLACEMENT");
   const [backupFileName, setBackupFileName] = useState("PM_DATAS_BACKUP");
-  const [mainConnection, setMainConnection] = useState("PM SERVER");
   const [loading, setLoading] = useState(false);
+  // Id of a backup started here that was still running when the request returned.
+  const [runningId, setRunningId] = useState(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [logs, setLogs] = useState([
-    "Backup process is standing by.",
-  ]);
+  const [history, setHistory] = useState([]);
+  const [historyLoading, setHistoryLoading] = useState(true);
+  const [historyError, setHistoryError] = useState("");
 
-  const latestLog = useMemo(() => logs[logs.length - 1], [logs]);
+  // silent = background poll: a failed one keeps the list on screen.
+  const loadHistory = useCallback(async (silent = false) => {
+    if (!silent) setHistoryLoading(true);
+    try {
+      const payload = await apiRequest("/admin/security/backup/history");
+      const rows = Array.isArray(payload?.response) ? payload.response : [];
+      setHistoryError("");
+      setHistory(
+        [...rows].sort((a, b) => new Date(b.startedAt || 0) - new Date(a.startedAt || 0))
+      );
+    } catch (loadError) {
+      if (!silent) setHistoryError(loadError?.message || "Could not load the backup history.");
+    } finally {
+      if (!silent) setHistoryLoading(false);
+    }
+  }, []);
 
-  const addLog = (message) => {
-    setLogs((current) => [...current, message]);
-  };
+  useEffect(() => {
+    loadHistory();
+  }, [loadHistory]);
+
+  // Includes a backup started in another session.
+  const shouldPoll =
+    runningId !== null || history.some((backup) => backup.status === "IN_PROGRESS");
+
+  useEffect(() => {
+    if (!shouldPoll) return undefined;
+    const timer = setInterval(() => loadHistory(true), POLL_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [shouldPoll, loadHistory]);
+
+  const showResult = useCallback((backup) => {
+    if (backup.status === "FAILED") {
+      setError(backup.errorMessage || "The backup failed. Please try again.");
+    } else {
+      setSuccess(`Backup saved as ${backup.backupFileName}.`);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (runningId === null) return;
+    const backup = history.find((item) => item.id === runningId);
+    if (backup && backup.status !== "IN_PROGRESS") {
+      setRunningId(null);
+      showResult(backup);
+    }
+  }, [history, runningId, showResult]);
 
   const handleBackup = async () => {
-    setLoading(true);
+    const fileName = backupFileName.trim();
     setError("");
     setSuccess("");
-    setLogs(["Backup request started."]);
 
+    if (!/^[A-Za-z0-9_-]+$/.test(fileName)) {
+      setError("Use only letters, digits, - and _ in the file name.");
+      return;
+    }
+
+    setLoading(true);
     try {
-      const backupData = {
-        databaseVersion,
+      const payload = await apiRequest("/admin/security/backup", "POST", {
+        databaseVersion: "MYSQL",
         fileNamingType,
-        backupFileName,
-        mainConnection,
-        backupLocation: backupLocation || "/backups/",
-      };
-
-      addLog("Preparing backup payload.");
-      await apiRequest("/admin/security/backup", "POST", backupData);
-      addLog("Backup endpoint accepted the request.");
-      setSuccess("Database backup request completed successfully.");
+        backupFileName: fileName,
+        backupLocation: "SERVER",
+      });
+      const backup = { backupFileName: fileName, ...payload?.response };
+      if (backup.status === "IN_PROGRESS") setRunningId(backup.id);
+      else showResult(backup);
     } catch (backupError) {
-      addLog(`Backup failed: ${backupError?.message || "Unknown error"}`);
-      setError(backupError?.message || "Backup operation failed. Please try again.");
+      setError(backupError?.message || "The backup failed. Please try again.");
     } finally {
       setLoading(false);
     }
+    loadHistory();
   };
+
+  const running = loading || runningId !== null;
 
   return (
     <div className="security-page">
@@ -57,14 +117,11 @@ const DatabaseBackup = () => {
           <div>
             <p className="security-hero-kicker">Security Setup</p>
             <h1>Database Backup</h1>
-            <p>
-              Trigger a backup request and keep a visible record of the backup configuration
-              and status log in one standard admin layout.
-            </p>
+            <p>Save a copy of the database on the server and see earlier backups.</p>
           </div>
           <div className="security-hero-stat">
             <span>Latest Status</span>
-            <strong>{loading ? "Running" : "Ready"}</strong>
+            <strong>{running ? "Running" : history[0]?.status || "No backup yet"}</strong>
           </div>
         </section>
 
@@ -86,47 +143,49 @@ const DatabaseBackup = () => {
           </div>
         ) : null}
 
-        <section className="security-layout security-grid-2">
+        <section className="security-layout">
           <div className="security-card">
             <div className="security-card-header">
               <div>
-                <h2>Backup Configuration</h2>
-                <p>Choose the database settings and storage details before you run a backup.</p>
+                <h2>New Backup</h2>
+                <p>A backup can take a few minutes. The result appears in the history.</p>
               </div>
             </div>
             <div className="security-card-body">
               <div className="security-form-grid two">
                 <div className="security-field">
-                  <label htmlFor="dbVersion">Database Version</label>
-                  <select id="dbVersion" className="security-select" value={databaseVersion} onChange={(event) => setDatabaseVersion(event.target.value)}>
-                    <option value="MYSQL">MYSQL</option>
-                    <option value="POSTGRESQL">POSTGRESQL</option>
-                    <option value="COCKROACHDB">COCKROACHDB</option>
-                  </select>
+                  <label htmlFor="backupFileName">Backup File Name</label>
+                  <input
+                    id="backupFileName"
+                    className="security-input"
+                    value={backupFileName}
+                    onChange={(event) => setBackupFileName(event.target.value)}
+                    disabled={running}
+                  />
+                  <span className="security-field-help">Letters, digits, - and _ only.</span>
                 </div>
                 <div className="security-field">
                   <label htmlFor="fileNamingType">File Naming Type</label>
-                  <select id="fileNamingType" className="security-select" value={fileNamingType} onChange={(event) => setFileNamingType(event.target.value)}>
-                    <option value="REPLACEMENT FILE">Replacement File</option>
-                    <option value="INCREMENTAL FILE">Incremental File</option>
+                  <select
+                    id="fileNamingType"
+                    className="security-select"
+                    value={fileNamingType}
+                    onChange={(event) => setFileNamingType(event.target.value)}
+                    disabled={running}
+                  >
+                    <option value="REPLACEMENT">Replace the previous file</option>
+                    <option value="INCREMENTAL">Keep every backup as a new file</option>
                   </select>
-                </div>
-                <div className="security-field">
-                  <label htmlFor="mainConnection">Main Connection</label>
-                  <input id="mainConnection" className="security-input" value={mainConnection} onChange={(event) => setMainConnection(event.target.value)} />
-                </div>
-                <div className="security-field">
-                  <label htmlFor="backupLocation">Backup Location</label>
-                  <input id="backupLocation" className="security-input" value={backupLocation} onChange={(event) => setBackupLocation(event.target.value)} placeholder="/backups/" />
-                </div>
-                <div className="security-field" style={{ gridColumn: "1 / -1" }}>
-                  <label htmlFor="backupFileName">Backup File Name</label>
-                  <input id="backupFileName" className="security-input" value={backupFileName} onChange={(event) => setBackupFileName(event.target.value)} />
                 </div>
               </div>
               <div className="security-actions" style={{ marginTop: "16px" }}>
-                <button className="security-btn security-btn-primary" type="button" onClick={handleBackup} disabled={loading}>
-                  {loading ? "Running Backup..." : "Run Backup"}
+                <button
+                  className="security-btn security-btn-primary"
+                  type="button"
+                  onClick={handleBackup}
+                  disabled={running}
+                >
+                  {running ? "Running Backup..." : "Run Backup"}
                 </button>
               </div>
             </div>
@@ -135,29 +194,57 @@ const DatabaseBackup = () => {
           <div className="security-card">
             <div className="security-card-header">
               <div>
-                <h3>Backup Activity</h3>
-                <p>Track the latest backup message and the current configuration snapshot.</p>
+                <h3>Backup History</h3>
+                <p>Backups are stored on the server.</p>
               </div>
             </div>
             <div className="security-card-body">
-              <div className="security-kv">
-                <div className="security-kv-item">
-                  <span>Latest Log</span>
-                  <strong>{latestLog}</strong>
+              {historyError ? (
+                <div className="security-empty">
+                  <p>{historyError}</p>
+                  <button
+                    className="security-btn security-btn-secondary"
+                    type="button"
+                    onClick={() => loadHistory()}
+                  >
+                    Try Again
+                  </button>
                 </div>
-                <div className="security-kv-item">
-                  <span>File Name</span>
-                  <strong>{backupFileName}</strong>
+              ) : historyLoading && history.length === 0 ? (
+                <div className="security-empty">Loading backups...</div>
+              ) : history.length === 0 ? (
+                <div className="security-empty">No backups yet.</div>
+              ) : (
+                <div className="security-table-wrap">
+                  <table className="security-table">
+                    <thead>
+                      <tr>
+                        <th>File</th>
+                        <th>Status</th>
+                        <th>Started</th>
+                        <th>Finished</th>
+                        <th>Run By</th>
+                        <th>Location</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {history.map((backup) => (
+                        <tr key={backup.id}>
+                          <td>{backup.backupFileName || "-"}</td>
+                          <td>
+                            {backup.status || "-"}
+                            {backup.errorMessage ? <div>{backup.errorMessage}</div> : null}
+                          </td>
+                          <td>{formatDateTime(backup.startedAt)}</td>
+                          <td>{formatDateTime(backup.completedAt)}</td>
+                          <td>{personName(backup.performedBy)}</td>
+                          <td>{backup.backupLocation || "-"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-                <div className="security-kv-item">
-                  <span>Destination</span>
-                  <strong>{backupLocation || "/backups/"}</strong>
-                </div>
-              </div>
-              <div className="security-note" style={{ marginTop: "16px" }}>
-                This page submits the backup request to the backend and records the visible
-                status here. Actual file storage still depends on backend backup configuration.
-              </div>
+              )}
             </div>
           </div>
         </section>

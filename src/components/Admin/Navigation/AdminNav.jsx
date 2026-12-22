@@ -143,9 +143,9 @@ const AdminNav = () => {
           if (emails.length > 0) {
             nextItems.push({
               key: "mail-inbox",
-              title: "Mail Inbox",
+              title: "Support Emails",
               description: `${emails.length} mail item${emails.length > 1 ? "s" : ""} available`,
-              route: "/admin/mail-messenger/view-inbox-message",
+              route: "/email-support",
               count: emails.length,
               kind: "mail",
             });

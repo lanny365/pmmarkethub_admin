@@ -1,11 +1,12 @@
-import { apiRequest, apiRequestMultipart } from "./config";
+import { apiRequest, apiRequestBlob, apiRequestMultipart, requireOk } from "./config";
 
 const tryRequest = async (paths, method = "GET", body = null) => {
   let lastError = null;
 
   for (const path of paths) {
+    let payload;
     try {
-      return await apiRequest(path, method, body);
+      payload = await apiRequest(path, method, body);
     } catch (err) {
       lastError = err;
       const status = Number(err?.status || 0);
@@ -21,40 +22,20 @@ const tryRequest = async (paths, method = "GET", body = null) => {
       const isForbidden = status === 403;
       const shouldTryNextPath = isNotFound || isServerError || isForbidden;
       if (!shouldTryNextPath) break;
+      continue;
     }
+    // The path exists and answered, so a failure in the body is final.
+    return requireOk(payload);
   }
 
   throw lastError || new Error("Care API request failed");
 };
 
-const tryRequestMultipart = async (paths, method = "POST", formData) => {
-  let lastError = null;
-
-  for (const path of paths) {
-    try {
-      return await apiRequestMultipart(path, method, formData);
-    } catch (err) {
-      lastError = err;
-      const status = Number(err?.status || 0);
-      const message = String(err?.message || "").toLowerCase();
-      const isNotFound =
-        status === 404 ||
-        message.includes("not found") ||
-        message.includes("404") ||
-        message.includes("no static resource") ||
-        message.includes("no resource") ||
-        message.includes("no handler found");
-      const isServerError = status >= 500;
-      const isForbidden = status === 403;
-      const shouldTryNextPath = isNotFound || isServerError || isForbidden;
-      if (!shouldTryNextPath) break;
-    }
-  }
-
-  throw lastError || new Error("Care multipart API request failed");
-};
-
 const carePath = (legacyPath) => `/care-controller${legacyPath}`;
+
+// "/api/support/attachments/{userId}/{file}"
+export const isAttachmentUrl = (url) =>
+  /^\/api\/support\/attachments\/[\w-]+\/(?!\.{1,2}$)[\w.-]+$/.test(String(url || ""));
 
 export const careApi = {
   // Calls
@@ -136,17 +117,24 @@ export const careApi = {
       carePath(`/chats/${chatId}/messages`),
       carePath(`/chat/${chatId}/messages`),
     ]),
-  sendChatMessage: (chatId, payload) =>
-    tryRequest(
-      [
-        `/support/chats/${chatId}/messages`,
-        `/support/chat/${chatId}/messages`,
-        carePath(`/chats/${chatId}/messages`),
-        carePath(`/chat/${chatId}/messages`),
-      ],
-      "POST",
-      payload
-    ),
+  // Body: { message, attachmentUrl }
+  sendChatMessage: async (chatId, payload) =>
+    requireOk(await apiRequest(`/support/chats/${chatId}/messages`, "POST", payload)),
+  // Stores a chat attachment and returns { url, fileName, contentType, size }. ownerId is
+  // the customer's user id, so that they may open a file sent by staff.
+  uploadAttachment: async (file, ownerId) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    if (ownerId) formData.append("ownerId", ownerId);
+    const payload = await apiRequestMultipart("/support/attachments", "POST", formData);
+    return payload?.response ?? payload?.data ?? payload;
+  },
+  // Attachment links are typed in by other users, so only our own attachment path is ever
+  // requested: the call carries the staff member's token.
+  getAttachment: async (url) => {
+    if (!isAttachmentUrl(url)) throw new Error("This attachment link is not valid.");
+    return apiRequestBlob(url.replace(/^\/api/, ""));
+  },
 
   // Email
   getEmails: (page = 0, size = 20) =>
@@ -156,72 +144,8 @@ export const careApi = {
     ]),
   getEmailDetails: (ticketId) =>
     tryRequest([`/support/emails/${ticketId}`, carePath(`/emails/${ticketId}`)]),
-  replyToEmail: (ticketId, payload) =>
-    tryRequest(
-      [`/support/emails/${ticketId}/reply`, carePath(`/emails/${ticketId}/reply`)],
-      "POST",
-      payload
-    ),
-  replyToEmailMultipart: (ticketId, formData) =>
-    tryRequestMultipart(
-      [`/support/emails/${ticketId}/reply`, carePath(`/emails/${ticketId}/reply`)],
-      "POST",
-      formData
-    ),
-  composeEmail: (payload) =>
-    tryRequest(
-      [
-        "/support/emails/compose",
-        "/support/emails/send",
-        "/support/email/send",
-        carePath("/emails/compose"),
-      ],
-      "POST",
-      payload
-    ),
-  composeEmailMultipart: (formData) =>
-    tryRequestMultipart(
-      [
-        "/support/emails/compose",
-        "/support/emails/send",
-        "/support/email/send",
-        carePath("/emails/compose"),
-      ],
-      "POST",
-      formData
-    ),
-  markEmailRead: (ticketId, read = true) =>
-    tryRequest(
-      [
-        `/support/emails/${ticketId}/read`,
-        `/support/emails/${ticketId}/status`,
-        carePath(`/emails/${ticketId}/read`),
-        carePath(`/emails/${ticketId}/status`),
-      ],
-      "PUT",
-      { read }
-    ),
-  toggleEmailStar: (ticketId, starred = true) =>
-    tryRequest(
-      [
-        `/support/emails/${ticketId}/star`,
-        `/support/emails/${ticketId}/important`,
-        carePath(`/emails/${ticketId}/star`),
-        carePath(`/emails/${ticketId}/important`),
-      ],
-      "PUT",
-      { starred }
-    ),
-  archiveEmail: (ticketId) =>
-    tryRequest(
-      [
-        `/support/emails/${ticketId}/archive`,
-        carePath(`/emails/${ticketId}/archive`),
-      ],
-      "POST"
-    ),
-  deleteEmail: (ticketId) =>
-    tryRequest([`/support/emails/${ticketId}`, carePath(`/emails/${ticketId}`)], "DELETE"),
+  replyToEmail: async (ticketId, message) =>
+    requireOk(await apiRequest(`/support/emails/${ticketId}/reply`, "POST", { message })),
 
   // Social media
   getSocialMedia: () => tryRequest([carePath("/social-media"), "/support/social-media"]),

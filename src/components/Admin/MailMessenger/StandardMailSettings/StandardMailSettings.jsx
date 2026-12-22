@@ -1,9 +1,13 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import AdminNav from "../../Navigation/AdminNav";
+import { mailApi } from "../../../../lib/mailApi";
 import "../MailMessenger.css";
 import "./StandardMailSettings.css";
 
 const StandardMailSettings = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     yourEmailAddress: "",
     yourSenderName: "",
@@ -12,7 +16,35 @@ const StandardMailSettings = () => {
     emailSenderName: "",
     userPassword: "",
   });
-  const [attachedFiles, setAttachedFiles] = useState([]);
+  const [savedSmtpEmail, setSavedSmtpEmail] = useState("");
+  const [passwordSaved, setPasswordSaved] = useState(false);
+  // Saving stays off until the current settings are on screen, so a failed load can
+  // never overwrite them with blanks.
+  const [loaded, setLoaded] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const loadSettings = useCallback(async () => {
+    try {
+      const settings = await mailApi.getSettings();
+      setFormData({
+        yourEmailAddress: settings.emailAddress || "",
+        yourSenderName: settings.senderName || "",
+        emailAddress: settings.smtpEmailAddress || "",
+        emailPassword: "",
+        emailSenderName: settings.smtpSenderName || "",
+        userPassword: "",
+      });
+      setSavedSmtpEmail(settings.smtpEmailAddress || "");
+      setPasswordSaved(Boolean(settings.smtpPasswordSet));
+      setLoaded(true);
+    } catch (error) {
+      toast.error(error?.message || "Could not load your mail settings.");
+    }
+  }, []);
+
+  useEffect(() => {
+    loadSettings();
+  }, [loadSettings]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -22,23 +54,35 @@ const StandardMailSettings = () => {
     }));
   };
 
-  const handleSaveInformation = () => {
-    // TODO: Implement save functionality
-    console.log("Saving information", formData);
-  };
+  const smtpEmail = formData.emailAddress.trim();
+  const needsUserPassword = Boolean(formData.emailPassword) || smtpEmail !== savedSmtpEmail;
 
-  const handleFileAttach = () => {
-    // TODO: Implement file attachment
-    console.log("Attach files");
-  };
+  const handleSaveInformation = async () => {
+    if (needsUserPassword && !formData.userPassword) {
+      toast.error("Enter your login password to change the email account.");
+      return;
+    }
 
-  const handleFileDelete = () => {
-    setAttachedFiles([]);
-  };
+    const settings = {
+      emailAddress: formData.yourEmailAddress.trim(),
+      senderName: formData.yourSenderName.trim(),
+      smtpEmailAddress: smtpEmail,
+      smtpSenderName: formData.emailSenderName.trim(),
+    };
+    if (formData.emailPassword) settings.smtpEmailPassword = formData.emailPassword;
+    if (needsUserPassword) settings.userPassword = formData.userPassword;
 
-  const handleSendEmail = () => {
-    // TODO: Implement send email
-    console.log("Send email");
+    setSaving(true);
+    try {
+      await mailApi.saveSettings(settings);
+      toast.success("Mail settings saved.");
+      setFormData((prev) => ({ ...prev, emailPassword: "", userPassword: "" }));
+      await loadSettings();
+    } catch (error) {
+      toast.error(error?.message || "Could not save your mail settings.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -95,6 +139,18 @@ const StandardMailSettings = () => {
                     onChange={handleInputChange}
                     placeholder="Enter email address"
                   />
+                  {passwordSaved && (
+                    <small className="standard-hint">
+                      {smtpEmail !== savedSmtpEmail && !formData.emailPassword
+                        ? "Saving this without a new email password removes the saved one."
+                        : "If you change this, enter the new email password too."}
+                    </small>
+                  )}
+                  {!passwordSaved && (
+                    <small className="standard-hint">
+                      Optional. Without it, your emails go out from the company mailbox.
+                    </small>
+                  )}
                 </div>
                 <div className="standard-form-group">
                   <label className="standard-label">EMAIL PASSWORD:</label>
@@ -104,7 +160,8 @@ const StandardMailSettings = () => {
                     name="emailPassword"
                     value={formData.emailPassword}
                     onChange={handleInputChange}
-                    placeholder="Enter email password"
+                    placeholder={passwordSaved && smtpEmail === savedSmtpEmail ? "Saved - leave blank to keep it" : "Enter email password"}
+                    autoComplete="new-password"
                   />
                 </div>
                 <div className="standard-form-group">
@@ -126,59 +183,29 @@ const StandardMailSettings = () => {
                     name="userPassword"
                     value={formData.userPassword}
                     onChange={handleInputChange}
-                    placeholder="Enter user password"
+                    placeholder={needsUserPassword ? "Required: your login password" : "Your login password"}
+                    autoComplete="current-password"
                   />
                 </div>
               </div>
-              <button className="standard-save-btn" onClick={handleSaveInformation}>
-                SAVE INFORMATION
+              <button
+                type="button"
+                className="standard-save-btn"
+                onClick={handleSaveInformation}
+                disabled={!loaded || saving}
+              >
+                {saving ? "SAVING..." : "SAVE INFORMATION"}
               </button>
             </div>
 
-            {/* Bottom Section - Attachments and Send */}
             <div className="standard-settings-bottom-section">
-              <div className="standard-attachment-info">
-                <span className="standard-attachment-text">
-                  ATTACHMENT: {attachedFiles.length} FILE(S) ATTACHED AT THIS TIME.
-                </span>
-              </div>
-              <div className="standard-attachment-controls">
-                <div className="standard-attachment-box">
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#0867db"
-                    strokeWidth="2"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                </div>
-                <div className="standard-attachment-buttons">
-                  <button
-                    className="standard-attach-btn"
-                    onClick={handleFileAttach}
-                  >
-                    ATTACH FILES
-                  </button>
-                  <button
-                    className="standard-delete-btn"
-                    onClick={handleFileDelete}
-                    disabled={attachedFiles.length === 0}
-                  >
-                    DELETE
-                  </button>
-                </div>
-                <button
-                  className="standard-send-email-btn"
-                  onClick={handleSendEmail}
-                >
-                  SEND EMAIL
-                </button>
-              </div>
+              <button
+                type="button"
+                className="standard-attach-btn"
+                onClick={() => navigate("/admin/mail-messenger/standard-mail")}
+              >
+                WRITE AN EMAIL
+              </button>
             </div>
           </div>
         </div>

@@ -4,6 +4,7 @@ import AdminNav from "../../Navigation/AdminNav";
 import { useAuth } from "../../../../context/AuthContext";
 import { fetchSecurityUsers } from "../../SecuritySetup/shared/securityUtils";
 import { careApi } from "../../../../lib/careApi";
+import { mailApi, validateMail } from "../../../../lib/mailApi";
 import "../MailMessenger.css";
 import "./ComposeMail.css";
 
@@ -120,24 +121,17 @@ const ComposeMail = () => {
 
   const handleSend = async () => {
     const recipient = form.recipientEmail.trim();
-    const subject = form.subject.trim();
-    const message = form.message.trim();
-
-    if (!recipient || !subject || !message) {
-      toast.error("Please complete recipient, subject, and message.");
+    const mail = { to: recipient, subject: form.subject, body: form.message };
+    const problem = validateMail(mail);
+    if (problem) {
+      toast.error(problem);
       return;
     }
 
     setSending(true);
 
     try {
-      await careApi.composeEmail({
-        to: recipient,
-        recipientEmail: recipient,
-        subject,
-        message,
-        from: user?.email || "",
-      });
+      await mailApi.sendStandard(mail);
 
       toast.success(`Mail sent successfully to ${recipient}`);
       handleClear();

@@ -102,8 +102,7 @@ const MailMessenger = () => {
                 <div className="mail-hub-card-copy">
                   <strong>Compose Mail</strong>
                   <span>
-                    Draft internal notices and external mails from the same cleaner
-                    mail area.
+                    Send an email to a registered user or any other address.
                   </span>
                 </div>
                 <span className="mail-hub-arrow">›</span>
@@ -113,7 +112,7 @@ const MailMessenger = () => {
                 <div className="mail-hub-icon">SN</div>
                 <div className="mail-hub-card-copy">
                   <strong>Sent Mail</strong>
-                  <span>Review sent communication history and inspect each outgoing message.</span>
+                  <span>Internal mail you sent to other staff.</span>
                 </div>
                 <span className="mail-hub-arrow">›</span>
               </Link>
@@ -124,8 +123,8 @@ const MailMessenger = () => {
               >
                 <div className="mail-hub-icon">IN</div>
                 <div className="mail-hub-card-copy">
-                  <strong>Inbox Review</strong>
-                  <span>Monitor incoming messages and keep admin communication organized.</span>
+                  <strong>Internal Mail Inbox</strong>
+                  <span>Read, reply to and compose mail between staff.</span>
                 </div>
                 <span className="mail-hub-arrow">›</span>
               </Link>

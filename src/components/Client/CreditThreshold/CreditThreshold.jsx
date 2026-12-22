@@ -183,7 +183,7 @@ const CreditThreshold = () => {
               <input type="checkbox" disabled={!isAdmin}
                 checked={settingsForm.enforcementEnabled}
                 onChange={(e) => setSettingsForm({ ...settingsForm, enforcementEnabled: e.target.checked })} />
-              Block credit sales that exceed the customer's available credit
+              Block credit sales and mobile app instalment orders that exceed the customer's available credit
             </label>
             {isAdmin ? (
               <button type="button" className="btn btn-primary mt-3" onClick={saveSettings} disabled={savingSettings}>

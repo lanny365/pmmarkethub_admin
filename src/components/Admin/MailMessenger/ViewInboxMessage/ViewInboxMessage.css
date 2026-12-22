@@ -128,6 +128,42 @@
   text-align: right;
 }
 
+.inbox-mail-item.unread .inbox-mail-subject {
+  font-weight: 700;
+  color: #0867db;
+}
+
+.inbox-mail-state {
+  margin: 0;
+  padding: 40px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.inbox-mail-state p {
+  margin-bottom: 16px;
+}
+
+.inbox-mail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.inbox-mail-pager {
+  justify-content: center;
+  padding: 20px;
+  font-size: 14px;
+}
+
+.inbox-mail-actions button:disabled,
+.sent-mail-detail button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
 /* Fluid layout: sidebar stacks above the list on tablets/phones and the mail
    rows are allowed to shrink instead of widening the page. */
 .inbox-view-parent {

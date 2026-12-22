@@ -265,6 +265,23 @@
   background: #f5f7fa;
 }
 
+.composer-attachment {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.composer-attachment button {
+  border: 0;
+  background: transparent;
+  color: #b42318;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .composer-input {
   width: 100%;
   min-height: 70px;

@@ -64,11 +64,27 @@ const normalizeEndpoint = (endpoint = "") => {
   return nextEndpoint;
 };
 
+// Request bodies are logged for debugging, so passwords and other secrets are masked first.
+const SECRET_KEY = /password|passcode|otp|token|secret|cvv|^pin$/i;
+const maskSecrets = (body) =>
+  JSON.stringify(body, (key, value) =>
+    SECRET_KEY.test(key) && value ? "***" : value
+  );
+
 const getApiErrorMessage = (errorData, fallback) => {
   if (!errorData) return fallback;
 
   if (typeof errorData === "string") {
     return errorData.trim() || fallback;
+  }
+
+  // Many endpoints answer { message: "failure", response: "the real reason" }.
+  if (
+    /^(failure|failed|error)$/i.test(String(errorData.message || "").trim()) &&
+    typeof errorData.response === "string" &&
+    errorData.response.trim()
+  ) {
+    return errorData.response.trim();
   }
 
   const directMessage =
@@ -101,6 +117,18 @@ const getApiErrorMessage = (errorData, fallback) => {
   }
 
   return fallback;
+};
+
+// Some endpoints (orders, wallet, support chat...) answer HTTP 200 while the body carries
+// { status: 400, message }. Passes a good payload through and throws for a failed one.
+export const requireOk = (payload) => {
+  const bodyStatus = Number(payload?.status);
+  if (bodyStatus >= 400) {
+    const error = new Error(getApiErrorMessage(payload, `Request failed (${bodyStatus})`));
+    error.status = bodyStatus;
+    throw error;
+  }
+  return payload;
 };
 
 export const apiRequest = async (
@@ -154,8 +182,7 @@ export const apiRequest = async (
       console.log("═══════════════════════════════════════════════════════════");
       console.log("apiRequest: Endpoint:", endpoint);
       console.log("apiRequest: Method:", method);
-      console.log("apiRequest: Body object:", body);
-      console.log("apiRequest: Stringified body:", options.body);
+      console.log("apiRequest: Body:", maskSecrets(body));
       console.log("apiRequest: Body keys:", Object.keys(body));
       console.log("═══════════════════════════════════════════════════════════");
     }
@@ -198,12 +225,7 @@ export const apiRequest = async (
 
     try {
       const errorData = await response.clone().json();
-      authMessage =
-        errorData?.message ||
-        errorData?.error ||
-        errorData?.response?.message ||
-        errorData?.response ||
-        authMessage;
+      authMessage = getApiErrorMessage(errorData, authMessage);
     } catch {
       try {
         const text = await response.clone().text();
@@ -277,6 +299,39 @@ export const apiRequest = async (
   }
 };
 
+// GET a protected file (e.g. a support attachment) as a Blob, with the same auth and
+// branch headers as apiRequest. The caller owns any object URL it creates from it.
+export const apiRequestBlob = async (endpoint) => {
+  const token = fetchAuthToken();
+  if (!token) throw new Error("No authentication token found");
+
+  const headers = { Authorization: `Bearer ${token}` };
+  const activeBranchId = getActiveBranchId();
+  if (activeBranchId) headers["X-Branch-Id"] = activeBranchId;
+
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${normalizeEndpoint(endpoint)}`, { headers });
+  } catch {
+    throw new Error("Unable to reach server. Please try again.");
+  }
+
+  if (!response.ok) {
+    const sessionExpired = response.status === 401 && !isMockSessionToken(token);
+    if (sessionExpired) dispatchSessionExpired();
+    const errorData = await response.json().catch(() => null);
+    const error = new Error(
+      sessionExpired
+        ? "Your session has expired. Please log in again."
+        : getApiErrorMessage(errorData, `Could not load the file (${response.status})`)
+    );
+    error.status = response.status;
+    throw error;
+  }
+
+  return response.blob();
+};
+
 // Function to manually construct multipart/form-data body
 const buildMultipartBody = (formData, boundary) => {
   const parts = [];
@@ -328,7 +383,7 @@ export const apiRequestMultipart = async (
     
     if (value instanceof File) {
       // File header
-      bodyParts.push(encoder.encode(`Content-Disposition: form-data; name="${key}"; filename="${value.name}"\r\n`));
+      bodyParts.push(encoder.encode(`Content-Disposition: form-data; name="${key}"; filename="${value.name.replace(/"/g, "%22")}"\r\n`));
       bodyParts.push(encoder.encode(`Content-Type: ${value.type || 'application/octet-stream'}\r\n\r\n`));
       // Read file as ArrayBuffer
       const fileBuffer = await value.arrayBuffer();
@@ -376,6 +431,12 @@ export const apiRequestMultipart = async (
     xhr.onload = function () {
       // Handle auth failures
       if (xhr.status === 401 || xhr.status === 403) {
+        let forbiddenMessage = "Forbidden (403)";
+        try {
+          forbiddenMessage = getApiErrorMessage(JSON.parse(xhr.responseText), forbiddenMessage);
+        } catch {
+          // keep default message
+        }
         if (requiresAuth) {
           const sessionExpired = xhr.status === 401 && !isMockSessionToken(token);
           const authError = new Error(
@@ -383,7 +444,7 @@ export const apiRequestMultipart = async (
               ? "Unauthorized in mock session"
               : sessionExpired
                 ? "Your session has expired. Please log in again."
-                : "Forbidden (403)"
+                : forbiddenMessage
           );
           authError.status = xhr.status;
           authError.shouldRedirectToLogin = sessionExpired;
@@ -392,7 +453,7 @@ export const apiRequestMultipart = async (
           return;
         }
         const accessError = new Error(
-          xhr.status === 403 ? "Forbidden (403)" : "Unauthorized (401)"
+          xhr.status === 403 ? forbiddenMessage : "Unauthorized (401)"
         );
         accessError.status = xhr.status;
         reject(accessError);
@@ -416,8 +477,7 @@ export const apiRequestMultipart = async (
           console.error("apiRequestMultipart: Error response keys:", Object.keys(errorData));
           console.error("═══════════════════════════════════════════════════════════");
           
-          if (errorData.message) errorMessage = errorData.message;
-          if (errorData.error) errorMessage = errorData.error;
+          errorMessage = getApiErrorMessage(errorData, errorMessage);
           if (errorData.errors) {
             errorDetails = errorData.errors;
             const errorMessages = Array.isArray(errorData.errors) 

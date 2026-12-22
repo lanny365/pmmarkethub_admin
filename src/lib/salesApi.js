@@ -1,4 +1,4 @@
-import { apiRequest } from "./config";
+import { apiRequest, requireOk } from "./config";
 
 const unwrapResponse = (payload) => payload?.response ?? payload?.data ?? payload ?? {};
 
@@ -27,7 +27,7 @@ export const salesApi = {
   // comments }. Returns { authorizationUrl, reference }.
   initializeCreditFirstInstallmentPayment: async (body) => {
     const payload = await apiRequest("/sales/credit/first-installment/initialize-payment", "POST", body);
-    return unwrapResponse(payload);
+    return unwrapResponse(requireOk(payload));
   },
 
   // Verifies a first-installment Paystack payment on return and, on success, files the
@@ -38,7 +38,7 @@ export const salesApi = {
       `/sales/credit/first-installment/verify-payment/${encodeURIComponent(reference)}`,
       "GET",
     );
-    return unwrapResponse(payload);
+    return unwrapResponse(requireOk(payload));
   },
 
   // Initializes a Paystack hosted checkout to collect the next due installment on an

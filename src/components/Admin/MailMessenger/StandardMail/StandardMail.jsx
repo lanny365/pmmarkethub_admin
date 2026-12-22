@@ -1,18 +1,31 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 import AdminNav from "../../Navigation/AdminNav";
+import { MAX_MAIL_ATTACHMENT_BYTES, mailApi, validateMail } from "../../../../lib/mailApi";
 import "../MailMessenger.css";
 import "./StandardMail.css";
 
+const EMPTY_MAIL = { to: "", cc: "", subject: "", body: "" };
+
 const StandardMail = () => {
-  const [formData, setFormData] = useState({
-    emailAddress: "",
-    senderName: "",
-    to: "",
-    cc: "",
-    subject: "",
-    body: "",
-  });
+  const [sender, setSender] = useState({ emailAddress: "", senderName: "" });
+  const [formData, setFormData] = useState(EMPTY_MAIL);
   const [attachedFiles, setAttachedFiles] = useState([]);
+  const [sending, setSending] = useState(false);
+  const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    mailApi
+      .getSettings()
+      .then((settings) =>
+        setSender({
+          emailAddress: settings.emailAddress || "",
+          senderName: settings.senderName || "",
+        })
+      )
+      .catch((error) => toast.error(error?.message || "Could not load your mail settings."));
+  }, []);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -22,21 +35,45 @@ const StandardMail = () => {
     }));
   };
 
-  const handleFileAttach = () => {
-    // TODO: Implement file attachment
-    console.log("Attach files");
+  const handleFileAttach = () => fileInputRef.current?.click();
+
+  const handleFilesPicked = (event) => {
+    const files = [...attachedFiles, ...Array.from(event.target.files || [])];
+    event.target.value = ""; // lets the same file be picked again after a delete
+    if (files.reduce((total, file) => total + file.size, 0) > MAX_MAIL_ATTACHMENT_BYTES) {
+      toast.error("Attachments must be 8 MB or less in total.");
+      return;
+    }
+    setAttachedFiles(files);
   };
 
   const handleFileDelete = () => {
     setAttachedFiles([]);
   };
 
-  const handleSendEmail = () => {
-    // TODO: Implement send email
-    console.log("Send email", formData);
+  const handleSendEmail = async () => {
+    const mail = { ...formData, files: attachedFiles };
+    const problem = validateMail(mail);
+    if (problem) {
+      toast.error(problem);
+      return;
+    }
+
+    setSending(true);
+    try {
+      await mailApi.sendStandard(mail);
+      toast.success("Email sent.");
+      setFormData(EMPTY_MAIL);
+      setAttachedFiles([]);
+    } catch (error) {
+      toast.error(error?.message || "Could not send the email.");
+    } finally {
+      setSending(false);
+    }
   };
 
-  const isSendDisabled = !formData.to || !formData.subject || !formData.body;
+  const isSendDisabled =
+    sending || !formData.to.trim() || !formData.subject.trim() || !formData.body.trim();
 
   return (
     <div className="admin-container">
@@ -53,11 +90,14 @@ const StandardMail = () => {
               <input
                 type="email"
                 className="standard-input"
-                name="emailAddress"
-                value={formData.emailAddress}
-                onChange={handleInputChange}
-                placeholder="Enter your email address"
+                value={sender.emailAddress}
+                placeholder="Not set"
+                readOnly
               />
+              <small className="standard-hint">
+                Replies go to this address.{" "}
+                <Link to="/admin/mail-messenger/standard-mail-settings">Change in settings</Link>
+              </small>
             </div>
 
             {/* Your Sender Name */}
@@ -66,10 +106,9 @@ const StandardMail = () => {
               <input
                 type="text"
                 className="standard-input"
-                name="senderName"
-                value={formData.senderName}
-                onChange={handleInputChange}
-                placeholder="Enter sender name"
+                value={sender.senderName}
+                placeholder="Not set"
+                readOnly
               />
             </div>
 
@@ -82,7 +121,8 @@ const StandardMail = () => {
                 name="to"
                 value={formData.to}
                 onChange={handleInputChange}
-                placeholder="Enter recipient email"
+                disabled={sending}
+                placeholder="Enter recipient email (separate several with commas)"
               />
             </div>
 
@@ -95,6 +135,7 @@ const StandardMail = () => {
                 name="cc"
                 value={formData.cc}
                 onChange={handleInputChange}
+                disabled={sending}
                 placeholder="Enter CC email (optional)"
               />
             </div>
@@ -108,6 +149,7 @@ const StandardMail = () => {
                 name="subject"
                 value={formData.subject}
                 onChange={handleInputChange}
+                disabled={sending}
                 placeholder="Enter email subject"
               />
             </div>
@@ -120,6 +162,7 @@ const StandardMail = () => {
                 name="body"
                 value={formData.body}
                 onChange={handleInputChange}
+                disabled={sending}
                 placeholder="Enter your message"
                 rows={8}
               />
@@ -131,9 +174,26 @@ const StandardMail = () => {
                 <span className="standard-attachment-text">
                   ATTACHMENT: {attachedFiles.length} FILE(S) ATTACHED AT THIS TIME.
                 </span>
+                {attachedFiles.length > 0 && (
+                  <ul className="standard-attachment-list">
+                    {attachedFiles.map((file, index) => (
+                      <li key={`${file.name}-${index}`}>{file.name}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                hidden
+                onChange={handleFilesPicked}
+              />
               <div className="standard-attachment-controls">
-                <div className="standard-attachment-box">
+                <div
+                  className="standard-attachment-box"
+                  onClick={sending ? undefined : handleFileAttach}
+                >
                   <svg
                     width="24"
                     height="24"
@@ -151,13 +211,14 @@ const StandardMail = () => {
                   <button
                     className="standard-attach-btn"
                     onClick={handleFileAttach}
+                    disabled={sending}
                   >
                     ATTACH FILES
                   </button>
                   <button
                     className="standard-delete-btn"
                     onClick={handleFileDelete}
-                    disabled={attachedFiles.length === 0}
+                    disabled={sending || attachedFiles.length === 0}
                   >
                     DELETE
                   </button>
@@ -172,7 +233,7 @@ const StandardMail = () => {
                 onClick={handleSendEmail}
                 disabled={isSendDisabled}
               >
-                SEND EMAIL
+                {sending ? "SENDING..." : "SEND EMAIL"}
               </button>
             </div>
           </div>

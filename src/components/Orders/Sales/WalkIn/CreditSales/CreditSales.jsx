@@ -1388,7 +1388,7 @@ import "./CreditSales.css";
 import { FaTimes, FaSearch, FaChevronDown } from "react-icons/fa";
 import { IoGridOutline } from "react-icons/io5";
 import * as XLSX from "xlsx";
-import { apiRequest } from "../../../../../lib/config";
+import { apiRequest, requireOk } from "../../../../../lib/config";
 import { fetchSellableProducts } from "../../../../../lib/inventoryApi";
 import { salesApi } from "../../../../../lib/salesApi";
 import { useAuth } from "../../../../../context/AuthContext";
@@ -1418,6 +1418,7 @@ const CreditSales = ({ toggleCdsModal }) => {
       quantity: "1",
       discount: "0",
       coupon: "",
+      serialNumbers: [],
     },
     customerInfo: {
       customerName: "",
@@ -1478,6 +1479,31 @@ const CreditSales = ({ toggleCdsModal }) => {
   const [success, setSuccess] = useState("");
   const [generatedSchedule, setGeneratedSchedule] = useState(null);
   const [payingFirstInstallment, setPayingFirstInstallment] = useState(false);
+
+  // Everything the repayment schedule depends on. Any change to it drops the schedule, so
+  // MAKE PAYMENT stays locked (see canPayFirstInstallment) until GENERATE REPAYMENT
+  // SCHEDULE is run again for the new terms. Serial numbers are left out on purpose.
+  const scheduleTerms = JSON.stringify([
+    formData.productInfo.productId,
+    formData.productInfo.productName,
+    formData.productInfo.price,
+    formData.productInfo.unitPrice,
+    formData.productInfo.quantity,
+    formData.productInfo.discount,
+    formData.loanInfo.productAmount,
+    formData.loanInfo.loanType,
+    formData.loanInfo.paymentOption,
+    formData.loanInfo.repaymentMethod,
+    formData.loanInfo.duration,
+    formData.loanInfo.rate,
+    formData.loanInfo.startDate,
+    formData.loanInfo.upfrontCharges,
+  ]);
+  const scheduleTermsRef = useRef(scheduleTerms);
+  useEffect(() => {
+    scheduleTermsRef.current = scheduleTerms;
+    setGeneratedSchedule(null);
+  }, [scheduleTerms]);
 
   // Set once the first-installment Paystack payment is verified as successful — the
   // credit sale draft has already been filed for admin approval at that point, so the
@@ -1787,6 +1813,7 @@ const CreditSales = ({ toggleCdsModal }) => {
         quantity: quantity.toString(),
         discount: "0",
         coupon: "",
+        serialNumbers: [""],
       },
       loanInfo: {
         ...prev.loanInfo,
@@ -1833,29 +1860,37 @@ const CreditSales = ({ toggleCdsModal }) => {
   const handleChange = (e, section, field) => {
     const value = e.target.value;
     
-    setFormData((prev) => ({
-      ...prev,
-      [section]: {
-        ...prev[section],
-        [field]: value,
-      },
-    }));
+    setFormData((prev) => {
+      const nextSection = { ...prev[section], [field]: value };
+      // One serial number box per unit: resize the list whenever the quantity changes,
+      // keeping whatever has already been typed into the boxes that remain.
+      if (section === "productInfo" && field === "quantity") {
+        const count = Math.max(parseInt(value) || 0, 0);
+        const current = prev.productInfo.serialNumbers || [];
+        nextSection.serialNumbers = Array.from({ length: count }, (_, i) => current[i] || "");
+      }
+      return { ...prev, [section]: nextSection };
+    });
 
     // Auto-calculate product amount when quantity or discount changes
     if (section === "productInfo" && (field === "price" || field === "quantity" || field === "discount")) {
       setTimeout(() => {
-        const price = parseFloat(formData.productInfo.price) || 0;
-        const quantity = parseInt(formData.productInfo.quantity) || 1;
-        const discount = parseFloat(formData.productInfo.discount) || 0;
-        const productAmount = price * quantity * (1 - discount/100);
-        
-        setFormData(prev => ({
-          ...prev,
-          loanInfo: {
-            ...prev.loanInfo,
-            productAmount: productAmount.toFixed(2)
-          }
-        }));
+        // Read from the latest state: the closed-over formData still holds the values
+        // from before this change, so the amount used to lag one edit behind.
+        setFormData(prev => {
+          const price = parseFloat(prev.productInfo.price) || 0;
+          const quantity = parseInt(prev.productInfo.quantity) || 1;
+          const discount = parseFloat(prev.productInfo.discount) || 0;
+          const productAmount = price * quantity * (1 - discount/100);
+
+          return {
+            ...prev,
+            loanInfo: {
+              ...prev.loanInfo,
+              productAmount: productAmount.toFixed(2)
+            }
+          };
+        });
         
         setTimeout(() => {
           updateLoanCalculations();
@@ -1869,16 +1904,19 @@ const CreditSales = ({ toggleCdsModal }) => {
         updateLoanCalculations();
       }, 50);
     }
-
-    // Changing the duration after a schedule was generated makes that schedule stale -
-    // MAKE PAYMENT must lock again until GENERATE REPAYMENT SCHEDULE is re-run for the
-    // new duration (see canPayFirstInstallment, which requires generatedSchedule).
-    // Same for the payment option: it reshapes the schedule (e.g. 50% upfront), so the
-    // first installment amount has to be recomputed.
-    if (section === "loanInfo" && (field === "duration" || field === "paymentOption")) {
-      setGeneratedSchedule(null);
-    }
   };
+
+  const handleSerialNumberChange = (index, value) => {
+    setFormData((prev) => {
+      const serialNumbers = [...(prev.productInfo.serialNumbers || [])];
+      serialNumbers[index] = value;
+      return { ...prev, productInfo: { ...prev.productInfo, serialNumbers } };
+    });
+  };
+
+  // Serial numbers are optional, so blank boxes are dropped.
+  const getSerialNumbers = () =>
+    (formData.productInfo.serialNumbers || []).map((s) => s.trim()).filter(Boolean);
 
   const handleFulfillmentTypeChange = (value) => {
     setFormData((prev) => ({ ...prev, fulfillmentType: value }));
@@ -1914,7 +1952,14 @@ const CreditSales = ({ toggleCdsModal }) => {
       setLoading(true);
       setError("");
 
-      const response = await apiRequest("/sales/loan/calculate-schedule", "POST", loanData);
+      const response = requireOk(await apiRequest("/sales/loan/calculate-schedule", "POST", loanData));
+
+      // The sale was edited while the schedule was on its way back, so it no longer applies.
+      if (scheduleTermsRef.current !== scheduleTerms) {
+        setError("The sale was changed. Please generate the repayment schedule again.");
+        setTimeout(() => setError(""), 5000);
+        return;
+      }
       
       let scheduleData = null;
       if (response?.response) {
@@ -1963,17 +2008,15 @@ const CreditSales = ({ toggleCdsModal }) => {
     }
   };
 
-  // First installment amount owed. Prefers the backend-generated schedule's first
-  // row/monthlyPayment when available, otherwise falls back to the monthly payment
-  // computed client-side (updateLoanCalculations) so the pay button works before the
-  // repayment schedule has been generated.
+  // First installment amount owed, from the backend-generated schedule only. Without a
+  // schedule for the current terms there is no amount to charge.
   const getFirstInstallmentAmount = () => {
-    const firstPayment = generatedSchedule?.payments?.[0];
+    if (!generatedSchedule) return 0;
+    const firstPayment = generatedSchedule.payments?.[0];
     const amount = parseFloat(
       firstPayment?.amountDue ??
         firstPayment?.totalPayment ??
-        generatedSchedule?.monthlyPayment ??
-        formData.loanInfo.monthlyPayment
+        generatedSchedule.monthlyPayment
     );
     return Number.isFinite(amount) ? amount : 0;
   };
@@ -2049,6 +2092,14 @@ const CreditSales = ({ toggleCdsModal }) => {
       return;
     }
 
+    const serialNumbers = getSerialNumbers();
+    const duplicate = serialNumbers.find((s, i) => serialNumbers.indexOf(s) !== i);
+    if (duplicate) {
+      setError(`Serial number "${duplicate}" has already been entered`);
+      setTimeout(() => setError(""), 3000);
+      return;
+    }
+
     setPayingFirstInstallment(true);
     try {
       const callbackUrl = `${window.location.origin}/orders/credit-sales/first-installment/callback`;
@@ -2069,7 +2120,8 @@ const CreditSales = ({ toggleCdsModal }) => {
           discount: ((parseFloat(formData.productInfo.price) || 0)
             * (parseInt(formData.productInfo.quantity) || 1)
             * ((parseFloat(formData.productInfo.discount) || 0) / 100)),
-          coupon: formData.productInfo.coupon || ""
+          coupon: formData.productInfo.coupon || "",
+          serialNumbers
         },
         customerInfo: {
           customerName: formData.customerInfo.customerName || "",
@@ -2183,7 +2235,7 @@ Phone: ${formData.customerInfo.phoneNumber}
 Address: ${formData.customerInfo.address}
 
 PRODUCT
-${formData.productInfo.productName} - Qty: ${quantity} x ₦${price.toLocaleString()} = ₦${productTotal.toLocaleString()}
+${formData.productInfo.productName} - Qty: ${quantity} x ₦${price.toLocaleString()} = ₦${productTotal.toLocaleString()}${getSerialNumbers().length ? `\n   S/N: ${getSerialNumbers().join(", ")}` : ""}
 
 LOAN INFO
 Loan Type: ${formData.loanInfo.loanType}
@@ -2193,7 +2245,7 @@ Repayment Method: ${formData.loanInfo.repaymentMethod}
 Duration: ${formData.loanInfo.duration} months
 Interest Rate: ${formData.loanInfo.rate}%
 Monthly Payment: ₦${(parseFloat(formData.loanInfo.monthlyPayment) || 0).toLocaleString()}
-First Installment: ${formatCurrency(getFirstInstallmentAmount())}
+First Installment: ${generatedSchedule ? formatCurrency(getFirstInstallmentAmount()) : "N/A"}
 
 Reference: ${paidReference || formData.productInfo.referenceNo}
     `;
@@ -2442,6 +2494,24 @@ Reference: ${paidReference || formData.productInfo.referenceNo}
                   />
                 </div>
               </div>
+
+              {formData.productInfo.productName && (formData.productInfo.serialNumbers || []).length > 0 && (
+                <div className="csh-field">
+                  <label>PRODUCT SERIAL NUMBER{formData.productInfo.serialNumbers.length > 1 ? "S" : ""}</label>
+                  <div className="csh-grid-3">
+                    {formData.productInfo.serialNumbers.map((serial, i) => (
+                      <input
+                        key={i}
+                        type="text"
+                        value={serial}
+                        onChange={(e) => handleSerialNumberChange(i, e.target.value)}
+                        className="csh-input"
+                        placeholder={`Serial number ${i + 1}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -2870,7 +2940,9 @@ Reference: ${paidReference || formData.productInfo.referenceNo}
                 ? "OPENING PAYSTACK..."
                 : isPaid
                 ? "PAYMENT COMPLETED"
-                : `💳 MAKE PAYMENT (${formatCurrency(getFirstInstallmentAmount())})`}
+                : generatedSchedule
+                ? `💳 MAKE PAYMENT (${formatCurrency(getFirstInstallmentAmount())})`
+                : "💳 MAKE PAYMENT"}
             </button>
             <button
               type="button"

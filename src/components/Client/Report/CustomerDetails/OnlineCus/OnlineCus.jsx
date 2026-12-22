@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./OnlineCusModal.css";
 import { FaTimes, FaChevronLeft, FaChevronRight, FaFileExcel, FaCheck } from "react-icons/fa";
 import { IoGridOutline } from "react-icons/io5";
-import { apiRequest } from "../../../../../lib/config";
-import * as XLSX from "xlsx";
+import { exportCustomerReport, fetchCustomerPage, matchesSearch } from "../../customerReport";
 
 const OnlineCus = ({ closeModal }) => {
   const [customers, setCustomers] = useState([]);
@@ -17,61 +16,21 @@ const OnlineCus = ({ closeModal }) => {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [showDateFilters, setShowDateFilters] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  // The dates the table is showing: typed dates count only once Apply is pressed.
+  const [appliedDates, setAppliedDates] = useState({ startDate: "", endDate: "" });
 
-  const fetchOnlineCustomers = async (page = 0, appliedStartDate = startDate, appliedEndDate = endDate) => {
+  const fetchOnlineCustomers = async (page = 0, dates = appliedDates) => {
     try {
       setLoading(true);
       setApiError("");
-
-      const params = new URLSearchParams({
-        page: String(page),
-        size: String(pageSize),
-      });
-
-      if (appliedStartDate) params.append("startDate", appliedStartDate);
-      if (appliedEndDate) params.append("endDate", appliedEndDate);
-
-      const endpoint = `/admin/customers/online/report?${params.toString()}`;
-      const response = await apiRequest(endpoint, "GET", null, true);
-
-      let customersList = [];
-      let totalCount = 0;
-
-      if (response?.response?.content && Array.isArray(response.response.content)) {
-        customersList = response.response.content;
-        totalCount = response.response.totalElements || customersList.length;
-      } else if (response?.content && Array.isArray(response.content)) {
-        customersList = response.content;
-        totalCount = response.totalElements || response.total || customersList.length;
-      } else if (Array.isArray(response)) {
-        customersList = response;
-        totalCount = response.length;
-      } else if (response?.data && Array.isArray(response.data)) {
-        customersList = response.data;
-        totalCount = response.total || customersList.length;
-      }
-
-      const formattedCustomers = customersList.map((customer, index) => ({
-        id: customer.id || customer.customerId || `temp-${index}`,
-        sn: index + 1,
-        firstName: customer.firstName || customer.firstname || customer.givenName || "",
-        surname: customer.surname || customer.lastName || customer.lastname || customer.familyName || "",
-        email: customer.email || customer.emailAddress || "",
-        gender: customer.gender || customer.sex || "",
-        accountNumber: customer.accountNumber || customer.accountNo || customer.account || "",
-        status: customer.status || (customer.suspended ? "Suspended" : "Verified") || "Verified",
-        suspended: customer.suspended || false,
-        customerType: customer.customerType || "ONLINE",
-        dateCreated: customer.dateCreated || customer.createdAt || customer.registrationDate || "",
-      }));
-
-      setCustomers(formattedCustomers);
-      setTotalItems(totalCount);
-      setTotalPages(Math.ceil(totalCount / pageSize) || 1);
+      const result = await fetchCustomerPage("online", { page, size: pageSize, ...dates });
+      setCustomers(result.customers);
+      setTotalItems(result.total);
+      setTotalPages(Math.ceil(result.total / pageSize) || 1);
       setCurrentPage(page);
     } catch (error) {
-      console.error("Error fetching online customer report:", error);
-      setApiError("Failed to load online customers report. Please try again.");
+      setApiError(error?.message || "Could not load the online customers.");
       setCustomers([]);
       setTotalItems(0);
       setTotalPages(1);
@@ -84,30 +43,21 @@ const OnlineCus = ({ closeModal }) => {
     fetchOnlineCustomers(0);
   }, []);
 
-  const handleDateFilterApply = () => {
-    fetchOnlineCustomers(0, startDate, endDate);
+  const applyDates = (dates) => {
+    setAppliedDates(dates);
+    fetchOnlineCustomers(0, dates);
   };
+
+  const handleDateFilterApply = () => applyDates({ startDate, endDate });
 
   const handleClearDateFilters = () => {
     setStartDate("");
     setEndDate("");
-    fetchOnlineCustomers(0, "", "");
+    applyDates({ startDate: "", endDate: "" });
   };
 
-  const filteredCustomers = customers.filter((cust) => {
-    if (!searchTerm.trim()) return true;
-
-    const searchLower = searchTerm.toLowerCase();
-    const fullName = `${cust.firstName || ""} ${cust.surname || ""}`.toLowerCase();
-    const email = cust.email?.toLowerCase() || "";
-    const accountNumber = cust.accountNumber?.toString() || "";
-
-    return (
-      fullName.includes(searchLower) ||
-      email.includes(searchLower) ||
-      accountNumber.includes(searchTerm)
-    );
-  });
+  // The server returns one page at a time; the search narrows the page on screen.
+  const filteredCustomers = customers.filter((customer) => matchesSearch(customer, searchTerm));
 
   const getStatusBadgeColor = (status) => {
     if (status?.toLowerCase() === "verified") return "#0867db";
@@ -122,61 +72,22 @@ const OnlineCus = ({ closeModal }) => {
     }
   };
 
-  const handleExportExcel = () => {
+  // Covers every page, with the applied dates and the search text.
+  const handleExportExcel = async () => {
     try {
-      if (filteredCustomers.length === 0) {
-        setApiError("No online customers to export.");
-        return;
-      }
-
+      setExporting(true);
       setApiError("");
-
-      const rows = filteredCustomers.map((customer, index) => ({
-        sn: index + 1,
-        name: `${customer.firstName || ""} ${customer.surname || ""}`.trim() || "N/A",
-        email: customer.email || "N/A",
-        gender: customer.gender
-          ? customer.gender === "MALE"
-            ? "M"
-            : customer.gender === "FEMALE"
-              ? "F"
-              : customer.gender.charAt(0).toUpperCase()
-          : "N/A",
-        accountNumber: customer.accountNumber || "N/A",
-        status: customer.status || "N/A",
-      }));
-
-      const worksheet = XLSX.utils.aoa_to_sheet([
-        ["Online Customers Information Report"],
-        ["Generated At", new Date().toLocaleString()],
-        ["Start Date", startDate || "N/A"],
-        ["End Date", endDate || "N/A"],
-        [],
-      ]);
-
-      XLSX.utils.sheet_add_json(worksheet, rows, { origin: "A6", skipHeader: false });
-      worksheet["!cols"] = [
-        { wch: 8 },
-        { wch: 28 },
-        { wch: 30 },
-        { wch: 10 },
-        { wch: 20 },
-        { wch: 16 },
-      ];
-      worksheet["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 5 } }];
-
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, "Online Customers");
-      XLSX.writeFile(workbook, `online-customers-${new Date().toISOString().slice(0, 10)}.xlsx`);
+      const count = await exportCustomerReport("online", { ...appliedDates, searchTerm });
+      if (count === 0) setApiError("No online customers to export.");
     } catch (error) {
-      console.error("Error exporting online customers:", error);
-      setApiError("Failed to export online customers.");
+      setApiError(error?.message || "Could not export the online customers.");
+    } finally {
+      setExporting(false);
     }
   };
 
   const displayPage = currentPage + 1;
   const startIndex = currentPage * pageSize;
-  const displayedCustomers = filteredCustomers.slice(startIndex, startIndex + pageSize);
 
   return (
     <div className="online-report-standard">
@@ -314,16 +225,16 @@ const OnlineCus = ({ closeModal }) => {
         <div>
           <button
             onClick={handleExportExcel}
-            disabled={loading || filteredCustomers.length === 0}
+            disabled={loading || exporting || customers.length === 0}
             style={{
-              backgroundColor: filteredCustomers.length === 0 ? "#e9ecef" : "transparent",
-              color: filteredCustomers.length === 0 ? "#999" : "#28a745",
-              border: `2px solid ${filteredCustomers.length === 0 ? "#ced4da" : "#28a745"}`,
+              backgroundColor: customers.length === 0 ? "#e9ecef" : "transparent",
+              color: customers.length === 0 ? "#999" : "#28a745",
+              border: `2px solid ${customers.length === 0 ? "#ced4da" : "#28a745"}`,
               padding: "10px 20px",
               borderRadius: "6px",
               fontSize: "1.3rem",
               fontWeight: "600",
-              cursor: filteredCustomers.length === 0 ? "not-allowed" : "pointer",
+              cursor: customers.length === 0 ? "not-allowed" : "pointer",
               display: "flex",
               alignItems: "center",
               gap: "8px",
@@ -333,8 +244,8 @@ const OnlineCus = ({ closeModal }) => {
             }}
           >
             <FaFileExcel size={18} />
-            Export to Excel
-            {filteredCustomers.length > 0 && ` (${filteredCustomers.length})`}
+            {exporting ? "Exporting..." : "Export to Excel"}
+            {!exporting && !searchTerm.trim() && totalItems > 0 && ` (${totalItems})`}
           </button>
         </div>
       </div>
@@ -408,7 +319,7 @@ const OnlineCus = ({ closeModal }) => {
             </div>
           ) : (
             <>
-              {displayedCustomers.map((customer, index) => {
+              {filteredCustomers.map((customer, index) => {
                 const fullName = `${customer.firstName || ""} ${customer.surname || ""}`.trim();
                 const displayIndex = startIndex + index + 1;
                 const statusColor = getStatusBadgeColor(customer.status);

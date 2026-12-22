@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./OnSupCus.css";
 import { FaTimes, FaChevronLeft, FaChevronRight, FaFileExcel } from "react-icons/fa";
 import { IoGridOutline } from "react-icons/io5";
-import { apiRequest } from "../../../../../lib/config";
-import * as XLSX from "xlsx";
+import { exportCustomerReport, fetchCustomerPage } from "../../customerReport";
 
 const OnSupCus = ({ closeModal }) => {
   const [customers, setCustomers] = useState([]);
@@ -16,77 +15,21 @@ const OnSupCus = ({ closeModal }) => {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [showDateFilters, setShowDateFilters] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  // The dates the table is showing: typed dates count only once Apply is pressed.
+  const [appliedDates, setAppliedDates] = useState({ startDate: "", endDate: "" });
 
-  const fetchSuspendedOnlineCustomers = async (page = 0, appliedStartDate = startDate, appliedEndDate = endDate) => {
+  const fetchSuspendedOnlineCustomers = async (page = 0, dates = appliedDates) => {
     try {
       setLoading(true);
       setApiError("");
-
-      const params = new URLSearchParams({
-        page: String(page),
-        size: String(pageSize),
-      });
-
-      if (appliedStartDate) params.append("startDate", appliedStartDate);
-      if (appliedEndDate) params.append("endDate", appliedEndDate);
-
-      const endpoint = `/admin/customers/online/suspended/report?${params.toString()}`;
-      const response = await apiRequest(endpoint, "GET", null, true);
-
-      let customersList = [];
-      let totalCount = 0;
-
-      if (response?.response?.content && Array.isArray(response.response.content)) {
-        customersList = response.response.content;
-        totalCount = response.response.totalElements || customersList.length;
-      } else if (response?.content && Array.isArray(response.content)) {
-        customersList = response.content;
-        totalCount = response.totalElements || customersList.length;
-      } else if (Array.isArray(response)) {
-        customersList = response;
-        totalCount = response.length;
-      } else if (response?.data && Array.isArray(response.data)) {
-        customersList = response.data;
-        totalCount = response.total || customersList.length;
-      }
-
-      const formattedCustomers = customersList.map((customer, index) => ({
-        id: customer.id || customer.customerId || `temp-${index}`,
-        sn: index + 1,
-        firstName: customer.firstName || customer.firstname || "",
-        surname: customer.surname || customer.lastName || customer.lastname || "",
-        email: customer.email || customer.emailAddress || "",
-        gender: customer.gender || customer.sex || "",
-        accountNumber: customer.accountNumber || customer.accountNo || customer.account || "",
-        reason: customer.reasonForSuspension || customer.suspensionReason || customer.reason || "Suspended",
-        suspended: customer.suspended ?? true,
-        customerType: customer.customerType || "ONLINE",
-        dateCreated: customer.createdAt || customer.createdDate || "",
-        dateSuspended: customer.updatedAt || customer.suspendedDate || customer.dateCreated || "",
-        phoneNumber: customer.phoneNumber || customer.phone || "",
-      }));
-
-      setCustomers(formattedCustomers);
-      setTotalItems(totalCount);
-      setTotalPages(Math.ceil(totalCount / pageSize) || 1);
+      const result = await fetchCustomerPage("suspended-online", { page, size: pageSize, ...dates });
+      setCustomers(result.customers);
+      setTotalItems(result.total);
+      setTotalPages(Math.ceil(result.total / pageSize) || 1);
       setCurrentPage(page);
     } catch (error) {
-      console.error("Error fetching suspended online customer report:", error);
-
-      if (error.message && error.message.includes("Network Error")) {
-        setApiError("Network error. Please check your internet connection.");
-      } else if (error.message && error.message.includes("401")) {
-        setApiError("Authentication failed. Please log in again.");
-      } else if (error.message && error.message.includes("403")) {
-        setApiError("You don't have permission to access suspended customer data.");
-      } else if (error.message && error.message.includes("404")) {
-        setApiError("Suspended online customer report endpoint not found.");
-      } else if (error.message && error.message.includes("500")) {
-        setApiError("Server error. Please try again later.");
-      } else {
-        setApiError("Failed to load suspended online customers report. Please try again.");
-      }
-
+      setApiError(error?.message || "Could not load the suspended online customers.");
       setCustomers([]);
       setTotalItems(0);
       setTotalPages(1);
@@ -99,14 +42,17 @@ const OnSupCus = ({ closeModal }) => {
     fetchSuspendedOnlineCustomers(0);
   }, []);
 
-  const handleDateFilterApply = () => {
-    fetchSuspendedOnlineCustomers(0, startDate, endDate);
+  const applyDates = (dates) => {
+    setAppliedDates(dates);
+    fetchSuspendedOnlineCustomers(0, dates);
   };
+
+  const handleDateFilterApply = () => applyDates({ startDate, endDate });
 
   const handleClearDateFilters = () => {
     setStartDate("");
     setEndDate("");
-    fetchSuspendedOnlineCustomers(0, "", "");
+    applyDates({ startDate: "", endDate: "" });
   };
 
   const handlePageChange = (newPage) => {
@@ -115,65 +61,22 @@ const OnSupCus = ({ closeModal }) => {
     }
   };
 
-  const handleExportExcel = () => {
+  const handleExportExcel = async () => {
     try {
-      if (customers.length === 0) {
-        setApiError("No suspended online customers to export.");
-        return;
-      }
-
+      setExporting(true);
       setApiError("");
-
-      const rows = customers.map((customer, index) => ({
-        sn: index + 1,
-        date: formatDateForDisplay(customer.dateSuspended || customer.dateCreated),
-        fullName: `${customer.firstName || ""} ${customer.surname || ""}`.trim() || "N/A",
-        gender: customer.gender
-          ? customer.gender === "MALE"
-            ? "M"
-            : customer.gender === "FEMALE"
-              ? "F"
-              : customer.gender.charAt(0).toUpperCase()
-          : "N/A",
-        accountNumber: customer.accountNumber || "N/A",
-        reason: customer.reason || "Suspended",
-      }));
-
-      const worksheet = XLSX.utils.aoa_to_sheet([
-        ["Suspended Online Customer Report"],
-        ["Generated At", new Date().toLocaleString()],
-        ["Start Date", startDate || "N/A"],
-        ["End Date", endDate || "N/A"],
-        [],
-      ]);
-
-      XLSX.utils.sheet_add_json(worksheet, rows, {
-        origin: "A6",
-        skipHeader: false,
-      });
-
-      worksheet["!cols"] = [
-        { wch: 8 },
-        { wch: 16 },
-        { wch: 28 },
-        { wch: 10 },
-        { wch: 20 },
-        { wch: 34 },
-      ];
-      worksheet["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 5 } }];
-
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, "Suspended Online");
-      XLSX.writeFile(workbook, `suspended-online-customers-${new Date().toISOString().slice(0, 10)}.xlsx`);
+      const count = await exportCustomerReport("suspended-online", appliedDates);
+      if (count === 0) setApiError("No suspended online customers to export.");
     } catch (error) {
-      console.error("Error exporting to Excel:", error);
-      setApiError("Failed to export suspended online customers.");
+      setApiError(error?.message || "Could not export the suspended online customers.");
+    } finally {
+      setExporting(false);
     }
   };
 
   const displayPage = currentPage + 1;
+  // The server already returns one page, so `customers` is what the table shows.
   const startIndex = currentPage * pageSize;
-  const displayedCustomers = customers.slice(startIndex, startIndex + pageSize);
 
   const formatDateForDisplay = (dateString) => {
     if (!dateString) return "N/A";
@@ -334,7 +237,7 @@ const OnSupCus = ({ closeModal }) => {
         <div>
           <button
             onClick={handleExportExcel}
-            disabled={loading || customers.length === 0}
+            disabled={loading || exporting || customers.length === 0}
             style={{
               backgroundColor: customers.length === 0 ? "#e9ecef" : "transparent",
               color: customers.length === 0 ? "#999" : "#28a745",
@@ -365,8 +268,8 @@ const OnSupCus = ({ closeModal }) => {
             }}
           >
             <FaFileExcel size={18} />
-            Export to Excel
-            {customers.length > 0 && ` (${customers.length})`}
+            {exporting ? "Exporting..." : "Export to Excel"}
+            {!exporting && totalItems > 0 && ` (${totalItems})`}
           </button>
         </div>
       </div>
@@ -455,7 +358,7 @@ const OnSupCus = ({ closeModal }) => {
             </div>
           ) : (
             <>
-              {displayedCustomers.map((customer, index) => {
+              {customers.map((customer, index) => {
                 const fullName = `${customer.firstName || ""} ${customer.surname || ""}`.trim();
                 const displayIndex = startIndex + index + 1;
                 const displayDate = formatDateForDisplay(customer.dateSuspended || customer.dateCreated);

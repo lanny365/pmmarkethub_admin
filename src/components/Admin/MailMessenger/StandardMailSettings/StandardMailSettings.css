@@ -80,6 +80,11 @@
   color: #999;
 }
 
+.standard-hint {
+  font-size: 13px;
+  color: #666;
+}
+
 /* Middle Section */
 .standard-settings-middle-section {
   margin-bottom: 40px;
@@ -123,12 +128,17 @@
   cursor: pointer;
   transition: all 0.3s;
   font-family: "Montserrat", sans-serif;
-  background-color: #999;
+  background-color: #0867db;
   color: white;
 }
 
-.standard-save-btn:hover {
-  background-color: #777;
+.standard-save-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.standard-save-btn:hover:not(:disabled) {
+  background-color: #0654b8;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
@@ -139,51 +149,7 @@
   border-top: 1px solid #e9ecef;
 }
 
-.standard-attachment-info {
-  margin-bottom: 15px;
-}
-
-.standard-attachment-text {
-  font-size: 14px;
-  font-weight: 600;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.standard-attachment-controls {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-
-.standard-attachment-box {
-  width: 200px;
-  height: 150px;
-  border: 2px dashed #ddd;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #f8f9fa;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.standard-attachment-box:hover {
-  border-color: #0867db;
-  background-color: #f0f7ff;
-}
-
-.standard-attachment-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.standard-attach-btn,
-.standard-delete-btn {
+.standard-attach-btn {
   padding: 12px 30px;
   font-size: 14px;
   font-weight: 700;
@@ -208,46 +174,6 @@
   box-shadow: 0 4px 12px rgba(8, 103, 219, 0.3);
 }
 
-.standard-delete-btn {
-  background-color: #0867db;
-  color: white;
-}
-
-.standard-delete-btn:hover:not(:disabled) {
-  background-color: #0654b8;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(8, 103, 219, 0.3);
-}
-
-.standard-delete-btn:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-.standard-send-email-btn {
-  padding: 15px 50px;
-  font-size: 16px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.3s;
-  font-family: "Montserrat", sans-serif;
-  background-color: #999;
-  color: #333;
-  margin-left: auto;
-}
-
-.standard-send-email-btn:hover {
-  background-color: #777;
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-
 /* Fluid gutters so the card keeps its shape from phone to wide desktop */
 .standard-settings-parent {
   padding: 20px clamp(12px, 4vw, 60px);
@@ -269,15 +195,7 @@
 }
 
 @media (max-width: 640px) {
-  .standard-settings-parent .standard-attachment-controls {
-    flex-wrap: wrap;
-  }
-
-  .standard-settings-parent .standard-attachment-box {
-    width: 100%;
-  }
-
-  .standard-settings-parent .standard-send-email-btn,
+  .standard-settings-parent .standard-attach-btn,
   .standard-settings-parent .standard-save-btn {
     width: 100%;
     padding: 14px 20px;

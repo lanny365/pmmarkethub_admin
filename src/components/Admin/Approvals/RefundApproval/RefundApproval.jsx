@@ -21,6 +21,10 @@ const getRefundData = (approval) =>
     "data",
   ]);
 
+// A request from the customer app carries the full order total; Refund.jsx sends the total
+// with the 15% already taken off.
+const isCustomerRequest = (refund) => refund?.requestedByCustomer === true;
+
 const RefundApproval = () => {
   const config = {
     title: "Refund Approval",
@@ -70,9 +74,16 @@ const RefundApproval = () => {
       },
       {
         key: "amount",
-        label: "Total After 15% Deduction",
-        render: ({ approval }) =>
-          formatCurrencyValue(pickValue(getRefundData(approval), ["totalAmount"])),
+        label: "Amount",
+        render: ({ approval }) => {
+          const refund = getRefundData(approval);
+          return (
+            <div className="approval-primary-cell">
+              <strong>{formatCurrencyValue(pickValue(refund, ["totalAmount"]))}</strong>
+              <span>{isCustomerRequest(refund) ? "Order total" : "After 15% deduction"}</span>
+            </div>
+          );
+        },
       },
       {
         key: "account",
@@ -102,7 +113,14 @@ const RefundApproval = () => {
       const refund = getRefundData(approval);
       return [
         buildKeyValueSection("Refund Details", [
-          { label: "Total Amount After 15% Deduction", value: formatCurrencyValue(pickValue(refund, ["totalAmount"])) },
+          {
+            label: isCustomerRequest(refund)
+              ? "Order Total"
+              : "Total Amount After 15% Deduction",
+            value: formatCurrencyValue(pickValue(refund, ["totalAmount"])),
+          },
+          { label: "Reason", value: pickValue(refund, ["reason"]) },
+          { label: "Requested by", value: isCustomerRequest(refund) ? "Customer" : "Sales team" },
           { label: "Reference No", value: pickValue(refund, ["referenceNo"]) },
           { label: "Product Name", value: pickValue(refund, ["productName"]) },
           { label: "Created At", value: formatDateValue(pickValue(refund, ["createdAt"], approval.createdAt)) },

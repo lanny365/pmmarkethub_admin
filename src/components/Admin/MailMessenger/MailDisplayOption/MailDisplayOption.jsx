@@ -1,25 +1,40 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import AdminNav from "../../Navigation/AdminNav";
+import { mailApi } from "../../../../lib/mailApi";
 import "../MailMessenger.css";
 import "./MailDisplayOption.css";
 
+const OPTIONS = [
+  { value: "INTERNAL", label: "INTERNAL MAIL", route: "/admin/mail-messenger/view-inbox-message" },
+  { value: "STANDARD", label: "STANDARD MAIL", route: "/admin/mail-messenger/standard-mail" },
+  { value: "OFFICE", label: "OFFICE MAIL", route: "/email-support" },
+];
+
 const MailDisplayOption = () => {
   const navigate = useNavigate();
+  const [current, setCurrent] = useState("");
+  const [saving, setSaving] = useState(false);
 
-  const handleOptionClick = (option) => {
-    if (option === "STANDARD MAIL") {
-      navigate("/admin/mail-messenger/standard-mail");
-    } else if (option === "INTERNAL MAIL") {
-      // TODO: Navigate to internal mail when implemented
-      console.log("Internal Mail clicked");
-    } else if (option === "OFFICE MAIL") {
-      // TODO: Navigate to office mail when implemented
-      console.log("Office Mail clicked");
+  useEffect(() => {
+    mailApi
+      .getSettings()
+      .then((settings) => setCurrent(settings.mailDisplayOption || ""))
+      .catch(() => setCurrent("")); // only the highlight is lost
+  }, []);
+
+  const handleOptionClick = async (option) => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      await mailApi.saveDisplayOption(option.value);
+      navigate(option.route);
+    } catch (error) {
+      toast.error(error?.message || "Could not save the mail option.");
+      setSaving(false);
     }
   };
-
-  const options = ["INTERNAL MAIL", "STANDARD MAIL", "OFFICE MAIL"];
 
   return (
     <div className="admin-container">
@@ -30,14 +45,17 @@ const MailDisplayOption = () => {
             <span>MAIL DISPLAY OPTION</span>
           </div>
           <div className="mail-display-options-container">
-            {options.map((option, index) => (
-              <div
-                key={index}
-                className="mail-display-option-card"
+            {OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={`mail-display-option-card ${current === option.value ? "selected" : ""}`}
+                aria-pressed={current === option.value}
+                disabled={saving}
                 onClick={() => handleOptionClick(option)}
               >
-                {option}
-              </div>
+                {option.label}
+              </button>
             ))}
           </div>
         </div>
